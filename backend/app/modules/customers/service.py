@@ -1,7 +1,6 @@
 import uuid
 from collections.abc import Iterable
 from datetime import UTC, datetime
-from decimal import Decimal
 
 from sqlalchemy import func, or_, select, tuple_
 
@@ -12,7 +11,8 @@ from app.core.money import ZERO
 from app.core.permissions import Permission
 from app.modules.accounting import chart
 from app.modules.accounting import service as accounting
-from app.modules.accounting.models import JournalEntry, JournalLine
+from app.modules.accounting.models import JournalLine
+from app.modules.accounting.schemas import StatementLine
 from app.modules.accounting.service import credit
 from app.modules.audit.service import record
 from app.modules.catalog.repository import contains
@@ -23,7 +23,6 @@ from app.modules.customers.schemas import (
     CustomerPaymentInput,
     CustomerPaymentOutput,
     CustomerUpdate,
-    StatementLine,
 )
 from app.modules.organizations.service import get_branch
 from app.modules.payments import service as payments
@@ -31,21 +30,9 @@ from app.modules.payments.service import Tender
 from app.modules.platform.service import next_number
 
 
-def balances(ctx: Context, customer_ids: Iterable[uuid.UUID]) -> dict[uuid.UUID, Decimal]:
-    """What each customer owes, taken from the accounts so the two can never differ."""
-    ids = list(customer_ids)
-    rows = ctx.db.execute(
-        select(JournalLine.customer_id, func.sum(JournalLine.debit - JournalLine.credit))
-        .where(JournalLine.organization_id == ctx.organization_id, JournalLine.customer_id.in_(ids))
-        .group_by(JournalLine.customer_id)
-    )
-    found = {customer_id: amount for customer_id, amount in rows if customer_id}
-    return {customer_id: found.get(customer_id, ZERO) for customer_id in ids}
-
-
 def describe(ctx: Context, customers: Iterable[Customer]) -> list[CustomerOutput]:
     customers = list(customers)
-    owed = balances(ctx, [item.id for item in customers])
+    owed = accounting.owed_by_party(ctx, "customer", [item.id for item in customers])
     return [
         CustomerOutput(
             **{
@@ -144,7 +131,7 @@ def update_customer(ctx: Context, customer_id: uuid.UUID, data: CustomerUpdate) 
 def erase_customer(ctx: Context, customer_id: uuid.UUID) -> None:
     """Remove a person's details on request. Their past sales stay, without a name."""
     customer = get_customer(ctx, customer_id, lock=True)
-    if balances(ctx, [customer.id])[customer.id] != 0:
+    if accounting.owed_by_party(ctx, "customer", [customer.id])[customer.id] != 0:
         raise RuleViolation("Settle what is owed before erasing.", code="balance_not_zero")
     customer.name = "Erased customer"
     customer.phone = customer.email = customer.tax_number = None
@@ -165,7 +152,7 @@ def take_payment(
     if data.shift_id and payments.use_shift(ctx, data.shift_id).branch_id != branch.id:
         raise RuleViolation("This till belongs to another branch.")
     customer = get_customer(ctx, customer_id, lock=True)
-    owed = balances(ctx, [customer.id])[customer.id]
+    owed = accounting.owed_by_party(ctx, "customer", [customer.id])[customer.id]
     if data.amount > owed:
         raise Conflict(
             "This is more than the customer owes.", code="overpayment", balance=str(owed)
@@ -215,31 +202,7 @@ def statement(
     ctx: Context, customer_id: uuid.UUID, *, cursor: uuid.UUID | None, limit: int
 ) -> list[StatementLine]:
     get_customer(ctx, customer_id)
-    query = (
-        select(JournalLine, JournalEntry)
-        .join(
-            JournalEntry,
-            (JournalEntry.organization_id == JournalLine.organization_id)
-            & (JournalEntry.id == JournalLine.entry_id),
-        )
-        .where(
-            JournalLine.organization_id == ctx.organization_id,
-            JournalLine.customer_id == customer_id,
-        )
-    )
-    if cursor:
-        query = query.where(JournalLine.id < cursor)
-    return [
-        StatementLine(
-            id=line.id,
-            entry_date=entry.entry_date,
-            occurred_at=entry.occurred_at,
-            description=entry.description,
-            reference=entry.reference,
-            amount=line.debit - line.credit,
-        )
-        for line, entry in ctx.db.execute(query.order_by(JournalLine.id.desc()).limit(limit))
-    ]
+    return accounting.party_statement(ctx, "customer", customer_id, cursor=cursor, limit=limit)
 
 
 def change_points(

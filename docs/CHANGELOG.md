@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 4: Purchasing
+- Suppliers with terms, balances, account history and measured delivery times.
+- Orders, deliveries in parts, invoices, payments, cancellations and returns to suppliers.
+- Goods owed for but not yet invoiced are kept apart from what suppliers have billed.
+
 ## Phase 3: Till and customers
 - Till with barcode scanning, discounts, split payments, credit, loyalty points and printed receipts.
 - Opening and closing of tills with a cash count, and cash moved to or from the bank or owner.

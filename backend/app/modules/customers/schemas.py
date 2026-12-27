@@ -1,5 +1,4 @@
 import uuid
-from datetime import date, datetime
 from decimal import Decimal
 
 from pydantic import EmailStr, Field
@@ -58,13 +57,3 @@ class CustomerPaymentOutput(Output):
     number: str
     amount: Decimal
     balance: Decimal
-
-
-class StatementLine(Output):
-    id: uuid.UUID
-    entry_date: date
-    occurred_at: datetime
-    description: str
-    reference: str | None
-    # Positive adds to what they owe.
-    amount: Decimal

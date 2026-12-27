@@ -11,6 +11,7 @@ from app.modules.members import models as members
 from app.modules.organizations import models as organizations
 from app.modules.payments import models as payments
 from app.modules.platform import models as platform
+from app.modules.purchasing import models as purchasing
 from app.modules.sales import models as sales
 from app.modules.taxes import models as taxes
 
@@ -26,6 +27,7 @@ __all__ = [
     "organizations",
     "payments",
     "platform",
+    "purchasing",
     "sales",
     "taxes",
 ]

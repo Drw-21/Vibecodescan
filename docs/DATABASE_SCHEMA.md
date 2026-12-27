@@ -41,3 +41,13 @@ PostgreSQL refuses an entry whose debits and credits differ, and any entry in cl
 | `payments` | All money received or given back, for any reason. Can only be added to. `is_verified` is false for everything typed in by a person |
 | `sales`, `sale_lines`, `sale_line_batches` | Sales, with the price, tax rate, cost and batches of each line |
 | `sale_returns`, `sale_return_lines` | Returned goods and refunds |
+
+## Purchasing
+| Table | Holds |
+|---|---|
+| `suppliers` | Supplier details and terms. What is owed is always added up from `journal_lines.supplier_id` |
+| `purchase_orders`, `purchase_order_lines` | Orders and how much of each has arrived |
+| `goods_receipts`, `goods_receipt_lines` | Deliveries, with batches and the cost of each. Also the supplier price history |
+| `supplier_invoices` | Bills. One bill can cover several deliveries |
+| `supplier_payments` | Payments. They settle the invoices that are due first |
+| `purchase_returns` | Goods sent back |

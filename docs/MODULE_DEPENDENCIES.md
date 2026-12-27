@@ -20,6 +20,8 @@ flowchart TD
   sales --> customers
   sales --> inventory
   sales --> members
+  purchasing --> inventory
+  purchasing --> payments
 ```
 
 A lower module that must trigger something in a higher one uses a hook in `app/core/hooks.py`.

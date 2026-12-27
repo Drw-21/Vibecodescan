@@ -1,10 +1,11 @@
 """The accounting engine. Every change in value goes through ``post``."""
 
 import uuid
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
+from typing import Any, Literal
 
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, selectinload
@@ -22,6 +23,7 @@ from app.modules.accounting.schemas import (
     JournalEntryOutput,
     LockInput,
     ManualEntry,
+    StatementLine,
 )
 from app.modules.audit.service import record
 from app.modules.organizations.models import Organization
@@ -38,6 +40,7 @@ class Line:
     credit: Decimal = ZERO
     memo: str | None = None
     customer_id: uuid.UUID | None = None
+    supplier_id: uuid.UUID | None = None
 
 
 def debit(
@@ -46,9 +49,10 @@ def debit(
     memo: str | None = None,
     *,
     customer_id: uuid.UUID | None = None,
+    supplier_id: uuid.UUID | None = None,
 ) -> Line:
     """A negative amount becomes a credit, so corrections need no special cases."""
-    return Line(account, max(amount, ZERO), max(-amount, ZERO), memo, customer_id)
+    return Line(account, max(amount, ZERO), max(-amount, ZERO), memo, customer_id, supplier_id)
 
 
 def credit(
@@ -57,8 +61,9 @@ def credit(
     memo: str | None = None,
     *,
     customer_id: uuid.UUID | None = None,
+    supplier_id: uuid.UUID | None = None,
 ) -> Line:
-    return debit(account, -amount, memo, customer_id=customer_id)
+    return debit(account, -amount, memo, customer_id=customer_id, supplier_id=supplier_id)
 
 
 def seed_accounts(db: Session, organization: Organization, _user_id: uuid.UUID) -> None:
@@ -149,6 +154,7 @@ def post(
             credit=line.credit,
             memo=line.memo,
             customer_id=line.customer_id,
+            supplier_id=line.supplier_id,
         )
         for line in lines
     )
@@ -298,6 +304,44 @@ def reverse_entry(ctx: Context, entry_id: uuid.UUID, reason: str) -> JournalEntr
     return get_entry(ctx, reversal_id)
 
 
+def cancel_source(
+    ctx: Context, source_type: str, source_id: uuid.UUID, description: str
+) -> uuid.UUID | None:
+    """Undo the entry of a cancelled record by posting its mirror image."""
+    entry = ctx.db.scalar(
+        select(JournalEntry).where(
+            JournalEntry.organization_id == ctx.organization_id,
+            JournalEntry.source_type == source_type,
+            JournalEntry.source_id == source_id,
+        )
+    )
+    if entry is None:
+        return None
+    lines = ctx.db.scalars(
+        select(JournalLine).where(
+            JournalLine.organization_id == ctx.organization_id, JournalLine.entry_id == entry.id
+        )
+    )
+    return post(
+        ctx,
+        source_type=f"{source_type}_cancelled",
+        source_id=source_id,
+        description=description,
+        branch_id=entry.branch_id,
+        reference=entry.reference,
+        lines=[
+            Line(
+                line.account_id,
+                line.credit,
+                line.debit,
+                customer_id=line.customer_id,
+                supplier_id=line.supplier_id,
+            )
+            for line in lines
+        ],
+    )
+
+
 def list_entries(
     ctx: Context,
     *,
@@ -396,6 +440,63 @@ def balance_of(ctx: Context, key: str) -> Decimal:
     account_id = _resolve(ctx, {key})[key]
     dr, cr = balances(ctx).get(account_id, (ZERO, ZERO))
     return dr - cr
+
+
+Party = Literal["customer", "supplier"]
+
+
+def _owed(party: Party) -> tuple[Any, Any]:
+    """The column naming the party, and what one line adds to the amount owed."""
+    if party == "customer":
+        return JournalLine.customer_id, JournalLine.debit - JournalLine.credit
+    return JournalLine.supplier_id, JournalLine.credit - JournalLine.debit
+
+
+def owed_by_party(
+    ctx: Context, party: Party, ids: Iterable[uuid.UUID] | None = None
+) -> dict[uuid.UUID, Decimal]:
+    """What customers owe, or suppliers are owed. Taken from the accounts, so they never differ."""
+    column, amount = _owed(party)
+    query = select(column, func.sum(amount)).where(
+        JournalLine.organization_id == ctx.organization_id, column.is_not(None)
+    )
+    if ids is None:
+        return dict(list(ctx.db.execute(query.group_by(column))))
+    wanted = list(ids)
+    found: dict[uuid.UUID, Decimal] = dict(
+        list(ctx.db.execute(query.where(column.in_(wanted)).group_by(column)))
+    )
+    return {item: found.get(item, ZERO) for item in wanted}
+
+
+def party_statement(
+    ctx: Context, party: Party, party_id: uuid.UUID, *, cursor: uuid.UUID | None, limit: int
+) -> list[StatementLine]:
+    column, amount = _owed(party)
+    query = (
+        select(JournalLine.id, amount, JournalEntry)
+        .join(
+            JournalEntry,
+            (JournalEntry.organization_id == JournalLine.organization_id)
+            & (JournalEntry.id == JournalLine.entry_id),
+        )
+        .where(JournalLine.organization_id == ctx.organization_id, column == party_id)
+    )
+    if cursor:
+        query = query.where(JournalLine.id < cursor)
+    return [
+        StatementLine(
+            id=line_id,
+            entry_date=entry.entry_date,
+            occurred_at=entry.occurred_at,
+            description=entry.description,
+            reference=entry.reference,
+            amount=value,
+        )
+        for line_id, value, entry in ctx.db.execute(
+            query.order_by(JournalLine.id.desc()).limit(limit)
+        )
+    ]
 
 
 def account_outputs(ctx: Context) -> list[AccountOutput]:

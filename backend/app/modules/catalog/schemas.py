@@ -127,3 +127,14 @@ class PriceChangeOutput(Output):
     old_price: Decimal | None
     new_price: Decimal
     changed_by: uuid.UUID | None
+
+
+class PackOption(Output):
+    """A pack to choose in an order or delivery."""
+
+    id: uuid.UUID
+    variant_id: uuid.UUID
+    label: str
+    unit: str
+    units: Decimal
+    track_batches: bool

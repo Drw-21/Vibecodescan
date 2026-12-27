@@ -14,6 +14,7 @@ from app.modules.catalog.models import Category, Pack, PriceChange, Product, Var
 from app.modules.catalog.schemas import (
     CategoryInput,
     PackCreate,
+    PackOption,
     PackOutput,
     PackUpdate,
     ProductCreate,
@@ -305,3 +306,22 @@ def price_history(ctx: Context, pack_id: uuid.UUID) -> list[PriceChange]:
             .limit(100)
         )
     )
+
+
+def search_stock_packs(ctx: Context, search: str, limit: int) -> list[PackOption]:
+    """Packs of goods, not services. An exact barcode comes first."""
+    items = repository.search_packs(
+        ctx.db, ctx.organization_id, search=search, category_id=None, cursor=None, limit=limit
+    )
+    return [
+        PackOption(
+            id=item.pack.id,
+            variant_id=item.variant.id,
+            label=item.label,
+            unit=item.variant.unit,
+            units=item.pack.units,
+            track_batches=item.product.track_batches,
+        )
+        for item in items
+        if item.product.kind != "service"
+    ]

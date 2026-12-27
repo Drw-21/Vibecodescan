@@ -19,6 +19,7 @@ from app.modules.accounting import chart
 from app.modules.accounting import service as accounting
 from app.modules.accounting.service import credit, debit
 from app.modules.audit.service import record
+from app.modules.catalog.repository import PackItem, packs_by_id, search_packs
 from app.modules.customers import service as customers
 from app.modules.customers.models import Customer
 from app.modules.inventory import ledger
@@ -35,7 +36,6 @@ from app.modules.platform.service import next_number
 from app.modules.sales import repository
 from app.modules.sales.models import Sale, SaleLine, SaleLineBatch, SaleReturn, SaleReturnLine
 from app.modules.sales.pricing import Priced, PriceLine, price_sale
-from app.modules.sales.repository import PackItem
 from app.modules.sales.schemas import (
     ReturnCreate,
     ReturnLineOutput,
@@ -87,7 +87,7 @@ def list_till_items(
     limit: int = 40,
 ) -> list[TillItem]:
     ctx.require_branch(branch_id)
-    items = repository.search_packs(
+    items = search_packs(
         ctx.db,
         ctx.organization_id,
         search=search,
@@ -240,9 +240,7 @@ def create_sale(ctx: Context, data: SaleCreate, offline: OfflineSale | None = No
 
 
 def _load_items(ctx: Context, data: SaleCreate, *, check_prices: bool) -> list[PackItem]:
-    found = repository.packs_by_id(
-        ctx.db, ctx.organization_id, [line.pack_id for line in data.lines]
-    )
+    found = packs_by_id(ctx.db, ctx.organization_id, [line.pack_id for line in data.lines])
     items = []
     changed = []
     for line in data.lines:
@@ -338,7 +336,7 @@ def _check_authority(
     if on_credit:
         if customer is None:
             raise RuleViolation("Choose the customer who is buying on credit.", code="no_customer")
-        owed = customers.balances(ctx, [customer.id])[customer.id]
+        owed = accounting.owed_by_party(ctx, "customer", [customer.id])[customer.id]
         if owed + on_credit > customer.credit_limit:
             reason = "This is over the customer's credit limit, so it needs a manager's approval."
     if reason is None or ctx.can(Permission.SALES_OVERRIDE):

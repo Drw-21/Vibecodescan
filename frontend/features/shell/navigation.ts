@@ -5,6 +5,7 @@ import {
   ReceiptText,
   ScanBarcode,
   Tag,
+  Truck,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -25,5 +26,6 @@ export const NAVIGATION: NavigationItem[] = [
   { label: "Customers", path: "customers", icon: Users, anyOf: ["customers.view"] },
   { label: "Products", path: "products", icon: Tag, anyOf: ["products.view"] },
   { label: "Stock", path: "stock", icon: Boxes, anyOf: ["stock.view"] },
+  { label: "Purchasing", path: "purchasing", icon: Truck, anyOf: ["purchasing.view"] },
   { label: "Business and staff", path: "settings", icon: Building2, anyOf: [] },
 ];

@@ -83,3 +83,13 @@ class LockInput(Input):
 
 class LockOutput(Output):
     closed_through: date | None
+
+
+class StatementLine(Output):
+    id: uuid.UUID
+    entry_date: date
+    occurred_at: datetime
+    description: str
+    reference: str | None
+    # Positive adds to what is owed.
+    amount: Decimal

@@ -16,6 +16,7 @@ from app.modules.members.service import set_up_owner
 from app.modules.organizations.router import router as organizations_router
 from app.modules.organizations.service import organization_created
 from app.modules.payments.router import router as payments_router
+from app.modules.purchasing.router import router as purchasing_router
 from app.modules.sales.router import router as sales_router
 from app.modules.taxes.router import router as taxes_router
 from app.modules.taxes.service import seed_tax_codes
@@ -33,6 +34,7 @@ ROUTERS: list[APIRouter] = [
     customers_router,
     payments_router,
     sales_router,
+    purchasing_router,
 ]
 
 

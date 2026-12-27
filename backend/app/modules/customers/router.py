@@ -7,6 +7,7 @@ from app.api.dependencies import IdempotencyKey, allowed
 from app.core.context import Context
 from app.core.permissions import Permission
 from app.core.schemas import Page
+from app.modules.accounting.schemas import StatementLine
 from app.modules.customers import service
 from app.modules.customers.schemas import (
     CustomerCreate,
@@ -14,7 +15,6 @@ from app.modules.customers.schemas import (
     CustomerPaymentInput,
     CustomerPaymentOutput,
     CustomerUpdate,
-    StatementLine,
 )
 from app.modules.platform.service import run_once
 

@@ -270,6 +270,39 @@ def move_cash(ctx: Context, shift_id: uuid.UUID, data: CashMovementInput) -> Shi
     return describe_shift(ctx, shift)
 
 
+def take_from_till(
+    ctx: Context, shift_id: uuid.UUID, branch_id: uuid.UUID, method: str, amount: Decimal
+) -> None:
+    """Check that an open till at this branch holds enough cash to pay something out."""
+    if method != "cash":
+        raise RuleViolation("Only cash can come out of a till.")
+    shift = _shift(ctx, shift_id, lock="update")
+    if shift.closed_at:
+        raise Conflict("This till was closed.", code="shift_closed")
+    if shift.branch_id != branch_id:
+        raise RuleViolation("This till belongs to another branch.")
+    if amount > _expected_cash(ctx, shift):
+        raise RuleViolation("There is not that much cash in the till.", code="not_enough_cash")
+
+
+def open_shift_of(ctx: Context, source_type: str, source_id: uuid.UUID) -> uuid.UUID | None:
+    """The till a payment came from, if it is still open."""
+    return ctx.db.scalar(
+        select(Shift.id)
+        .join(
+            Payment,
+            (Payment.organization_id == Shift.organization_id) & (Payment.shift_id == Shift.id),
+        )
+        .where(
+            Payment.organization_id == ctx.organization_id,
+            Payment.source_type == source_type,
+            Payment.source_id == source_id,
+            Shift.closed_at.is_(None),
+        )
+        .with_for_update(of=Shift)
+    )
+
+
 def close_shift(ctx: Context, shift_id: uuid.UUID, data: ShiftClose) -> ShiftOutput:
     shift = _shift(ctx, shift_id, lock="update")
     if shift.closed_at:

@@ -71,6 +71,7 @@ class JournalLine(TenantMixin, Base):
             "entry_id": "journal_entries",
             "account_id": "accounts",
             "customer_id": "customers",
+            "supplier_id": "suppliers",
         },
     )
 
@@ -81,3 +82,5 @@ class JournalLine(TenantMixin, Base):
     memo: Mapped[str | None] = mapped_column(String(500))
     # Who owes, for the account "Owed by customers".
     customer_id: Mapped[uuid.UUID | None]
+    # Who is owed, for the account "Owed to suppliers".
+    supplier_id: Mapped[uuid.UUID | None]

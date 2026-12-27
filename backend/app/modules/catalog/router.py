@@ -12,6 +12,7 @@ from app.modules.catalog.schemas import (
     CategoryInput,
     CategoryOutput,
     PackCreate,
+    PackOption,
     PackUpdate,
     PriceChangeOutput,
     ProductCreate,
@@ -116,3 +117,12 @@ def update_pack(
 @router.get("/packs/{pack_id}/prices")
 def list_price_history(pack_id: uuid.UUID, ctx: Context = allowed(VIEW)) -> list[PriceChangeOutput]:
     return [PriceChangeOutput.model_validate(item) for item in service.price_history(ctx, pack_id)]
+
+
+@router.get("/packs")
+def search_packs(
+    search: Annotated[str, Query(min_length=1, max_length=100)],
+    ctx: Context = allowed(VIEW),
+    limit: Annotated[int, Query(ge=1, le=50)] = 8,
+) -> list[PackOption]:
+    return service.search_stock_packs(ctx, search, limit)
