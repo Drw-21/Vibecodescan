@@ -34,5 +34,6 @@ cd frontend && npm ci && npm test && npm run e2e -- --trace off
 | `backend/app/modules` | One folder per business area: rules, storage and API |
 | `backend/migrations` | Every database change, in order |
 | `frontend/app`, `frontend/features` | Pages, and the screens they show |
-| `infrastructure`, `docker-compose.yml` | Containers and the web proxy |
+| `infrastructure`, `docker-compose.yml` | Containers, the web proxy and backups |
+| `load-tests` | Speed tests and failure drills |
 | `docs` | Design, security, testing, deployment and status |

@@ -14,7 +14,11 @@
 | 8. Forecasting and insights | Working on made-up history only. No real shop's sales have been forecast yet |
 | 8. AI analyst | Built and tested with a stand-in for the outside AI service. **Never tried with the real service**, which needs a paid account |
 | 9. Selling offline | Working, tested in Chromium with the connection cut. Not tried on real phones or a real unstable network. See [OFFLINE_SELLING.md](OFFLINE_SELLING.md) |
-| 10. Security review, load tests, backups | Planned |
+| 10. Security review | Done by the developer (an AI). No independent penetration test |
+| 10. Load tests and failure drills | Done on a development machine. See [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md) |
+| 10. Encrypted backups and restore | Working, and practised on test data |
+| 10. Running on a public server | **Not done.** Needs a server and a domain name |
+| Alerts when something breaks | Planned. Until then, use an outside uptime service |
 
 ## Needs someone outside the software
 - **EFRIS (tax invoices):** needs registration with Uganda Revenue Authority. Not built.

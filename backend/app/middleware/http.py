@@ -1,5 +1,6 @@
 """Request handling shared by every endpoint: IDs, limits, headers, logs and timings."""
 
+import asyncio
 import re
 import time
 import uuid
@@ -27,6 +28,7 @@ REQUESTS = Histogram(
 RATE_LIMITER_ERRORS = Counter(
     "businessos_rate_limiter_errors_total", "Requests let through because Redis was unavailable"
 )
+TURNED_AWAY = Counter("businessos_turned_away_total", "Requests refused after waiting in line")
 SAFE_REQUEST_ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
 SECURITY_HEADERS = {
     b"x-content-type-options": b"nosniff",
@@ -47,7 +49,7 @@ def _refusal(status: int, code: str, title: str, request_id: str) -> JSONRespons
             "request_id": request_id,
         },
         status,
-        {"Retry-After": "30"} if status == 429 else None,
+        {"Retry-After": "30"} if status in (429, 503) else None,
         media_type="application/problem+json",
     )
 
@@ -132,6 +134,37 @@ class BodyLimitMiddleware:
             return chunks.pop(0) if chunks else await receive()
 
         await self.app(scope, replay, send)
+
+
+class AdmissionMiddleware:
+    """Lets in only as many requests as there are database connections. The others wait in line.
+
+    Without this a rush can jam a server that has time to spare: every thread waits for a
+    connection, while the requests that hold the connections wait for a thread.
+    """
+
+    def __init__(self, app: ASGIApp, places: int, max_wait_seconds: float) -> None:
+        self.app = app
+        self.places = asyncio.Semaphore(places)
+        self.max_wait_seconds = max_wait_seconds
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or not scope["path"].startswith("/api/"):
+            await self.app(scope, receive, send)
+            return
+        try:
+            async with asyncio.timeout(self.max_wait_seconds):
+                await self.places.acquire()
+        except TimeoutError:
+            TURNED_AWAY.inc()
+            title = "The system is very busy. Please try again in a moment."
+            busy = _refusal(503, "busy", title, scope["state"]["request_id"])
+            await busy(scope, receive, send)
+            return
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            self.places.release()
 
 
 class RateLimitMiddleware:

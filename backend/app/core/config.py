@@ -22,8 +22,12 @@ class Settings(BaseSettings):
         "postgresql+psycopg://businessos_app:app@localhost:5432/businessos"
     )
     migration_database_url: SecretStr | None = None
+    # Also how many requests each API process works on at once. The extra connections are for
+    # requests that briefly need a second one, such as failed sign-ins.
     database_pool_size: int = Field(default=15, ge=1)
     database_max_overflow: int = Field(default=5, ge=0)
+    # How long a request may wait for its turn before the answer is "busy".
+    busy_wait_seconds: float = 8
     database_pool_timeout_seconds: int = 5
     database_statement_timeout_ms: int = 15_000
     database_lock_timeout_ms: int = 5_000

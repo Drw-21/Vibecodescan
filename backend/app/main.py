@@ -15,7 +15,12 @@ from app.core.config import get_settings
 from app.core.db import get_engine
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging
-from app.middleware.http import BodyLimitMiddleware, RateLimitMiddleware, RequestMiddleware
+from app.middleware.http import (
+    AdmissionMiddleware,
+    BodyLimitMiddleware,
+    RateLimitMiddleware,
+    RequestMiddleware,
+)
 
 log = structlog.get_logger(__name__)
 
@@ -43,6 +48,11 @@ def create_app() -> FastAPI:
     )
     install_error_handlers(application)
     # The last one added runs first.
+    application.add_middleware(
+        AdmissionMiddleware,
+        places=settings.database_pool_size,
+        max_wait_seconds=settings.busy_wait_seconds,
+    )
     application.add_middleware(BodyLimitMiddleware, max_bytes=settings.max_request_bytes)
     application.add_middleware(RateLimitMiddleware)
     application.add_middleware(RequestMiddleware)

@@ -83,6 +83,8 @@ def organization_context(
     if membership is None or organization is None or not membership.is_active:
         # "Not found" rather than "forbidden", so nobody can discover which organizations exist.
         raise NotFound("Organization not found.")
+    # Holding on to it keeps it in the session, so services do not load it again.
+    db.info["organization"] = organization
     structlog.contextvars.bind_contextvars(organization_id=str(organization_id))
     held = members.permissions_of(db, organization_id, membership.id)
     return Context(

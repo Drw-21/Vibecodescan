@@ -1,3 +1,14 @@
+{
+	servers {
+		# Slow or stuck visitors must not hold connections open.
+		timeouts {
+			read_header 10s
+			read_body 30s
+			idle 2m
+		}
+	}
+}
+
 {$SITE_ADDRESS::80} {
 	encode zstd gzip
 	# Measurements are for monitoring inside the server only.
@@ -9,5 +20,11 @@
 	handle {
 		reverse_proxy web:3000
 	}
+	request_body {
+		max_size 5MB
+	}
 	header -Server
+	# After one visit, browsers refuse to open this address without HTTPS.
+	@secure protocol https
+	header @secure Strict-Transport-Security "max-age=31536000"
 }

@@ -18,5 +18,4 @@ playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 backups/
-loadtests/results/raw/
 .DS_Store

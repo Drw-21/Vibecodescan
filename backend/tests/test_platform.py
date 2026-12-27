@@ -2,13 +2,15 @@ import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
+from typing import Any
 
+import httpx
 import pytest
 from pydantic import TypeAdapter, ValidationError
 from sqlalchemy import select
 
 from app.background import outbox
-from app.core.config import Settings
+from app.core.config import Settings, get_settings
 from app.core.db import session_scope
 from app.core.ids import new_id
 from app.core.money import Money, round_money
@@ -147,3 +149,38 @@ def test_sign_in_attempts_are_rate_limited_and_redis_failure_lets_people_in(monk
     broken = build(lambda: Redis.from_url("redis://localhost:1/0", socket_connect_timeout=0.2))
     with TestClient(broken, client=address) as client:
         assert {client.post("/api/v1/auth/login").status_code for _ in range(5)} == {200}
+
+
+def test_a_rush_does_not_jam_the_server(owner_db):
+    """Found by a load test: threads and connections waited for each other for ever."""
+    import asyncio
+
+    from fastapi import Depends, FastAPI
+    from sqlalchemy import text
+
+    from app.core.db import request_session
+    from app.middleware.http import AdmissionMiddleware, RequestMiddleware
+
+    def busy(db: Any = Depends(request_session)) -> str:
+        db.execute(text("SELECT pg_sleep(0.02)"))
+        return "ok"
+
+    def build(places: int, wait: float) -> FastAPI:
+        application = FastAPI()
+        application.get("/api/v1/busy")(busy)
+        application.add_middleware(AdmissionMiddleware, places=places, max_wait_seconds=wait)
+        application.add_middleware(RequestMiddleware)
+        return application
+
+    async def rush(application: FastAPI, people: int) -> list[int]:
+        transport = httpx.ASGITransport(application)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            answers = await asyncio.gather(
+                *(client.get("/api/v1/busy") for _ in range(people)), return_exceptions=True
+            )
+        return [getattr(answer, "status_code", 500) for answer in answers]
+
+    places = get_settings().database_pool_size
+    assert set(asyncio.run(rush(build(places, 20), 300))) == {200}
+    # Nobody waits for ever: those who cannot be served soon are told so.
+    assert set(asyncio.run(rush(build(1, 0.1), 30))) == {200, 503}

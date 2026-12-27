@@ -1,0 +1,10 @@
+# Added to docker-compose.yml only while testing speed. Never use it on a real server.
+services:
+  postgres:
+    # The preparation script writes months of past sales straight into the database.
+    ports: ["127.0.0.1:55433:5432"]
+    networks: [inside, outside]
+  api:
+    environment:
+      # Every test user comes from the same address, which the sign-in limit would refuse.
+      BUSINESSOS_RATE_LIMIT_AUTH_PER_MINUTE: 0

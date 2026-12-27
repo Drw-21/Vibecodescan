@@ -2,7 +2,13 @@
 # Only the web proxy is reachable from outside; the database and Redis are not.
 name: businessos
 
+# Old log files are removed, so that they never fill the disk.
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "5" }
+
 x-backend: &backend
+  logging: *logging
   build:
     context: backend
     dockerfile: ../infrastructure/docker/backend.Dockerfile
@@ -35,7 +41,10 @@ x-backend-environment: &backend-environment
 services:
   postgres:
     image: postgres:17-alpine
+    logging: *logging
     restart: unless-stopped
+    # Notes every question that takes over a second, without the values in it.
+    command: ["postgres", "-c", "log_min_duration_statement=1000", "-c", "log_parameter_max_length=0"]
     environment:
       POSTGRES_USER: businessos_owner
       POSTGRES_PASSWORD: ${OWNER_DATABASE_PASSWORD:?}
@@ -52,6 +61,7 @@ services:
 
   redis:
     image: redis:7-alpine
+    logging: *logging
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
     volumes: [redis:/data]
@@ -73,7 +83,10 @@ services:
 
   api:
     <<: *backend
-    environment: *backend-environment
+    environment:
+      <<: *backend-environment
+      # API processes. One for each processor is a good start; each uses up to 20 connections.
+      WEB_CONCURRENCY: ${API_PROCESSES:-2}
     depends_on:
       migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
@@ -102,6 +115,7 @@ services:
       context: frontend
       dockerfile: ../infrastructure/docker/frontend.Dockerfile
     image: businessos-web
+    logging: *logging
     restart: unless-stopped
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
@@ -109,6 +123,7 @@ services:
 
   proxy:
     image: caddy:2-alpine
+    logging: *logging
     restart: unless-stopped
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}
@@ -122,6 +137,36 @@ services:
       api: { condition: service_healthy }
       web: { condition: service_started }
     networks: [inside, outside]
+
+  # Nightly encrypted backups into ./backups. Switched on by COMPOSE_PROFILES=backup in .env.
+  backup:
+    image: postgres:17
+    logging: *logging
+    profiles: [backup]
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    entrypoint: ["/backup.sh"]
+    command: ["loop"]
+    init: true
+    environment:
+      PGHOST: postgres
+      PGUSER: businessos_owner
+      PGPASSWORD: ${OWNER_DATABASE_PASSWORD:?}
+      PGDATABASE: businessos
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./infrastructure/backup/backup.sh:/backup.sh:ro
+      - ${BACKUP_FOLDER:-./backups}:/backups
+    healthcheck:
+      test: ["CMD", "/backup.sh", "healthy"]
+      interval: 10m
+      start_period: 10m
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [inside]
 
 networks:
   inside: { internal: true }

@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 10: Security, speed and backups
+- Load tests from 10 to 1,000 people, failure drills, and a check that no sale is lost or doubled.
+- Fixed: a rush of people could make the API stop answering. Requests now wait in line, and are told
+  "busy" after 8 seconds. Tills then save the sale offline.
+- Nightly encrypted backups, and a restore that never overwrites current data.
+- Browsers are told to use only HTTPS. Log files are limited in size. Slow questions to the database are logged.
+- Known weaknesses in the software we use are checked on every push.
+
 ## Phase 9: Selling without a connection
 - The till opens, finds items and sells without a connection. It can be installed as an app.
 - Waiting sales are sent by themselves, never twice, and a cloud button shows what is waiting.
