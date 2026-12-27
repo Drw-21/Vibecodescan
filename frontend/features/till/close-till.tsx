@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Notice } from "@/components/ui/feedback";
 import { Field, Input, Select } from "@/components/ui/field";
 import { FormDialog } from "@/components/ui/form-dialog";
+import { useLive } from "@/hooks/use-live";
+import { useOffline } from "@/hooks/use-offline";
 import { useOnceKey } from "@/hooks/use-once-key";
 import { useOrganization } from "@/hooks/use-organization";
 import { useOrgWrite } from "@/hooks/use-organization";
@@ -14,6 +16,7 @@ import { showServerErrors, useZodForm } from "@/hooks/use-zod-form";
 import { useQueryClient } from "@tanstack/react-query";
 import { callOrg } from "@/lib/api";
 import { fixed, formatMoney } from "@/lib/money";
+import { unsent } from "@/lib/offline/sales";
 import { amount, optionalText, positiveAmount } from "@/lib/validation";
 import { METHOD_NAMES } from "./methods";
 import type { Shift } from "./till-screen";
@@ -23,6 +26,7 @@ const closeSchema = z.object({ counted_cash: amount, note: optionalText(500) });
 export function CloseTill({ shift, onClose }: { shift: Shift; onClose: () => void }) {
   const { id, settings } = useOrganization();
   const client = useQueryClient();
+  const offline = useOffline();
   const [closed, setClosed] = useState<Shift | null>(null);
   const form = useZodForm(closeSchema, { counted_cash: "", note: "" });
   const { errors, isSubmitting } = form.formState;
@@ -31,6 +35,26 @@ export function CloseTill({ shift, onClose }: { shift: Shift; onClose: () => voi
     onClose();
     void client.invalidateQueries({ queryKey: ["organization", id] });
   };
+  const waiting = useLive(
+    useCallback(
+      () =>
+        unsent(id)
+          .filter((sale) => sale.shiftId === shift.id)
+          .count(),
+      [id, shift.id],
+    ),
+  );
+  if (offline || waiting) {
+    return (
+      <Dialog open onOpenChange={(open) => !open && onClose()} title="Close the till">
+        <Notice tone="warning">
+          {waiting
+            ? `${waiting === 1 ? "1 sale is" : `${waiting} sales are`} waiting to be sent. The till can be closed once they are, so the cash count is right.`
+            : "Closing the till needs a connection."}
+        </Notice>
+      </Dialog>
+    );
+  }
   if (closed) {
     const difference = fixed(closed.difference ?? "0");
     return (

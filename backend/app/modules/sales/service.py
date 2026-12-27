@@ -19,7 +19,7 @@ from app.modules.accounting import chart
 from app.modules.accounting import service as accounting
 from app.modules.accounting.service import credit, debit
 from app.modules.audit.service import record
-from app.modules.catalog.repository import PackItem, packs_by_id, search_packs
+from app.modules.catalog.repository import PackItem, packs_by_id, prices_at, search_packs
 from app.modules.customers import service as customers
 from app.modules.customers.models import Customer
 from app.modules.inventory import ledger
@@ -49,6 +49,14 @@ from app.modules.sales.schemas import (
 from app.modules.taxes import service as taxes
 
 
+@dataclass(frozen=True)
+class Concern:
+    """Something about an offline sale that the server would not have allowed, or did not know."""
+
+    kind: str
+    details: dict[str, Any]
+
+
 @dataclass
 class SaleCheck:
     """What add-ons see before a sale is saved. They refuse a sale by raising an error."""
@@ -58,6 +66,8 @@ class SaleCheck:
     branch_id: uuid.UUID
     occurred_at: datetime
     is_offline: bool
+    # Add-ons note here what a person should look at in a sale that was made offline.
+    concerns: list["Concern"] = field(default_factory=list)
     # Filled in by add-ons, for use after the sale is saved.
     notes: dict[str, Any] = field(default_factory=dict)
 
@@ -73,6 +83,11 @@ class OfflineSale:
 
     number: str
     occurred_at: datetime
+    # What the till used, as that is what the customer paid. One rate for each line.
+    tax_rates: Sequence[Decimal]
+    tax_inclusive: bool
+    # Filled in while the sale is saved.
+    concerns: list[Concern] = field(default_factory=list)
 
 
 # ---- What the till shows ----
@@ -96,6 +111,10 @@ def list_till_items(
         cursor=cursor,
         limit=limit,
     )
+    return till_items(ctx, branch_id, items)
+
+
+def till_items(ctx: Context, branch_id: uuid.UUID, items: Sequence[PackItem]) -> list[TillItem]:
     organization = get_organization(ctx)
     day = ledger.today(ctx)
     rates = _tax_rates(ctx, organization, items, day)
@@ -152,8 +171,15 @@ def create_sale(ctx: Context, data: SaleCreate, offline: OfflineSale | None = No
     organization = get_organization(ctx)
     items = _load_items(ctx, data, check_prices=offline is None)
     rates = _tax_rates(ctx, organization, items, occurred_at.astimezone(ctx.timezone).date())
-    priced = _price(ctx, organization, data, items, rates)
+    line_rates = [rates[item.product.tax_code_id] for item in items]
+    tax_inclusive = organization.prices_include_tax
+    if offline:
+        _note_differences(ctx, offline, data, items, line_rates, organization)
+        line_rates, tax_inclusive = list(offline.tax_rates), offline.tax_inclusive
+    priced = _price(ctx, tax_inclusive, data, line_rates)
     check = SaleCheck(data, items, shift.branch_id, occurred_at, offline is not None)
+    if offline:
+        check.concerns = offline.concerns
     sale_checking(ctx, check)
 
     customer = (
@@ -207,7 +233,7 @@ def create_sale(ctx: Context, data: SaleCreate, offline: OfflineSale | None = No
         _apply_loyalty(ctx, organization, customer, sale, tenders)
     ctx.db.add(sale)
     ctx.db.flush()
-    _save_lines(ctx, sale, data, items, priced, rates, taken)
+    _save_lines(ctx, sale, data, items, priced, line_rates, taken)
     payments.record_payments(
         ctx,
         tenders,
@@ -233,6 +259,9 @@ def create_sale(ctx: Context, data: SaleCreate, offline: OfflineSale | None = No
             credit(chart.INVENTORY, sale.cost),
         ],
     )
+    if offline:
+        payments.add_to_closed_shift(ctx, shift, sale.id, _amount(tenders, "cash"))
+        _note_outcome(ctx, offline, organization, shift, priced, items, taken)
     if approved_by:
         record(ctx, "sale.approved", "sale", sale.id, number=number, approved_by=approved_by,
                discount=sale.discount)  # fmt: skip
@@ -263,11 +292,7 @@ def _load_items(ctx: Context, data: SaleCreate, *, check_prices: bool) -> list[P
 
 
 def _price(
-    ctx: Context,
-    organization: Organization,
-    data: SaleCreate,
-    items: Sequence[PackItem],
-    rates: dict[uuid.UUID, Decimal],
+    ctx: Context, tax_inclusive: bool, data: SaleCreate, rates: Sequence[Decimal]
 ) -> list[Priced]:
     whole = ZERO
     for line in data.lines:
@@ -282,15 +307,77 @@ def _price(
         raise RuleViolation("The discount is larger than the total.", code="discount_too_large")
     return price_sale(
         [
-            PriceLine(
-                line.quantity, line.unit_price, line.discount, rates[item.product.tax_code_id]
-            )
-            for line, item in zip(data.lines, items, strict=True)
+            PriceLine(line.quantity, line.unit_price, line.discount, rate)
+            for line, rate in zip(data.lines, rates, strict=True)
         ],
         data.discount,
-        tax_inclusive=organization.prices_include_tax,
+        tax_inclusive=tax_inclusive,
         currency=ctx.currency,
     )
+
+
+def _note_differences(
+    ctx: Context,
+    offline: OfflineSale,
+    data: SaleCreate,
+    items: Sequence[PackItem],
+    rates: Sequence[Decimal],
+    organization: Organization,
+) -> None:
+    """The customer paid what the till asked. Where that was out of date, someone should know."""
+    prices = prices_at(
+        ctx.db, ctx.organization_id, [item.pack.id for item in items], offline.occurred_at
+    )
+    for line, item, rate, used in zip(data.lines, items, rates, offline.tax_rates, strict=True):
+        right = prices.get(item.pack.id, item.pack.price)
+        if line.unit_price != right:
+            offline.concerns.append(
+                Concern(
+                    "price",
+                    {"item": item.label, "charged": str(line.unit_price), "price": str(right)},
+                )
+            )
+        if used != rate or (rate and offline.tax_inclusive != organization.prices_include_tax):
+            offline.concerns.append(
+                Concern("tax", {"item": item.label, "used": str(used), "rate": str(rate)})
+            )
+
+
+def _note_outcome(
+    ctx: Context,
+    offline: OfflineSale,
+    organization: Organization,
+    shift: Shift,
+    priced: Sequence[Priced],
+    items: Sequence[PackItem],
+    taken: Sequence[Taken],
+) -> None:
+    short: dict[int, Decimal] = defaultdict(Decimal)
+    for piece in taken:
+        short[piece.request] += piece.short
+    for position, quantity in short.items():
+        if quantity:
+            item = items[position]
+            offline.concerns.append(
+                Concern(
+                    "stock",
+                    {
+                        "item": item.label,
+                        "variant_id": str(item.variant.id),
+                        "short": str(quantity),
+                        "unit": item.variant.unit,
+                        "track_batches": item.product.track_batches,
+                    },
+                )
+            )
+    full = sum((line.amount for line in priced), ZERO)
+    discount = sum((line.discount for line in priced), ZERO)
+    if discount > full * organization.cashier_discount_limit and not ctx.can(
+        Permission.SALES_OVERRIDE
+    ):
+        offline.concerns.append(Concern("discount", {"discount": str(discount)}))
+    if shift.closed_at:
+        offline.concerns.append(Concern("closed_till", {"closed_at": shift.closed_at.isoformat()}))
 
 
 def _settle(given: Sequence[PaymentInput], total: Decimal) -> tuple[list[Tender], Decimal]:
@@ -387,7 +474,7 @@ def _apply_loyalty(
         customers.change_points(ctx, customer, sale.points_earned, "sale", sale.id)
 
 
-def _receipt_number(ctx: Context, shift: Shift) -> str:
+def receipt_prefix(ctx: Context, shift: Shift) -> str:
     branch_code, device_code = ctx.db.execute(
         select(Branch.code, Device.code)
         .join(
@@ -396,8 +483,12 @@ def _receipt_number(ctx: Context, shift: Shift) -> str:
         )
         .where(Device.organization_id == ctx.organization_id, Device.id == shift.device_id)
     ).one()
+    return f"{branch_code}-{device_code}"
+
+
+def _receipt_number(ctx: Context, shift: Shift) -> str:
     # One counter per till, so busy tills never wait for each other.
-    return next_number(ctx, f"sale:{shift.device_id}", f"{branch_code}-{device_code}")
+    return next_number(ctx, f"sale:{shift.device_id}", receipt_prefix(ctx, shift))
 
 
 def _save_lines(
@@ -406,7 +497,7 @@ def _save_lines(
     data: SaleCreate,
     items: Sequence[PackItem],
     priced: Sequence[Priced],
-    rates: dict[uuid.UUID, Decimal],
+    rates: Sequence[Decimal],
     taken: Sequence[Taken],
 ) -> None:
     pieces: dict[int, list[Taken]] = defaultdict(list)
@@ -425,7 +516,7 @@ def _save_lines(
             unit_price=line.unit_price,
             discount=price.discount,
             tax_code_id=item.product.tax_code_id,
-            tax_rate=rates[item.product.tax_code_id],
+            tax_rate=rates[position],
             net=price.net,
             tax=price.tax,
             total=price.total,

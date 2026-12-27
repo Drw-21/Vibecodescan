@@ -18,6 +18,7 @@ import {
   type OrgQuery,
   type OrgResult,
 } from "@/lib/api";
+import { kept } from "@/lib/offline/kept";
 
 type Settings = OrgResult<"get", "/settings">;
 type Branch = OrgResult<"get", "/branches">[number];
@@ -47,15 +48,15 @@ function readStored(key: string): string | null {
 export function OrganizationProvider({ id, children }: { id: string; children: ReactNode }) {
   const settings = useQuery({
     queryKey: ["organization", id, "/settings"],
-    queryFn: () => callOrg("get", id, "/settings"),
+    queryFn: () => kept(`${id}/settings`, () => callOrg("get", id, "/settings")),
   });
   const access = useQuery({
     queryKey: ["organization", id, "/me"],
-    queryFn: () => callOrg("get", id, "/me"),
+    queryFn: () => kept(`${id}/me`, () => callOrg("get", id, "/me")),
   });
   const branches = useQuery({
     queryKey: ["organization", id, "/branches"],
-    queryFn: () => callOrg("get", id, "/branches"),
+    queryFn: () => kept(`${id}/branches`, () => callOrg("get", id, "/branches")),
   });
   const storageKey = `businessos.branch.${id}`;
   const [chosen, setChosen] = useState<string | null>(null);
@@ -104,6 +105,13 @@ export function useOrganization(): Organization {
   return organization;
 }
 
+/** What the till has to know to open without a connection, besides the items. */
+const NEEDED_OFFLINE = new Set<string>([
+  "/devices",
+  "/devices/{device_id}/shift",
+  "/pharmacy/restrictions",
+]);
+
 type GetOptions<Path extends string> = Pick<CallOptions, "path"> & { query?: OrgQuery<Path> };
 
 /** Loads something that belongs to the current organization. */
@@ -118,8 +126,13 @@ export function useOrgGet<Path extends OrgPath<"get">>(
   const { id } = useOrganization();
   return useQuery<OrgResult<"get", Path>>({
     queryKey: ["organization", id, path, options],
-    queryFn: ({ signal }) =>
-      callOrg("get", id, path, { path: options.path, query: options.query ?? {}, signal }),
+    queryFn: ({ signal }) => {
+      const load = () =>
+        callOrg("get", id, path, { path: options.path, query: options.query ?? {}, signal });
+      return NEEDED_OFFLINE.has(path)
+        ? kept(`${id}${path}${JSON.stringify(options.path ?? {})}`, load)
+        : load();
+    },
     ...settings,
   });
 }
@@ -163,7 +176,7 @@ export function useOrgList<Path extends PagePath>(path: Path, options: GetOption
 type WriteMethod = "post" | "put" | "patch" | "delete";
 export type WriteInput<M extends WriteMethod, Path extends OrgPath<M>> = Pick<
   CallOptions,
-  "path" | "key"
+  "path" | "key" | "timeout"
 > & { body?: OrgBody<M, Path> };
 
 /** Changes something, then refreshes what is on screen. */

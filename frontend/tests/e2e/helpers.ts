@@ -71,6 +71,8 @@ export async function addProduct(
 
 /** Fails on accessibility problems that automated checks can find. */
 export async function expectAccessible(page: Page) {
+  // The title is set just after a page changes.
+  await expect(page).toHaveTitle(/./);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

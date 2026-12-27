@@ -1,4 +1,5 @@
 import type { paths } from "@/types/api";
+import { reportContact } from "./connection";
 
 /** A problem reported by the API, in words the user can read. */
 export class ApiError extends Error {
@@ -27,6 +28,8 @@ export class NetworkError extends Error {
 const PREFIX = "/api/v1";
 const ORGANIZATION = "/api/v1/organizations/{organization_id}";
 const TIMEOUT_MS = 20_000;
+/** What a proxy answers when the server behind it does not. */
+const NO_SERVER = new Set([502, 503, 504]);
 
 type Json<T> = T extends { content: { "application/json": infer Body } } ? Body : undefined;
 type Success<T> = T extends { responses: infer R }
@@ -80,6 +83,8 @@ export interface CallOptions {
   /** Repeating a call with the same key never repeats its effect. */
   key?: string;
   signal?: AbortSignal;
+  /** How long to wait for an answer, in milliseconds. */
+  timeout?: number;
 }
 
 let csrfToken: string | null = null;
@@ -114,7 +119,7 @@ export async function call<T>(
 
   let response: Response;
   try {
-    const timeout = AbortSignal.timeout(TIMEOUT_MS);
+    const timeout = AbortSignal.timeout(options.timeout ?? TIMEOUT_MS);
     response = await fetch(buildUrl(template, options), {
       method: method.toUpperCase(),
       headers,
@@ -124,8 +129,10 @@ export async function call<T>(
     });
   } catch (error) {
     if (options.signal?.aborted) throw error;
+    reportContact(false);
     throw new NetworkError();
   }
+  reportContact(!NO_SERVER.has(response.status));
   if (response.status === 204) return undefined as T;
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
@@ -169,6 +176,13 @@ export function callOrg<M extends Method, Path extends OrgPath<M>>(
     ...options,
     path: { ...options.path, organization_id: organizationId },
   });
+}
+
+/** Whether the server could not be reached at all. */
+export function isUnreachable(error: unknown): boolean {
+  return (
+    error instanceof NetworkError || (error instanceof ApiError && NO_SERVER.has(error.status))
+  );
 }
 
 /** Whether trying the same request again might work. */

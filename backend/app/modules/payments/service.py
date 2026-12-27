@@ -203,7 +203,26 @@ def use_shift(ctx: Context, shift_id: uuid.UUID) -> Shift:
 
 def shift_for_offline_sale(ctx: Context, shift_id: uuid.UUID) -> Shift:
     """Late sales still belong to their own shift, even if the till was closed meanwhile."""
-    return _shift(ctx, shift_id, lock="share")
+    return _shift(ctx, shift_id, lock="update")
+
+
+def add_to_closed_shift(ctx: Context, shift: Shift, sale_id: uuid.UUID, cash: Decimal) -> None:
+    """Correct the count of a till that was closed before a sale made offline arrived.
+
+    The cash was already in the drawer when it was counted, so it was recorded as cash over (or
+    less cash short). The sale itself now explains it.
+    """
+    if shift.closed_at is None or shift.expected_cash is None or not cash:
+        return
+    shift.expected_cash += cash
+    accounting.post(
+        ctx,
+        source_type="late_sale",
+        source_id=sale_id,
+        branch_id=shift.branch_id,
+        description="Till count corrected for a sale that arrived late",
+        lines=[debit(chart.CASH, -cash), credit(chart.CASH_OVER_SHORT, -cash)],
+    )
 
 
 def _shift(ctx: Context, shift_id: uuid.UUID, *, lock: str | None = None) -> Shift:

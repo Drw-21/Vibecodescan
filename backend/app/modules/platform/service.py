@@ -29,11 +29,16 @@ def run_once[Result: BaseModel](
     request: BaseModel | dict[str, Any],
     result_type: type[Result],
     action: Callable[[], Result],
+    *,
+    match_request: bool = True,
 ) -> Result:
     """Run ``action`` at most once per key, however many times the request is sent.
 
     The key is saved in the same transaction as the action. A simultaneous duplicate waits on
     the unique constraint until the first request finishes, then returns its result.
+
+    With ``match_request=False`` the same key may come with different details. A till does that
+    when it never heard the answer to a sale and later sends it again as an offline sale.
     """
     if not key or len(key) > MAX_KEY_LENGTH:
         raise AppError(
@@ -64,7 +69,7 @@ def run_once[Result: BaseModel](
                 IdempotencyKey.key == key,
             )
         ).one()
-        if earlier.request_hash != request_hash:
+        if match_request and earlier.request_hash != request_hash:
             raise Conflict(
                 "This Idempotency-Key was already used for a different request.",
                 code="idempotency_key_reused",

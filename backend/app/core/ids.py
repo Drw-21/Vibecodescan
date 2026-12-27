@@ -4,6 +4,7 @@ import secrets
 import threading
 import time
 import uuid
+from datetime import datetime
 
 _lock = threading.Lock()
 _last = 0
@@ -24,3 +25,9 @@ def new_id() -> uuid.UUID:
     milliseconds, free = value >> 74, value & ((1 << 74) - 1)
     high, low = free >> 62, free & ((1 << 62) - 1)
     return uuid.UUID(int=(milliseconds << 80) | (0x7 << 76) | (high << 64) | (0x2 << 62) | low)
+
+
+def first_id_at(moment: datetime) -> uuid.UUID:
+    """The smallest ID a record made at this moment can have. Finds recent records by ID."""
+    milliseconds = int(moment.timestamp() * 1000)
+    return uuid.UUID(int=(milliseconds << 80) | (0x7 << 76) | (0x2 << 62))

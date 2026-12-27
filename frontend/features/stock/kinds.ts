@@ -21,5 +21,6 @@ export const KIND_NAMES: Record<string, string> = {
   transfer_out: "Sent to another branch",
   transfer_in: "Received from another branch",
   shortage: "Shortage settled",
+  batch_match: "Matched to a batch",
   cost_correction: "Cost corrected",
 };

@@ -34,6 +34,8 @@ flowchart TD
   analyst --> insights
   analyst --> reporting
   purchasing --> payments
+  sync --> sales
+  sync --> pharmacy
 ```
 
 A lower module that must trigger something in a higher one uses a hook in `app/core/hooks.py`.

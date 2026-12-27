@@ -7,10 +7,10 @@ import { Badge, EmptyState, ErrorState, Loading, Notice } from "@/components/ui/
 import { Input } from "@/components/ui/field";
 import { Card, PageHeader } from "@/components/ui/layout";
 import { SearchBox } from "@/components/ui/search-box";
-import { useOrganization, useOrgGet } from "@/hooks/use-organization";
+import { useOffline } from "@/hooks/use-offline";
+import { useOrganization } from "@/hooks/use-organization";
 import { useRestrictions } from "@/features/pharmacy/use-restrictions";
 import { useSearch } from "@/hooks/use-search";
-import { callOrg } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { fixed, formatMoney, formatNumber, isNumber, toText } from "@/lib/money";
 import { changeCart, EMPTY_CART, priceCart, shortItems, type TillItem } from "./cart";
@@ -20,11 +20,12 @@ import { DiscountDialog } from "./discount-dialog";
 import { PaymentDialog } from "./payment-dialog";
 import { SaleDone, type Sale } from "./receipt";
 import type { Device, Shift } from "./till-screen";
+import { useOfflinePreparation, useTillItems } from "./use-till-items";
 
 type Open = "customer" | "discount" | "payment" | "close" | "cash" | null;
 
 export function SellScreen({ device, shift }: { device: Device; shift: Shift }) {
-  const { id, branch, settings, can } = useOrganization();
+  const { branch, settings, can } = useOrganization();
   const [cart, change] = useReducer(changeCart, EMPTY_CART);
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [saleKey, setSaleKey] = useState(() => crypto.randomUUID());
@@ -33,11 +34,9 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
   const [message, setMessage] = useState<string | null>(null);
   const { text, setText, search } = useSearch(150);
   const searchBox = useRef<HTMLDivElement>(null);
-  const items = useOrgGet(
-    "/till/items",
-    { query: { branch_id: branch.id, search } },
-    { placeholderData: (previous) => previous },
-  );
+  const offline = useOffline();
+  const { items, find } = useTillItems(search);
+  useOfflinePreparation();
   const rules = useRestrictions();
   const totals = priceCart(cart, settings.prices_include_tax, settings.currency);
   const short = shortItems(cart);
@@ -56,14 +55,11 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
     const code = text.trim();
     if (!code) return;
     try {
-      const found = await callOrg("get", id, "/till/items", {
-        query: { branch_id: branch.id, search: code, limit: 2 },
-      });
-      const exact = found.items.find((item) => item.barcode === code || item.sku === code);
-      const only = exact ?? (found.items.length === 1 ? found.items[0] : undefined);
+      const found = await find(code, 2);
+      const exact = found.find((item) => item.barcode === code || item.sku === code);
+      const only = exact ?? (found.length === 1 ? found[0] : undefined);
       if (only) add(only);
-      else
-        setMessage(found.items.length ? "Choose one of the items." : `Nothing matches “${code}”.`);
+      else setMessage(found.length ? "Choose one of the items." : `Nothing matches “${code}”.`);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "The search failed.");
     }
@@ -111,6 +107,14 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
               }}
             />
           </div>
+          {offline && (
+            <div className="mb-3">
+              <Notice tone="warning" title="No connection">
+                You can keep selling. Stock shown is from before the connection was lost, so another
+                till may have sold some of it.
+              </Notice>
+            </div>
+          )}
           <p role="status" className="text-sm text-warning empty:hidden">
             {message}
           </p>
@@ -118,11 +122,11 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
             <ErrorState error={items.error} retry={() => void items.refetch()} />
           ) : !items.data ? (
             <Loading label="Loading items" />
-          ) : items.data.items.length === 0 ? (
+          ) : items.data.length === 0 ? (
             <EmptyState title={search ? `Nothing matches “${search}”` : "No products yet"} />
           ) : (
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-              {items.data.items.map((item) => {
+              {items.data.map((item) => {
                 const none = !item.is_service && fixed(item.sellable) < fixed(item.units);
                 return (
                   <li key={item.id}>
@@ -254,8 +258,9 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
         <PaymentDialog
           cart={cart}
           saleKey={saleKey}
-          total={totals.total}
-          shiftId={shift.id}
+          totals={totals}
+          device={device}
+          shift={shift}
           customer={customer}
           restrictions={cart.lines.flatMap((line) => rules.get(line.item.variant_id) ?? [])}
           onClose={() => setOpen(null)}

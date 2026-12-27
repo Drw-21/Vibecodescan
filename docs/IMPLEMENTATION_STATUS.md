@@ -13,7 +13,7 @@
 | 7. Pharmacy | Working. The selling rules are starting points; a pharmacist and the regulator must confirm them |
 | 8. Forecasting and insights | Working on made-up history only. No real shop's sales have been forecast yet |
 | 8. AI analyst | Built and tested with a stand-in for the outside AI service. **Never tried with the real service**, which needs a paid account |
-| 9. Selling offline | Planned |
+| 9. Selling offline | Working, tested in Chromium with the connection cut. Not tried on real phones or a real unstable network. See [OFFLINE_SELLING.md](OFFLINE_SELLING.md) |
 | 10. Security review, load tests, backups | Planned |
 
 ## Needs someone outside the software

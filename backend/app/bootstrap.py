@@ -26,6 +26,7 @@ from app.modules.purchasing.router import router as purchasing_router
 from app.modules.reporting.router import router as reporting_router
 from app.modules.sales import service as sales
 from app.modules.sales.router import router as sales_router
+from app.modules.sync.router import router as sync_router
 from app.modules.taxes.router import router as taxes_router
 from app.modules.taxes.service import seed_tax_codes
 
@@ -49,6 +50,7 @@ ROUTERS: list[APIRouter] = [
     pharmacy_router,
     insights_router,
     analyst_router,
+    sync_router,
 ]
 
 

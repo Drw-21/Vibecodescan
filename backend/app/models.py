@@ -18,6 +18,7 @@ from app.modules.pharmacy import models as pharmacy
 from app.modules.platform import models as platform
 from app.modules.purchasing import models as purchasing
 from app.modules.sales import models as sales
+from app.modules.sync import models as sync
 from app.modules.taxes import models as taxes
 
 __all__ = [
@@ -39,5 +40,6 @@ __all__ = [
     "platform",
     "purchasing",
     "sales",
+    "sync",
     "taxes",
 ]

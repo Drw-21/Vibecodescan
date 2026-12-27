@@ -3722,6 +3722,112 @@
     "title": "InvoiceOutput",
     "type": "object"
    },
+   "IssueOutput": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "details": {
+      "additionalProperties": true,
+      "title": "Details",
+      "type": "object"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "sale_id": {
+      "format": "uuid",
+      "title": "Sale Id",
+      "type": "string"
+     },
+     "sale_number": {
+      "title": "Sale Number",
+      "type": "string"
+     },
+     "settled_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Settled At"
+     },
+     "sold_at": {
+      "format": "date-time",
+      "title": "Sold At",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "branch_id",
+     "sale_id",
+     "sale_number",
+     "sold_at",
+     "kind",
+     "details",
+     "status",
+     "note",
+     "settled_at"
+    ],
+    "title": "IssueOutput",
+    "type": "object"
+   },
+   "IssueSettle": {
+    "additionalProperties": false,
+    "properties": {
+     "batch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Id"
+     },
+     "note": {
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "note"
+    ],
+    "title": "IssueSettle",
+    "type": "object"
+   },
    "JournalEntryOutput": {
     "properties": {
      "branch_id": {
@@ -4700,6 +4806,392 @@
      "two_weeks_before"
     ],
     "title": "NewProduct",
+    "type": "object"
+   },
+   "OfflineItem": {
+    "properties": {
+     "barcode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Barcode"
+     },
+     "id": {
+      "description": "The pack",
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "is_restricted": {
+      "title": "Is Restricted",
+      "type": "boolean"
+     },
+     "is_service": {
+      "title": "Is Service",
+      "type": "boolean"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "pack_name": {
+      "title": "Pack Name",
+      "type": "string"
+     },
+     "price": {
+      "title": "Price",
+      "type": "string"
+     },
+     "product_id": {
+      "format": "uuid",
+      "title": "Product Id",
+      "type": "string"
+     },
+     "sellable": {
+      "title": "Sellable",
+      "type": "string"
+     },
+     "sku": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sku"
+     },
+     "tax_rate": {
+      "title": "Tax Rate",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "units": {
+      "title": "Units",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "variant_id",
+     "product_id",
+     "label",
+     "pack_name",
+     "units",
+     "unit",
+     "price",
+     "barcode",
+     "sku",
+     "tax_rate",
+     "is_service",
+     "sellable",
+     "is_active",
+     "is_restricted"
+    ],
+    "title": "OfflineItem",
+    "type": "object"
+   },
+   "OfflineItems": {
+    "properties": {
+     "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/OfflineItem"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items",
+     "next_cursor",
+     "as_of"
+    ],
+    "title": "OfflineItems",
+    "type": "object"
+   },
+   "OfflineLine": {
+    "additionalProperties": false,
+    "properties": {
+     "discount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Discount"
+     },
+     "pack_id": {
+      "format": "uuid",
+      "title": "Pack Id",
+      "type": "string"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "gt": 0,
+      "max_digits": 18,
+      "title": "Quantity"
+     },
+     "tax_rate": {
+      "anyOf": [
+       {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Tax Rate"
+     },
+     "unit_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Unit Price"
+     }
+    },
+    "required": [
+     "pack_id",
+     "quantity",
+     "unit_price",
+     "tax_rate"
+    ],
+    "title": "OfflineLine",
+    "type": "object"
+   },
+   "OfflinePayment": {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "gt": 0,
+      "max_digits": 19,
+      "title": "Amount"
+     },
+     "method": {
+      "enum": [
+       "cash",
+       "mtn_momo",
+       "airtel_money",
+       "card",
+       "bank"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     }
+    },
+    "required": [
+     "method",
+     "amount"
+    ],
+    "title": "OfflinePayment",
+    "type": "object"
+   },
+   "OfflineSaleInput": {
+    "additionalProperties": false,
+    "description": "A sale that already happened. The Idempotency-Key is the key the till made for it.",
+    "properties": {
+     "customer_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Id"
+     },
+     "discount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Discount"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/OfflineLine"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Lines",
+      "type": "array"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "number": {
+      "maxLength": 40,
+      "pattern": "^[A-Z0-9-]+-OFF-\\d{6}-\\d{6}-[A-Z0-9]{4}$",
+      "title": "Number",
+      "type": "string"
+     },
+     "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+     },
+     "payments": {
+      "items": {
+       "$ref": "#/components/schemas/OfflinePayment"
+      },
+      "maxItems": 5,
+      "title": "Payments",
+      "type": "array"
+     },
+     "sent_at": {
+      "format": "date-time",
+      "title": "Sent At",
+      "type": "string"
+     },
+     "shift_id": {
+      "format": "uuid",
+      "title": "Shift Id",
+      "type": "string"
+     },
+     "sold_by": {
+      "format": "uuid",
+      "title": "Sold By",
+      "type": "string"
+     },
+     "tax_inclusive": {
+      "title": "Tax Inclusive",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "number",
+     "shift_id",
+     "sold_by",
+     "occurred_at",
+     "sent_at",
+     "tax_inclusive",
+     "lines",
+     "payments"
+    ],
+    "title": "OfflineSaleInput",
+    "type": "object"
+   },
+   "OfflineSaleResult": {
+    "properties": {
+     "issues": {
+      "title": "Issues",
+      "type": "integer"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "sale_id": {
+      "format": "uuid",
+      "title": "Sale Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sale_id",
+     "number",
+     "issues"
+    ],
+    "title": "OfflineSaleResult",
     "type": "object"
    },
    "OrderInput": {
@@ -5850,6 +6342,33 @@
      "items"
     ],
     "title": "Page[InvoiceOutput]",
+    "type": "object"
+   },
+   "Page_IssueOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/IssueOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[IssueOutput]",
     "type": "object"
    },
    "Page_JournalEntryOutput_": {
@@ -21360,6 +21879,334 @@
     "summary": "Read Statement",
     "tags": [
      "Purchasing"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/sync/issues": {
+   "get": {
+    "operationId": "list_issues_api_v1_organizations__organization_id__sync_issues_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "open",
+       "enum": [
+        "open",
+        "settled"
+       ],
+       "title": "Status",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_IssueOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Issues",
+    "tags": [
+     "Offline selling"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/sync/issues/{issue_id}/settle": {
+   "post": {
+    "operationId": "settle_issue_api_v1_organizations__organization_id__sync_issues__issue_id__settle_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "issue_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Issue Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IssueSettle"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/IssueOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Settle Issue",
+    "tags": [
+     "Offline selling"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/sync/items": {
+   "get": {
+    "operationId": "read_items_api_v1_organizations__organization_id__sync_items_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date-time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Since"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 500,
+       "maximum": 1000,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OfflineItems"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Items",
+    "tags": [
+     "Offline selling"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/sync/sales": {
+   "post": {
+    "operationId": "accept_sale_api_v1_organizations__organization_id__sync_sales_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OfflineSaleInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OfflineSaleResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Accept Sale",
+    "tags": [
+     "Offline selling"
     ]
    }
   },

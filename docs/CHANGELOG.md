@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 9: Selling without a connection
+- The till opens, finds items and sells without a connection. It can be installed as an app.
+- Waiting sales are sent by themselves, never twice, and a cloud button shows what is waiting.
+- A list for managers of offline sales that did not fit the stock, prices, tax or rules.
+- A till cannot be closed while its sales are waiting. Late sales correct the cash count.
+
 ## Phase 8: Insights and AI analyst
 - What to order, from forecast demand, stock on order and measured delivery times.
 - What changed between two periods, reliable trends, busy times, product and customer groups.

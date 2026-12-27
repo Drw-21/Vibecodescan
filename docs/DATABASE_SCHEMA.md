@@ -76,3 +76,8 @@ Reports have no tables. They are added up from the journal, sales and stock each
 | `forecast_runs` | Every forecast, or the reason there is none: model and version, data used, range, evaluation. Old runs are kept and compared with what happened |
 | `anomalies` | Unusual figures, the records behind them, and the review |
 | `analyst_questions` | Questions, answers, and every figure looked up. Only the person who asked can read them |
+
+## Offline selling
+| Table | Holds |
+|---|---|
+| `sync_issues` | What did not fit in a sale made without a connection, and how it was settled |

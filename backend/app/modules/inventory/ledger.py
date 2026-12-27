@@ -382,3 +382,28 @@ def ensure_batch(
             code="batch_expiry_differs",
         )
     return batch.id
+
+
+def match_shortage(
+    ctx: Context, branch_id: uuid.UUID, variant_id: uuid.UUID, batch_id: uuid.UUID
+) -> Decimal:
+    """Say which batch goods sold offline came from. Returns how much was matched.
+
+    The total does not change: the batch goes down, and the unexplained shortage goes up to zero.
+    """
+    lock_costs(ctx, branch_id, {variant_id})
+    rows = _load_balances(ctx, branch_id, {variant_id})[variant_id]
+    loose = next((b for b, _ in rows if b.batch_id is None and b.quantity < 0), None)
+    if loose is None:
+        raise Conflict("This shortage was already settled.", code="nothing_short")
+    batch = next((b for b, _ in rows if b.batch_id == batch_id and b.quantity > 0), None)
+    if batch is None:
+        raise RuleViolation("This batch has none left here.", code="batch_empty")
+    amount = min(-loose.quantity, batch.quantity)
+    batch.quantity -= amount
+    loose.quantity += amount
+    source = now_source("batch_match", "batch", batch_id)
+    _record(ctx, branch_id, variant_id, batch_id, -amount, ZERO, source)
+    _record(ctx, branch_id, variant_id, None, amount, ZERO, source)
+    ctx.db.flush()
+    return amount

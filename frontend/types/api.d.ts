@@ -2129,6 +2129,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/sync/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Issues */
+        get: operations["list_issues_api_v1_organizations__organization_id__sync_issues_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/sync/issues/{issue_id}/settle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Settle Issue */
+        post: operations["settle_issue_api_v1_organizations__organization_id__sync_issues__issue_id__settle_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/sync/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Items */
+        get: operations["read_items_api_v1_organizations__organization_id__sync_items_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/sync/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept Sale */
+        post: operations["accept_sale_api_v1_organizations__organization_id__sync_sales_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organizations/{organization_id}/tax-codes": {
         parameters: {
             query?: never;
@@ -3553,6 +3621,50 @@ export interface components {
             /** Total */
             total: string;
         };
+        /** IssueOutput */
+        IssueOutput: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Note */
+            note: string | null;
+            /**
+             * Sale Id
+             * Format: uuid
+             */
+            sale_id: string;
+            /** Sale Number */
+            sale_number: string;
+            /** Settled At */
+            settled_at: string | null;
+            /**
+             * Sold At
+             * Format: date-time
+             */
+            sold_at: string;
+            /** Status */
+            status: string;
+        };
+        /** IssueSettle */
+        IssueSettle: {
+            /** Batch Id */
+            batch_id?: string | null;
+            /** Note */
+            note: string;
+        };
         /** JournalEntryOutput */
         JournalEntryOutput: {
             /** Branch Id */
@@ -3917,6 +4029,147 @@ export interface components {
              */
             variant_id: string;
         };
+        /** OfflineItem */
+        OfflineItem: {
+            /** Barcode */
+            barcode: string | null;
+            /**
+             * Id
+             * Format: uuid
+             * @description The pack
+             */
+            id: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Is Restricted */
+            is_restricted: boolean;
+            /** Is Service */
+            is_service: boolean;
+            /** Label */
+            label: string;
+            /** Pack Name */
+            pack_name: string;
+            /** Price */
+            price: string;
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
+            /** Sellable */
+            sellable: string;
+            /** Sku */
+            sku: string | null;
+            /** Tax Rate */
+            tax_rate: string;
+            /** Unit */
+            unit: string;
+            /** Units */
+            units: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** OfflineItems */
+        OfflineItems: {
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /** Items */
+            items: components["schemas"]["OfflineItem"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+        };
+        /** OfflineLine */
+        OfflineLine: {
+            /**
+             * Discount
+             * @default 0
+             */
+            discount?: number | string;
+            /**
+             * Pack Id
+             * Format: uuid
+             */
+            pack_id: string;
+            /** Quantity */
+            quantity: number | string;
+            /** Tax Rate */
+            tax_rate: number | string;
+            /** Unit Price */
+            unit_price: number | string;
+        };
+        /** OfflinePayment */
+        OfflinePayment: {
+            /** Amount */
+            amount: number | string;
+            /**
+             * Method
+             * @enum {string}
+             */
+            method: "cash" | "mtn_momo" | "airtel_money" | "card" | "bank";
+            /** Reference */
+            reference?: string | null;
+        };
+        /**
+         * OfflineSaleInput
+         * @description A sale that already happened. The Idempotency-Key is the key the till made for it.
+         */
+        OfflineSaleInput: {
+            /** Customer Id */
+            customer_id?: string | null;
+            /**
+             * Discount
+             * @default 0
+             */
+            discount?: number | string;
+            /** Lines */
+            lines: components["schemas"]["OfflineLine"][];
+            /** Note */
+            note?: string | null;
+            /** Number */
+            number: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Payments */
+            payments: components["schemas"]["OfflinePayment"][];
+            /**
+             * Sent At
+             * Format: date-time
+             */
+            sent_at: string;
+            /**
+             * Shift Id
+             * Format: uuid
+             */
+            shift_id: string;
+            /**
+             * Sold By
+             * Format: uuid
+             */
+            sold_by: string;
+            /** Tax Inclusive */
+            tax_inclusive: boolean;
+        };
+        /** OfflineSaleResult */
+        OfflineSaleResult: {
+            /** Issues */
+            issues: number;
+            /** Number */
+            number: string;
+            /**
+             * Sale Id
+             * Format: uuid
+             */
+            sale_id: string;
+        };
         /** OrderInput */
         OrderInput: {
             /**
@@ -4276,6 +4529,13 @@ export interface components {
         Page_InvoiceOutput_: {
             /** Items */
             items: components["schemas"]["InvoiceOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[IssueOutput] */
+        Page_IssueOutput_: {
+            /** Items */
+            items: components["schemas"]["IssueOutput"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -11474,6 +11734,151 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Page_StatementLine_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_issues_api_v1_organizations__organization_id__sync_issues_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                status?: "open" | "settled";
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_IssueOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    settle_issue_api_v1_organizations__organization_id__sync_issues__issue_id__settle_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                issue_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IssueSettle"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IssueOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_items_api_v1_organizations__organization_id__sync_items_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                since?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfflineItems"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    accept_sale_api_v1_organizations__organization_id__sync_sales_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfflineSaleInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfflineSaleResult"];
                 };
             };
             /** @description Validation Error */

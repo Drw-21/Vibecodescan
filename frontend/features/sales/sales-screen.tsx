@@ -11,6 +11,7 @@ import { useOrganization, useOrgList } from "@/hooks/use-organization";
 import { useSearch } from "@/hooks/use-search";
 import { formatDateTime } from "@/lib/dates";
 import { fixed, formatMoney } from "@/lib/money";
+import { OfflineIssues } from "@/features/offline/offline-issues";
 import { SaleDialog } from "./sale-dialog";
 import { Shifts } from "./shifts";
 
@@ -22,12 +23,17 @@ export function SalesScreen() {
         title="Sales"
         description={can("sales.view") ? `At ${branch.name}` : `Your own sales at ${branch.name}`}
       />
-      {can("shifts.manage") ? (
+      {can("shifts.manage") || can("sales.override") ? (
         <Tabs
           label="Sales"
           items={[
             { id: "sales", label: "Sales", content: <SalesList /> },
-            { id: "shifts", label: "Till shifts", content: <Shifts /> },
+            ...(can("shifts.manage")
+              ? [{ id: "shifts", label: "Till shifts", content: <Shifts /> }]
+              : []),
+            ...(can("sales.override")
+              ? [{ id: "offline", label: "Offline sales to check", content: <OfflineIssues /> }]
+              : []),
           ]}
         />
       ) : (

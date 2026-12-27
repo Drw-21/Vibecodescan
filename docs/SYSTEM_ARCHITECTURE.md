@@ -34,4 +34,6 @@ flowchart LR
   sell something twice.
 - **Background work is stored with the change that caused it** (`outbox_events`).
 - **IDs** are UUID version 7: hard to guess, sorted by time, and can be made on an offline till.
+- **Selling offline** keeps sales on the device until the server accepts them. See
+  [OFFLINE_SELLING.md](OFFLINE_SELLING.md).
 - **Times** are stored in UTC and shown in the business's time zone.

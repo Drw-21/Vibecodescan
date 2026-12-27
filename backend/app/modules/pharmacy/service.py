@@ -57,7 +57,7 @@ from app.modules.pharmacy.schemas import (
 )
 from app.modules.platform.service import next_number
 from app.modules.sales.models import Sale, SaleLine, SaleLineBatch, SaleReturn, SaleReturnLine
-from app.modules.sales.service import SaleCheck
+from app.modules.sales.service import Concern, SaleCheck
 
 # Starting points only. Each business sets the rules its own regulator requires.
 STARTING_CLASSES = [
@@ -417,6 +417,8 @@ def record_sale(ctx: Context, check: SaleCheck, sale: Sale) -> None:
             )
             if absent
         ]
+        if missing:
+            check.concerns.append(Concern("restricted", {"item": line.label, "missing": missing}))
         ctx.db.add(
             Dispensing(
                 organization_id=ctx.organization_id,

@@ -7,14 +7,21 @@ import { Dialog } from "@/components/ui/dialog";
 import { Notice } from "@/components/ui/feedback";
 import { Field, Input, Select } from "@/components/ui/field";
 import { useOrganization, useOrgWrite } from "@/hooks/use-organization";
-import { ApiError } from "@/lib/api";
+import { useSession } from "@/hooks/use-session";
+import { ApiError, isUnreachable } from "@/lib/api";
+import { isOffline } from "@/lib/connection";
+import { anyRestricted } from "@/lib/offline/items";
 import { fixed, formatMoney, isNumber, multiply, sum, toText, type Fixed } from "@/lib/money";
 import { ApprovalFields, type Approval } from "./approval";
 import type { Restriction } from "@/features/pharmacy/use-restrictions";
-import type { Cart } from "./cart";
+import type { Cart, CartTotals } from "./cart";
 import type { Customer } from "./customer-picker";
 import { HAS_REFERENCE, METHOD_NAMES, type Method } from "./methods";
+import { offlineProblem, sellOffline } from "./offline-sale";
 import type { Sale } from "./receipt";
+import type { Device, Shift } from "./till-screen";
+
+const SALE_TIMEOUT_MS = 10_000;
 
 interface Row {
   method: Method;
@@ -29,8 +36,9 @@ const valueOf = (text: string) => (isNumber(clean(text)) ? fixed(clean(text)) : 
 export function PaymentDialog({
   cart,
   saleKey,
-  total,
-  shiftId,
+  totals,
+  device,
+  shift,
   customer,
   restrictions,
   onClose,
@@ -40,8 +48,9 @@ export function PaymentDialog({
   cart: Cart;
   /** Stays the same until the sale is finished, so a lost answer never makes two sales. */
   saleKey: string;
-  total: Fixed;
-  shiftId: string;
+  totals: CartTotals;
+  device: Device;
+  shift: Shift;
   customer: Customer | null;
   /** What the law asks for, for items in this sale. */
   restrictions: Restriction[];
@@ -49,7 +58,11 @@ export function PaymentDialog({
   onPrices: (prices: { pack_id: string; price: string }[]) => void;
   onDone: (sale: Sale) => void;
 }) {
-  const { settings, can } = useOrganization();
+  const organization = useOrganization();
+  const { settings, can } = organization;
+  const session = useSession();
+  const { total } = totals;
+  const [saving, setSaving] = useState(false);
   const sell = useOrgWrite("post", "/sales");
   const [rows, setRows] = useState<Row[]>([{ method: "cash", amount: "", reference: "" }]);
   const [approval, setApproval] = useState<Approval>({ membership_id: "", pin: "" });
@@ -60,6 +73,7 @@ export function PaymentDialog({
   const [prescription, setPrescription] = useState("");
   const [pharmacist, setPharmacist] = useState<Approval>({ membership_id: "", pin: "" });
   const incomplete = (value: Approval) => !value.membership_id || value.pin.length < 4;
+  const busy = sell.isPending || saving;
   const [problem, setProblem] = useState<string | null>(null);
   const money = (value: Fixed) => formatMoney(value, settings.currency);
 
@@ -86,11 +100,45 @@ export function PaymentDialog({
 
   const submit = async () => {
     setProblem(null);
+    const paid = rows
+      .map((row, index) => ({
+        method: row.method,
+        amount: toText(amounts[index] ?? 0n),
+        reference: row.reference.trim() || null,
+      }))
+      .filter((row) => fixed(row.amount) > 0n);
+
+    /** The key stays the same, so a sale the server did receive is not made twice. */
+    const saveHere = async () => {
+      const restricted =
+        restrictions.some((rule) => rule.needs_prescription || rule.needs_pharmacist) ||
+        (await anyRestricted(
+          organization.id,
+          organization.branch.id,
+          cart.lines.map((line) => line.item.id),
+        ).catch(() => false));
+      const wait = offlineProblem(organization, { cart, totals, paid, restricted });
+      if (wait || !session.data) {
+        setProblem(wait ?? "No connection. Check your internet and try again.");
+        return;
+      }
+      setSaving(true);
+      try {
+        const sale = { key: saleKey, device, shift, cart, totals, customer, paid, change };
+        onDone(await sellOffline(organization, session.data, sale));
+      } catch {
+        setProblem("This device could not save the sale. Do not hand over the goods yet.");
+      } finally {
+        setSaving(false);
+      }
+    };
+    if (isOffline()) return saveHere();
     try {
       const sale = await sell.mutateAsync({
         key: saleKey,
+        timeout: SALE_TIMEOUT_MS,
         body: {
-          shift_id: shiftId,
+          shift_id: shift.id,
           customer_id: customer?.id ?? null,
           discount: cart.discount,
           lines: cart.lines.map((line) => ({
@@ -99,13 +147,7 @@ export function PaymentDialog({
             unit_price: line.item.price,
             discount: line.discount,
           })),
-          payments: rows
-            .map((row, index) => ({
-              method: row.method,
-              amount: toText(amounts[index] ?? 0n),
-              reference: row.reference.trim() || null,
-            }))
-            .filter((row) => fixed(row.amount) > 0n),
+          payments: paid,
           approval: needsApproval ? approval : null,
           approvals: needsPharmacist ? { pharmacist } : {},
           extras: needsPrescription ? { prescription: prescription.trim() } : {},
@@ -113,7 +155,9 @@ export function PaymentDialog({
       });
       onDone(sale);
     } catch (error) {
-      if (error instanceof ApiError && error.code === "price_changed") {
+      if (isUnreachable(error)) {
+        await saveHere();
+      } else if (error instanceof ApiError && error.code === "price_changed") {
         onPrices(error.details.prices as { pack_id: string; price: string }[]);
       } else if (error instanceof ApiError && error.code === "approval_required") {
         setNeedsApproval(error.message);
@@ -126,7 +170,7 @@ export function PaymentDialog({
   };
 
   return (
-    <Dialog open onOpenChange={(open) => !open && !sell.isPending && onClose()} title="Payment">
+    <Dialog open onOpenChange={(open) => !open && !busy && onClose()} title="Payment">
       <form
         className="space-y-4"
         noValidate
@@ -239,7 +283,7 @@ export function PaymentDialog({
           type="submit"
           size="lg"
           className="w-full"
-          busy={sell.isPending}
+          busy={busy}
           disabled={
             invalid ||
             change < 0n ||

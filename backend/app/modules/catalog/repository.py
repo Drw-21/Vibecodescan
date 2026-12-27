@@ -1,12 +1,14 @@
 import uuid
 from collections.abc import Iterable
 from dataclasses import dataclass
+from datetime import datetime
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import case, or_, select, tuple_
 from sqlalchemy.orm import Session
 
-from app.modules.catalog.models import Pack, Product, Variant
+from app.modules.catalog.models import Pack, PriceChange, Product, Variant
 
 
 def contains(term: str) -> str:
@@ -201,4 +203,49 @@ def search_packs(
             tuple_(Product.name, Variant.id, Pack.units, Pack.id) > after.scalar_subquery()
         )
     rows = db.execute(query.order_by(*order).limit(limit))
+    return [PackItem(pack, variant, product) for pack, variant, product in rows]
+
+
+def prices_at(
+    db: Session, organization_id: uuid.UUID, pack_ids: Iterable[uuid.UUID], moment: datetime
+) -> dict[uuid.UUID, Decimal]:
+    """What each pack cost at a past moment."""
+    rows = db.execute(
+        select(PriceChange.pack_id, PriceChange.new_price)
+        .where(
+            PriceChange.organization_id == organization_id,
+            PriceChange.pack_id.in_(set(pack_ids)),
+            PriceChange.created_at <= moment,
+        )
+        .order_by(PriceChange.id)
+    )
+    # Later rows replace earlier ones.
+    return dict(rows.all())
+
+
+def packs_for_tills(
+    db: Session,
+    organization_id: uuid.UUID,
+    *,
+    since: datetime | None,
+    moved: Any,
+    cursor: uuid.UUID | None,
+    limit: int,
+) -> list[PackItem]:
+    """Everything on sale, or everything that changed or moved since a moment, by pack ID."""
+    query = joined_packs().where(Pack.organization_id == organization_id)
+    if since is None:
+        query = query.where(Pack.is_active, Variant.is_active, Product.is_active)
+    else:
+        query = query.where(
+            or_(
+                Pack.updated_at >= since,
+                Variant.updated_at >= since,
+                Product.updated_at >= since,
+                Variant.id.in_(moved),
+            )
+        )
+    if cursor:
+        query = query.where(Pack.id > cursor)
+    rows = db.execute(query.order_by(Pack.id).limit(limit))
     return [PackItem(pack, variant, product) for pack, variant, product in rows]

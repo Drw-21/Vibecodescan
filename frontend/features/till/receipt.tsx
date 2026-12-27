@@ -4,6 +4,7 @@ import { Printer } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
+import { Notice } from "@/components/ui/feedback";
 import { useOrganization } from "@/hooks/use-organization";
 import type { OrgResult } from "@/lib/api";
 import { formatDateTime } from "@/lib/dates";
@@ -114,6 +115,13 @@ export function SaleDone({ sale, onClose }: { sale: Sale; onClose: () => void })
   const { settings } = useOrganization();
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()} title="Sale complete">
+      {sale.is_offline && (
+        <div className="mb-4">
+          <Notice tone="warning">
+            Saved on this device. It is sent when the connection is back.
+          </Notice>
+        </div>
+      )}
       {fixed(sale.change) > 0n && (
         <p className="mb-4 rounded-control bg-brand-soft p-3 text-center text-xl font-semibold">
           Change: {formatMoney(sale.change, settings.currency)}

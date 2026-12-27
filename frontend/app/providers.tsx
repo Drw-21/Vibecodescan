@@ -19,11 +19,13 @@ function createClient(): QueryClient {
     mutationCache: new MutationCache({ onError }),
     defaultOptions: {
       queries: {
+        // Always try: the answer may be stored on this device.
+        networkMode: "always",
         staleTime: 15_000,
         retry: (count, error) => count < 2 && isTemporary(error),
         retryDelay: (attempt) => Math.min(8000, 500 * 2 ** attempt) * (0.5 + Math.random() / 2),
       },
-      mutations: { retry: false },
+      mutations: { retry: false, networkMode: "always" },
     },
   });
   return client;
