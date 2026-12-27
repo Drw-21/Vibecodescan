@@ -250,7 +250,14 @@ def _reduce(cost: StockCost, quantity: Decimal) -> Decimal:
     return value
 
 
-def add(ctx: Context, branch_id: uuid.UUID, additions: Sequence[Adding], source: Source) -> Added:
+def add(
+    ctx: Context,
+    branch_id: uuid.UUID,
+    additions: Sequence[Adding],
+    source: Source,
+    *,
+    allow_no_batch: bool = False,
+) -> Added:
     """Bring stock in at a known value."""
     items = get_items(ctx, {addition.variant_id for addition in additions})
     stocked = [item for item in additions if items[item.variant_id].product.kind == "goods"]
@@ -260,7 +267,7 @@ def add(ctx: Context, branch_id: uuid.UUID, additions: Sequence[Adding], source:
     total = correction = ZERO
     for addition in stocked:
         item = items[addition.variant_id]
-        if item.product.track_batches and addition.batch_id is None:
+        if item.product.track_batches and addition.batch_id is None and not allow_no_batch:
             raise RuleViolation(f"{item.label} needs a batch number.", code="batch_required")
         cost = costs[addition.variant_id]
         unit = addition.value / addition.quantity

@@ -34,7 +34,7 @@ export function Notice({
   title,
   children,
 }: {
-  tone?: "info" | "warning" | "danger";
+  tone?: "info" | "good" | "warning" | "danger";
   title?: string;
   children: ReactNode;
 }) {
@@ -45,6 +45,7 @@ export function Notice({
         "rounded-control px-4 py-3 text-sm",
         {
           info: "bg-info-soft text-info",
+          good: "bg-brand-soft text-brand-strong",
           warning: "bg-warning-soft text-warning",
           danger: "bg-danger-soft text-danger",
         }[tone],

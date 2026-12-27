@@ -1,0 +1,67 @@
+[
+  {
+    "name": "one line, no tax",
+    "currency": "UGX", "tax_inclusive": true, "discount": "0",
+    "lines": [{ "quantity": "3", "unit_price": "2500", "discount": "0", "tax_rate": "0" }],
+    "expected": [{ "discount": "0", "net": "7500", "tax": "0" }]
+  },
+  {
+    "name": "tax inside the price",
+    "currency": "UGX", "tax_inclusive": true, "discount": "0",
+    "lines": [{ "quantity": "1", "unit_price": "11800", "discount": "0", "tax_rate": "0.18" }],
+    "expected": [{ "discount": "0", "net": "10000", "tax": "1800" }]
+  },
+  {
+    "name": "tax added to the price",
+    "currency": "UGX", "tax_inclusive": false, "discount": "0",
+    "lines": [{ "quantity": "3", "unit_price": "333", "discount": "0", "tax_rate": "0.18" }],
+    "expected": [{ "discount": "0", "net": "999", "tax": "180" }]
+  },
+  {
+    "name": "a whole-sale discount is shared without losing a shilling",
+    "currency": "UGX", "tax_inclusive": true, "discount": "100",
+    "lines": [
+      { "quantity": "1", "unit_price": "1000", "discount": "0", "tax_rate": "0" },
+      { "quantity": "1", "unit_price": "1000", "discount": "0", "tax_rate": "0" },
+      { "quantity": "1", "unit_price": "1000", "discount": "0", "tax_rate": "0" }
+    ],
+    "expected": [
+      { "discount": "33", "net": "967", "tax": "0" },
+      { "discount": "34", "net": "966", "tax": "0" },
+      { "discount": "33", "net": "967", "tax": "0" }
+    ]
+  },
+  {
+    "name": "line and sale discounts together, mixed tax",
+    "currency": "UGX", "tax_inclusive": true, "discount": "500",
+    "lines": [
+      { "quantity": "2", "unit_price": "5900", "discount": "800", "tax_rate": "0.18" },
+      { "quantity": "0.5", "unit_price": "4001", "discount": "0", "tax_rate": "0" }
+    ],
+    "expected": [
+      { "discount": "1223", "net": "8964", "tax": "1613" },
+      { "discount": "77", "net": "1924", "tax": "0" }
+    ]
+  },
+  {
+    "name": "everything free",
+    "currency": "UGX", "tax_inclusive": true, "discount": "1000",
+    "lines": [
+      { "quantity": "1", "unit_price": "1000", "discount": "0", "tax_rate": "0.18" },
+      { "quantity": "1", "unit_price": "0", "discount": "0", "tax_rate": "0" }
+    ],
+    "expected": [{ "discount": "1000", "net": "0", "tax": "0" }, { "discount": "0", "net": "0", "tax": "0" }]
+  },
+  {
+    "name": "a currency with cents",
+    "currency": "USD", "tax_inclusive": true, "discount": "0.10",
+    "lines": [
+      { "quantity": "3", "unit_price": "0.99", "discount": "0", "tax_rate": "0.16" },
+      { "quantity": "1", "unit_price": "10", "discount": "0", "tax_rate": "0" }
+    ],
+    "expected": [
+      { "discount": "0.02", "net": "2.54", "tax": "0.41" },
+      { "discount": "0.08", "net": "9.92", "tax": "0" }
+    ]
+  }
+]

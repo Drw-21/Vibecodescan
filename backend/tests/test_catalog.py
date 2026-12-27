@@ -13,7 +13,7 @@ def test_product_with_several_packs(business):
     )
     found = business.get("/products", params={"search": "222"})["items"]
     assert [product["id"] for product in found] == [item.id]
-    assert [pack["units"] for pack in found[0]["variants"][0]["packs"]] == ["1.000", "10.000"]
+    assert [pack["units"] for pack in found[0]["variants"][0]["packs"]] == ["1", "10"]
     assert business.get("/products", params={"search": "para 500"})["items"]
     assert business.get("/products", params={"search": "100%"})["items"] == []
 
@@ -33,8 +33,8 @@ def test_price_changes_keep_a_history(business):
     business.patch(f"/packs/{item.pack_id}", {"price": "1200"})
     history = business.get(f"/packs/{item.pack_id}/prices")
     assert [(row["old_price"], row["new_price"]) for row in history] == [
-        ("1000.0000", "1200.0000"),
-        (None, "1000.0000"),
+        ("1000", "1200"),
+        (None, "1000"),
     ]
 
 
@@ -89,10 +89,10 @@ def test_tax_rates_follow_dates(business):
         "/tax-codes",
         {"name": "VAT", "kind": "taxable", "rate": {"rate": "0.18", "valid_from": "2020-01-01"}},
     )
-    assert code["current_rate"] == "0.180000"
+    assert code["current_rate"] == "0.18"
     path = f"/tax-codes/{code['id']}/rates"
     later = (today + timedelta(days=30)).isoformat()
-    assert business.post(path, {"rate": "0.2", "valid_from": later})["current_rate"] == "0.180000"
+    assert business.post(path, {"rate": "0.2", "valid_from": later})["current_rate"] == "0.18"
     business.post(path, {"rate": "0.2", "valid_from": "2021-01-01"}, expect=422)
     business.patch(f"/tax-codes/{code['id']}", {"is_default": True})
     assert business.product().product["tax_code_id"] == code["id"]

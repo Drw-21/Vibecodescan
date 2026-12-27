@@ -25,7 +25,7 @@ def test_ids_are_version_7_and_keep_their_order():
 
 
 def test_money_is_exact():
-    assert round_money(Decimal("1000.50"), "UGX") == Decimal("1001")
+    assert round_money(Decimal("1000.5"), "UGX") == Decimal("1001")
     assert round_money(Decimal("10.005"), "USD") == Decimal("10.01")
     money = TypeAdapter(Money)
     assert money.validate_python("0.1") + money.validate_python("0.2") == Decimal("0.3")

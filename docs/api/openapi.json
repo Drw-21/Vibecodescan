@@ -724,6 +724,52 @@
     "title": "BranchUpdate",
     "type": "object"
    },
+   "CashMovementInput": {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "gt": 0,
+      "max_digits": 19,
+      "title": "Amount"
+     },
+     "kind": {
+      "enum": [
+       "to_bank",
+       "from_bank",
+       "to_owner"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "required": [
+     "kind",
+     "amount"
+    ],
+    "title": "CashMovementInput",
+    "type": "object"
+   },
    "CategoryInput": {
     "additionalProperties": false,
     "properties": {
@@ -836,6 +882,403 @@
      "counted"
     ],
     "title": "CountLineInput",
+    "type": "object"
+   },
+   "CustomerCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "address": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "credit_limit": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Credit Limit"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "format": "email",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "tax_number": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tax Number"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "CustomerCreate",
+    "type": "object"
+   },
+   "CustomerOutput": {
+    "properties": {
+     "address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "balance": {
+      "title": "Balance",
+      "type": "string"
+     },
+     "credit_limit": {
+      "title": "Credit Limit",
+      "type": "string"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "loyalty_points": {
+      "title": "Loyalty Points",
+      "type": "integer"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "tax_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tax Number"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "phone",
+     "email",
+     "tax_number",
+     "address",
+     "note",
+     "credit_limit",
+     "loyalty_points",
+     "is_active",
+     "balance"
+    ],
+    "title": "CustomerOutput",
+    "type": "object"
+   },
+   "CustomerPaymentInput": {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "gt": 0,
+      "max_digits": 19,
+      "title": "Amount"
+     },
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "method": {
+      "enum": [
+       "cash",
+       "mtn_momo",
+       "airtel_money",
+       "card",
+       "bank"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "shift_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Shift Id"
+     }
+    },
+    "required": [
+     "amount",
+     "method",
+     "branch_id"
+    ],
+    "title": "CustomerPaymentInput",
+    "type": "object"
+   },
+   "CustomerPaymentOutput": {
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "balance": {
+      "title": "Balance",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "number",
+     "amount",
+     "balance"
+    ],
+    "title": "CustomerPaymentOutput",
+    "type": "object"
+   },
+   "CustomerUpdate": {
+    "additionalProperties": false,
+    "properties": {
+     "address": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "credit_limit": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 4,
+        "ge": 0,
+        "max_digits": 19
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Credit Limit"
+     },
+     "email": {
+      "anyOf": [
+       {
+        "format": "email",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "tax_number": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tax Number"
+     }
+    },
+    "title": "CustomerUpdate",
     "type": "object"
    },
    "Decision": {
@@ -1546,6 +1989,31 @@
     "title": "LoginInput",
     "type": "object"
    },
+   "ManagerApproval": {
+    "additionalProperties": false,
+    "description": "A manager confirms a restricted action at someone else's till.",
+    "properties": {
+     "membership_id": {
+      "format": "uuid",
+      "title": "Membership Id",
+      "type": "string"
+     },
+     "pin": {
+      "format": "password",
+      "maxLength": 8,
+      "minLength": 4,
+      "title": "Pin",
+      "type": "string",
+      "writeOnly": true
+     }
+    },
+    "required": [
+     "membership_id",
+     "pin"
+    ],
+    "title": "ManagerApproval",
+    "type": "object"
+   },
    "ManualEntry": {
     "additionalProperties": false,
     "properties": {
@@ -1786,6 +2254,24 @@
      }
     },
     "title": "MemberUpdate",
+    "type": "object"
+   },
+   "MethodTotal": {
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "method": {
+      "title": "Method",
+      "type": "string"
+     }
+    },
+    "required": [
+     "method",
+     "amount"
+    ],
+    "title": "MethodTotal",
     "type": "object"
    },
    "MovementOutput": {
@@ -2621,6 +3107,33 @@
     "title": "Page[AuditOutput]",
     "type": "object"
    },
+   "Page_CustomerOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/CustomerOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[CustomerOutput]",
+    "type": "object"
+   },
    "Page_JournalEntryOutput_": {
     "properties": {
      "items": {
@@ -2702,6 +3215,87 @@
     "title": "Page[ProductOutput]",
     "type": "object"
    },
+   "Page_SaleSummary_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/SaleSummary"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[SaleSummary]",
+    "type": "object"
+   },
+   "Page_ShiftOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ShiftOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[ShiftOutput]",
+    "type": "object"
+   },
+   "Page_StatementLine_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/StatementLine"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[StatementLine]",
+    "type": "object"
+   },
    "Page_StockOutput_": {
     "properties": {
      "items": {
@@ -2727,6 +3321,33 @@
      "items"
     ],
     "title": "Page[StockOutput]",
+    "type": "object"
+   },
+   "Page_TillItem_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/TillItem"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[TillItem]",
     "type": "object"
    },
    "Page_TransferOutput_": {
@@ -2816,6 +3437,97 @@
      "email"
     ],
     "title": "PasswordResetRequest",
+    "type": "object"
+   },
+   "PaymentInput": {
+    "additionalProperties": false,
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "gt": 0,
+      "max_digits": 19,
+      "title": "Amount"
+     },
+     "method": {
+      "enum": [
+       "cash",
+       "mtn_momo",
+       "airtel_money",
+       "card",
+       "bank",
+       "credit",
+       "loyalty"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     }
+    },
+    "required": [
+     "method",
+     "amount"
+    ],
+    "title": "PaymentInput",
+    "type": "object"
+   },
+   "PaymentOutput": {
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_verified": {
+      "title": "Is Verified",
+      "type": "boolean"
+     },
+     "method": {
+      "title": "Method",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     }
+    },
+    "required": [
+     "id",
+     "method",
+     "amount",
+     "reference",
+     "is_verified"
+    ],
+    "title": "PaymentOutput",
     "type": "object"
    },
    "Permission": {
@@ -3306,6 +4018,194 @@
     "title": "RegisterInput",
     "type": "object"
    },
+   "ReturnCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "approval": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ManagerApproval"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/ReturnLineInput"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Lines",
+      "type": "array"
+     },
+     "reason": {
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     },
+     "refunds": {
+      "items": {
+       "$ref": "#/components/schemas/PaymentInput"
+      },
+      "maxItems": 6,
+      "title": "Refunds",
+      "type": "array"
+     },
+     "shift_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Shift Id"
+     }
+    },
+    "required": [
+     "reason",
+     "lines",
+     "refunds"
+    ],
+    "title": "ReturnCreate",
+    "type": "object"
+   },
+   "ReturnLineInput": {
+    "additionalProperties": false,
+    "properties": {
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "gt": 0,
+      "max_digits": 18,
+      "title": "Quantity"
+     },
+     "restock": {
+      "default": false,
+      "title": "Restock",
+      "type": "boolean"
+     },
+     "sale_line_id": {
+      "format": "uuid",
+      "title": "Sale Line Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sale_line_id",
+     "quantity"
+    ],
+    "title": "ReturnLineInput",
+    "type": "object"
+   },
+   "ReturnLineOutput": {
+    "properties": {
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "restocked": {
+      "title": "Restocked",
+      "type": "boolean"
+     },
+     "sale_line_id": {
+      "format": "uuid",
+      "title": "Sale Line Id",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sale_line_id",
+     "quantity",
+     "total",
+     "restocked"
+    ],
+    "title": "ReturnLineOutput",
+    "type": "object"
+   },
+   "ReturnOutput": {
+    "properties": {
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/ReturnLineOutput"
+      },
+      "title": "Lines",
+      "type": "array"
+     },
+     "net": {
+      "title": "Net",
+      "type": "string"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+     },
+     "payments": {
+      "items": {
+       "$ref": "#/components/schemas/PaymentOutput"
+      },
+      "title": "Payments",
+      "type": "array"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "sale_id": {
+      "format": "uuid",
+      "title": "Sale Id",
+      "type": "string"
+     },
+     "tax": {
+      "title": "Tax",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "number",
+     "sale_id",
+     "occurred_at",
+     "reason",
+     "net",
+     "tax",
+     "total",
+     "lines",
+     "payments"
+    ],
+    "title": "ReturnOutput",
+    "type": "object"
+   },
    "ReversalInput": {
     "additionalProperties": false,
     "properties": {
@@ -3377,6 +4277,712 @@
      "is_system"
     ],
     "title": "RoleOutput",
+    "type": "object"
+   },
+   "SaleCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "approval": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ManagerApproval"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "customer_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Id"
+     },
+     "discount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Discount"
+     },
+     "extras": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "maxProperties": 10,
+      "title": "Extras",
+      "type": "object"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/SaleLineInput"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Lines",
+      "type": "array"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "payments": {
+      "items": {
+       "$ref": "#/components/schemas/PaymentInput"
+      },
+      "maxItems": 6,
+      "title": "Payments",
+      "type": "array"
+     },
+     "shift_id": {
+      "format": "uuid",
+      "title": "Shift Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "shift_id",
+     "lines",
+     "payments"
+    ],
+    "title": "SaleCreate",
+    "type": "object"
+   },
+   "SaleLineInput": {
+    "additionalProperties": false,
+    "properties": {
+     "discount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Discount"
+     },
+     "pack_id": {
+      "format": "uuid",
+      "title": "Pack Id",
+      "type": "string"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "gt": 0,
+      "max_digits": 18,
+      "title": "Quantity"
+     },
+     "unit_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Unit Price"
+     }
+    },
+    "required": [
+     "pack_id",
+     "quantity",
+     "unit_price"
+    ],
+    "title": "SaleLineInput",
+    "type": "object"
+   },
+   "SaleLineOutput": {
+    "properties": {
+     "cost": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cost"
+     },
+     "discount": {
+      "title": "Discount",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "net": {
+      "title": "Net",
+      "type": "string"
+     },
+     "pack_id": {
+      "format": "uuid",
+      "title": "Pack Id",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "returned": {
+      "title": "Returned",
+      "type": "string"
+     },
+     "tax": {
+      "title": "Tax",
+      "type": "string"
+     },
+     "tax_rate": {
+      "title": "Tax Rate",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     },
+     "unit_price": {
+      "title": "Unit Price",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "pack_id",
+     "variant_id",
+     "label",
+     "quantity",
+     "unit_price",
+     "discount",
+     "tax_rate",
+     "net",
+     "tax",
+     "total",
+     "returned",
+     "cost"
+    ],
+    "title": "SaleLineOutput",
+    "type": "object"
+   },
+   "SaleOutput": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "change": {
+      "title": "Change",
+      "type": "string"
+     },
+     "cost": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cost"
+     },
+     "created_by": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created By"
+     },
+     "customer_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Id"
+     },
+     "customer_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Name"
+     },
+     "discount": {
+      "title": "Discount",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_offline": {
+      "title": "Is Offline",
+      "type": "boolean"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/SaleLineOutput"
+      },
+      "title": "Lines",
+      "type": "array"
+     },
+     "net": {
+      "title": "Net",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+     },
+     "payments": {
+      "items": {
+       "$ref": "#/components/schemas/PaymentOutput"
+      },
+      "title": "Payments",
+      "type": "array"
+     },
+     "points_earned": {
+      "title": "Points Earned",
+      "type": "integer"
+     },
+     "returned_total": {
+      "title": "Returned Total",
+      "type": "string"
+     },
+     "shift_id": {
+      "format": "uuid",
+      "title": "Shift Id",
+      "type": "string"
+     },
+     "tax": {
+      "title": "Tax",
+      "type": "string"
+     },
+     "tendered": {
+      "title": "Tendered",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "number",
+     "branch_id",
+     "shift_id",
+     "customer_id",
+     "customer_name",
+     "occurred_at",
+     "discount",
+     "net",
+     "tax",
+     "total",
+     "cost",
+     "tendered",
+     "change",
+     "returned_total",
+     "points_earned",
+     "note",
+     "created_by",
+     "is_offline",
+     "lines",
+     "payments"
+    ],
+    "title": "SaleOutput",
+    "type": "object"
+   },
+   "SaleSummary": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "created_by": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created By"
+     },
+     "customer_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Name"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_offline": {
+      "title": "Is Offline",
+      "type": "boolean"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+     },
+     "returned_total": {
+      "title": "Returned Total",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "number",
+     "branch_id",
+     "customer_name",
+     "occurred_at",
+     "total",
+     "returned_total",
+     "created_by",
+     "is_offline"
+    ],
+    "title": "SaleSummary",
+    "type": "object"
+   },
+   "ShiftClose": {
+    "additionalProperties": false,
+    "properties": {
+     "counted_cash": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Counted Cash"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "required": [
+     "counted_cash"
+    ],
+    "title": "ShiftClose",
+    "type": "object"
+   },
+   "ShiftOpen": {
+    "additionalProperties": false,
+    "properties": {
+     "device_id": {
+      "format": "uuid",
+      "title": "Device Id",
+      "type": "string"
+     },
+     "opening_float": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Opening Float"
+     }
+    },
+    "required": [
+     "device_id",
+     "opening_float"
+    ],
+    "title": "ShiftOpen",
+    "type": "object"
+   },
+   "ShiftOutput": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "closed_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Closed At"
+     },
+     "counted_cash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Counted Cash"
+     },
+     "device_id": {
+      "format": "uuid",
+      "title": "Device Id",
+      "type": "string"
+     },
+     "difference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Difference"
+     },
+     "expected_cash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Cash"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "opened_at": {
+      "format": "date-time",
+      "title": "Opened At",
+      "type": "string"
+     },
+     "opened_by": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opened By"
+     },
+     "opening_float": {
+      "title": "Opening Float",
+      "type": "string"
+     },
+     "totals": {
+      "items": {
+       "$ref": "#/components/schemas/MethodTotal"
+      },
+      "title": "Totals",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "branch_id",
+     "device_id",
+     "opened_by",
+     "opened_at",
+     "opening_float",
+     "closed_at",
+     "expected_cash",
+     "counted_cash",
+     "difference",
+     "note",
+     "totals"
+    ],
+    "title": "ShiftOutput",
+    "type": "object"
+   },
+   "StatementLine": {
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "entry_date": {
+      "format": "date",
+      "title": "Entry Date",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     }
+    },
+    "required": [
+     "id",
+     "entry_date",
+     "occurred_at",
+     "description",
+     "reference",
+     "amount"
+    ],
+    "title": "StatementLine",
     "type": "object"
    },
    "StockOutput": {
@@ -3582,6 +5188,98 @@
      }
     },
     "title": "TaxCodeUpdate",
+    "type": "object"
+   },
+   "TillItem": {
+    "description": "One pack that can be sold, with what the till needs to price it.",
+    "properties": {
+     "barcode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Barcode"
+     },
+     "id": {
+      "description": "The pack",
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_service": {
+      "title": "Is Service",
+      "type": "boolean"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "pack_name": {
+      "title": "Pack Name",
+      "type": "string"
+     },
+     "price": {
+      "title": "Price",
+      "type": "string"
+     },
+     "product_id": {
+      "format": "uuid",
+      "title": "Product Id",
+      "type": "string"
+     },
+     "sellable": {
+      "title": "Sellable",
+      "type": "string"
+     },
+     "sku": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sku"
+     },
+     "tax_rate": {
+      "title": "Tax Rate",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "units": {
+      "title": "Units",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "variant_id",
+     "product_id",
+     "label",
+     "pack_name",
+     "units",
+     "unit",
+     "price",
+     "barcode",
+     "sku",
+     "tax_rate",
+     "is_service",
+     "sellable"
+    ],
+    "title": "TillItem",
     "type": "object"
    },
    "TransferCreate": {
@@ -5392,6 +7090,495 @@
     ]
    }
   },
+  "/api/v1/organizations/{organization_id}/customers": {
+   "get": {
+    "operationId": "list_customers_api_v1_organizations__organization_id__customers_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "in": "query",
+      "name": "owing_only",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Owing Only",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_CustomerOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Customers",
+    "tags": [
+     "Customers"
+    ]
+   },
+   "post": {
+    "operationId": "create_customer_api_v1_organizations__organization_id__customers_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CustomerOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Customer",
+    "tags": [
+     "Customers"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/customers/{customer_id}": {
+   "get": {
+    "operationId": "read_customer_api_v1_organizations__organization_id__customers__customer_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "customer_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Customer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CustomerOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Customer",
+    "tags": [
+     "Customers"
+    ]
+   },
+   "patch": {
+    "operationId": "update_customer_api_v1_organizations__organization_id__customers__customer_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "customer_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Customer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CustomerOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Customer",
+    "tags": [
+     "Customers"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/customers/{customer_id}/erase": {
+   "post": {
+    "operationId": "erase_customer_api_v1_organizations__organization_id__customers__customer_id__erase_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "customer_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Customer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Erase Customer",
+    "tags": [
+     "Customers"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/customers/{customer_id}/payments": {
+   "post": {
+    "operationId": "take_payment_api_v1_organizations__organization_id__customers__customer_id__payments_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "customer_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Customer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerPaymentInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CustomerPaymentOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Take Payment",
+    "tags": [
+     "Customers"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/customers/{customer_id}/statement": {
+   "get": {
+    "operationId": "read_statement_api_v1_organizations__organization_id__customers__customer_id__statement_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "customer_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Customer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_StatementLine_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Statement",
+    "tags": [
+     "Customers"
+    ]
+   }
+  },
   "/api/v1/organizations/{organization_id}/devices": {
    "get": {
     "operationId": "list_devices_api_v1_organizations__organization_id__devices_get",
@@ -5550,6 +7737,68 @@
     "summary": "Update Device",
     "tags": [
      "Organizations"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/devices/{device_id}/shift": {
+   "get": {
+    "description": "The open shift of a till, or null when the till is closed.",
+    "operationId": "read_current_shift_api_v1_organizations__organization_id__devices__device_id__shift_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "device_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Device Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/ShiftOutput"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Response Read Current Shift Api V1 Organizations  Organization Id  Devices  Device Id  Shift Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Current Shift",
+    "tags": [
+     "Tills"
     ]
    }
   },
@@ -6862,6 +9111,413 @@
     ]
    }
   },
+  "/api/v1/organizations/{organization_id}/sales": {
+   "get": {
+    "description": "Newest first. People who may not view all sales get only their own.",
+    "operationId": "list_sales_api_v1_organizations__organization_id__sales_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "number",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 40,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "customer_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date-time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Since"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date-time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Until"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_SaleSummary_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Sales",
+    "tags": [
+     "Sales"
+    ]
+   },
+   "post": {
+    "operationId": "create_sale_api_v1_organizations__organization_id__sales_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SaleCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SaleOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Sale",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/sales/{sale_id}": {
+   "get": {
+    "operationId": "read_sale_api_v1_organizations__organization_id__sales__sale_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sale_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Sale Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SaleOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Sale",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/sales/{sale_id}/returns": {
+   "get": {
+    "operationId": "list_returns_api_v1_organizations__organization_id__sales__sale_id__returns_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sale_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Sale Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ReturnOutput"
+         },
+         "title": "Response List Returns Api V1 Organizations  Organization Id  Sales  Sale Id  Returns Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Returns",
+    "tags": [
+     "Sales"
+    ]
+   },
+   "post": {
+    "operationId": "create_return_api_v1_organizations__organization_id__sales__sale_id__returns_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "sale_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Sale Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReturnCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReturnOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Return",
+    "tags": [
+     "Sales"
+    ]
+   }
+  },
   "/api/v1/organizations/{organization_id}/settings": {
    "get": {
     "operationId": "read_settings_api_v1_organizations__organization_id__settings_get",
@@ -6953,6 +9609,282 @@
     "summary": "Update Settings",
     "tags": [
      "Organizations"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/shifts": {
+   "get": {
+    "operationId": "list_shifts_api_v1_organizations__organization_id__shifts_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 25,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_ShiftOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Shifts",
+    "tags": [
+     "Tills"
+    ]
+   },
+   "post": {
+    "operationId": "open_shift_api_v1_organizations__organization_id__shifts_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ShiftOpen"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ShiftOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Open Shift",
+    "tags": [
+     "Tills"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/shifts/{shift_id}/cash": {
+   "post": {
+    "operationId": "move_cash_api_v1_organizations__organization_id__shifts__shift_id__cash_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "shift_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Shift Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CashMovementInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ShiftOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Move Cash",
+    "tags": [
+     "Tills"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/shifts/{shift_id}/close": {
+   "post": {
+    "operationId": "close_shift_api_v1_organizations__organization_id__shifts__shift_id__close_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "shift_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Shift Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ShiftClose"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ShiftOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Close Shift",
+    "tags": [
+     "Tills"
     ]
    }
   },
@@ -8028,6 +10960,123 @@
     "summary": "Add Tax Rate",
     "tags": [
      "Tax"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/till/items": {
+   "get": {
+    "description": "What can be sold, with prices, tax and stock. A search returns one page only.",
+    "operationId": "list_till_items_api_v1_organizations__organization_id__till_items_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "in": "query",
+      "name": "category_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 40,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_TillItem_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Till Items",
+    "tags": [
+     "Sales"
     ]
    }
   },

@@ -7,6 +7,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 from sqlalchemy import select, update
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session
 
 from app.core.context import Context
@@ -98,7 +99,7 @@ def rates_on(ctx: Context, code_ids: Iterable[uuid.UUID], day: date) -> dict[uui
             TaxRate.valid_from <= day,
         )
         .order_by(TaxRate.tax_code_id, TaxRate.valid_from.desc())
-        .distinct(TaxRate.tax_code_id)
+        .ext(distinct_on(TaxRate.tax_code_id))
     )
     found = dict(list(rows))
     return {code_id: found.get(code_id, ZERO) for code_id in wanted}

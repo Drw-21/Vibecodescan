@@ -47,10 +47,27 @@ def create_organization(db: Session, user_id: uuid.UUID, data: OrganizationCreat
     set_tenant(db, organization_id=organization.id, user_id=user_id)
     db.add(organization)
     db.flush()
-    db.add(Branch(organization_id=organization.id, name=data.branch_name, code=data.branch_code))
+    branch = Branch(
+        id=new_id(),
+        organization_id=organization.id,
+        name=data.branch_name,
+        code=data.branch_code,
+    )
+    db.add(branch)
     db.flush()
+    _add_first_till(db, branch)
     organization_created(db, organization, user_id)
     return organization
+
+
+def _add_first_till(db: Session, branch: Branch) -> None:
+    """Every branch can sell straight away. More tills can be added later."""
+    db.add(
+        Device(
+            organization_id=branch.organization_id, branch_id=branch.id, name="Till 1", code="T01"
+        )
+    )
+    db.flush()
 
 
 def get_organization(ctx: Context) -> Organization:
@@ -110,6 +127,7 @@ def create_branch(ctx: Context, data: BranchCreate) -> Branch:
     branch = Branch(organization_id=ctx.organization_id, **data.model_dump())
     ctx.db.add(branch)
     ctx.db.flush()
+    _add_first_till(ctx.db, branch)
     record(ctx, "branch.created", "branch", branch.id, name=branch.name, code=branch.code)
     return branch
 
@@ -143,11 +161,13 @@ def create_device(ctx: Context, data: DeviceCreate) -> Device:
     get_branch(ctx, data.branch_id, must_be_active=True)
     taken = ctx.db.scalar(
         select(Device.id).where(
-            Device.organization_id == ctx.organization_id, Device.code == data.code
+            Device.organization_id == ctx.organization_id,
+            Device.branch_id == data.branch_id,
+            Device.code == data.code,
         )
     )
     if taken:
-        raise Conflict("Another till already uses this code.", code="code_taken")
+        raise Conflict("Another till of this branch already uses this code.", code="code_taken")
     device = Device(organization_id=ctx.organization_id, **data.model_dump())
     ctx.db.add(device)
     ctx.db.flush()

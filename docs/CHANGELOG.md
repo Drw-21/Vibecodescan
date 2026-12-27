@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 3: Till and customers
+- Till with barcode scanning, discounts, split payments, credit, loyalty points and printed receipts.
+- Opening and closing of tills with a cash count, and cash moved to or from the bank or owner.
+- Returns and refunds. Large discounts, extra credit and refunds need a manager's PIN.
+- Customers with credit limits, payments, account history, and erasing of personal details.
+- Every new branch starts with one till. Till codes are unique within a branch.
+
 ## Phase 2: Products, stock and accounting engine
 - Products with sizes, packs, barcodes, price history, and import from a spreadsheet.
 - Stock by branch and batch: earliest expiry first, expired stock never sold, weighted average cost.

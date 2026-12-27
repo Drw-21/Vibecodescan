@@ -6,7 +6,7 @@
 |---|---|
 | 1. Accounts, businesses, branches, staff, security | Working |
 | 2. Products, stock and accounting engine | Working. Journal screens come with Phase 5 |
-| 3. Selling and customers | Planned |
+| 3. Till, sales and customers | Working. Receipts print through the browser; tested without a real receipt printer or scanner |
 | 4. Purchasing and suppliers | Planned |
 | 5. Accounting reports, expenses, employees | Planned |
 | 6. Dashboard | Planned |

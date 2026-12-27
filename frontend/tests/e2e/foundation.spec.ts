@@ -20,7 +20,7 @@ test("an owner registers, adds a branch and a till, and signs back in", async ({
 
   await page.getByRole("button", { name: "Add till" }).click();
   await page.getByLabel("Name").fill("Front counter");
-  await page.getByLabel("Short code").fill("T01");
+  await page.getByLabel("Short code").fill("T02");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("cell", { name: "Front counter", exact: true })).toBeVisible();
 

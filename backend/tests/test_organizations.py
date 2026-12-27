@@ -138,9 +138,9 @@ def test_built_in_roles_cannot_be_changed(business):
 
 def test_till_codes(business):
     device = business.post(
-        "/devices", {"branch_id": business.branch["id"], "name": "Front", "code": "T01"}
+        "/devices", {"branch_id": business.branch["id"], "name": "Front", "code": "T02"}
     )
     assert device["is_active"]
     business.post(
-        "/devices", {"branch_id": business.branch["id"], "name": "Back", "code": "T01"}, expect=409
+        "/devices", {"branch_id": business.branch["id"], "name": "Back", "code": "T02"}, expect=409
     )

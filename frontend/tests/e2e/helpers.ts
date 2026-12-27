@@ -21,6 +21,54 @@ export async function setUpBusiness(page: Page, name = "Kira Shop", type = "gene
   return { email, organizationId };
 }
 
+/** Prepares data through the API as the signed-in person, to keep tests short. */
+export async function api<T>(page: Page, method: string, path: string, body?: unknown): Promise<T> {
+  const organizationId = new URL(page.url()).pathname.split("/")[2] ?? "";
+  return page.evaluate(
+    async ({ method, path, body, organizationId }) => {
+      const me = (await (await fetch("/api/v1/auth/me")).json()) as { csrf_token: string };
+      const response = await fetch(`/api/v1/organizations/${organizationId}${path}`, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": me.csrf_token,
+          "Idempotency-Key": crypto.randomUUID(),
+        },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      const text = await response.text();
+      if (!response.ok) throw new Error(`${method} ${path}: ${text}`);
+      return (text ? JSON.parse(text) : null) as T;
+    },
+    { method, path, body, organizationId },
+  );
+}
+
+interface Created {
+  id: string;
+  variants: { id: string; packs: { id: string }[] }[];
+}
+
+/** A product with stock, and optionally a barcode. */
+export async function addProduct(
+  page: Page,
+  product: { name: string; price: string; cost: string; stock: string; barcode?: string },
+) {
+  const pack = { name: "piece", price: product.price, barcode: product.barcode ?? null };
+  const created = await api<Created>(page, "POST", "/products", {
+    name: product.name,
+    variants: [{ packs: [pack] }],
+  });
+  const [branch] = await api<{ id: string }[]>(page, "GET", "/branches");
+  const variantId = created.variants[0]?.id;
+  await api(page, "POST", "/stock/adjustments", {
+    branch_id: branch?.id,
+    kind: "opening",
+    lines: [{ variant_id: variantId, quantity: product.stock, unit_cost: product.cost }],
+  });
+  return { ...created, variantId, branchId: branch?.id };
+}
+
 /** Fails on accessibility problems that automated checks can find. */
 export async function expectAccessible(page: Page) {
   const results = await new AxeBuilder({ page })

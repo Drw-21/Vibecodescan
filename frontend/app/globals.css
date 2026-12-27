@@ -49,16 +49,12 @@
   }
 }
 
+/* Only the marked copy, which sits directly in the page body, is printed. */
 @media print {
-  body * {
-    visibility: hidden;
+  body:has(> [data-print]) > :not([data-print]) {
+    display: none !important;
   }
-  [data-print],
-  [data-print] * {
-    visibility: visible;
-  }
-  [data-print] {
-    position: absolute;
-    inset: 0 auto auto 0;
+  @page {
+    margin: 4mm;
   }
 }

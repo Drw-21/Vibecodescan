@@ -54,11 +54,11 @@ class Branch(TenantMixin, Base):
 
 
 class Device(TenantMixin, Base):
-    """A till. Its code goes into receipt numbers, so tills never produce the same number."""
+    """A till. Receipt numbers hold the branch and till codes, so tills never share a number."""
 
     __tablename__ = "devices"
     __table_args__ = tenant_table(
-        UniqueConstraint("organization_id", "code"),
+        UniqueConstraint("organization_id", "branch_id", "code"),
         CheckConstraint("code ~ '^[A-Z0-9]{2,8}$'", name="code_format"),
         links={"branch_id": "branches"},
     )

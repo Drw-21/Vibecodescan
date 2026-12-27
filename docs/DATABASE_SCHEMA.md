@@ -30,3 +30,14 @@ PostgreSQL 17. The exact definition is in `backend/migrations`. Every business t
 | `accounting_locks` | The date up to which the books are closed |
 
 PostgreSQL refuses an entry whose debits and credits differ, and any entry in closed books.
+
+## Selling
+| Table | Holds |
+|---|---|
+| `customers` | Customer details and credit limit. What they owe is always added up from `journal_lines.customer_id` |
+| `customer_payments` | Money customers paid towards their debt |
+| `loyalty_movements` | Points earned and used. Can only be added to |
+| `shifts`, `cash_movements` | Each opening and closing of a till, and cash moved in or out |
+| `payments` | All money received or given back, for any reason. Can only be added to. `is_verified` is false for everything typed in by a person |
+| `sales`, `sale_lines`, `sale_line_batches` | Sales, with the price, tax rate, cost and batches of each line |
+| `sale_returns`, `sale_return_lines` | Returned goods and refunds |

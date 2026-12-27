@@ -1,4 +1,13 @@
-import { Boxes, Building2, LayoutDashboard, Tag, type LucideIcon } from "lucide-react";
+import {
+  Boxes,
+  Building2,
+  LayoutDashboard,
+  ReceiptText,
+  ScanBarcode,
+  Tag,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 export interface NavigationItem {
   label: string;
@@ -11,6 +20,9 @@ export interface NavigationItem {
 
 export const NAVIGATION: NavigationItem[] = [
   { label: "Overview", path: "dashboard", icon: LayoutDashboard, anyOf: [] },
+  { label: "Till", path: "till", icon: ScanBarcode, anyOf: ["sales.create"] },
+  { label: "Sales", path: "sales", icon: ReceiptText, anyOf: ["sales.create", "sales.view"] },
+  { label: "Customers", path: "customers", icon: Users, anyOf: ["customers.view"] },
   { label: "Products", path: "products", icon: Tag, anyOf: ["products.view"] },
   { label: "Stock", path: "stock", icon: Boxes, anyOf: ["stock.view"] },
   { label: "Business and staff", path: "settings", icon: Building2, anyOf: [] },

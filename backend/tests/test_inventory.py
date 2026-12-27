@@ -76,9 +76,9 @@ def test_opening_stock_updates_quantity_value_and_books(business, owner_db):
     item = business.product(stock="10", cost="600")
     row = business.stock_of(item.variant_id)
     assert (row["on_hand"], row["value"], row["average_cost"]) == (
-        "10.000",
-        "6000.0000",
-        "600.000000",
+        "10",
+        "6000",
+        "600",
     )
     assert business.balances() == {
         "inventory": Decimal(6000),
@@ -90,10 +90,10 @@ def test_opening_stock_updates_quantity_value_and_books(business, owner_db):
 def test_weighted_average_cost(business, owner_db):
     item = business.product(stock="10", cost="600")
     business.add_stock(item.variant_id, "30", "1000")
-    assert business.stock_of(item.variant_id)["average_cost"] == "900.000000"
+    assert business.stock_of(item.variant_id)["average_cost"] == "900"
     [piece] = sell(business, item, "4")
     assert piece.value == 3600
-    assert business.stock_of(item.variant_id)["average_cost"] == "900.000000"
+    assert business.stock_of(item.variant_id)["average_cost"] == "900"
     assert_books_agree(owner_db, business.id)
 
 
@@ -103,7 +103,7 @@ def test_awkward_costs_leave_no_value_behind(business, owner_db):
     for _ in range(7):
         sell(business, item, "1")
     row = business.stock_of(item.variant_id)
-    assert (row["on_hand"], row["value"]) == ("0.000", "0.0000")
+    assert (row["on_hand"], row["value"]) == ("0", "0")
     assert_books_agree(owner_db, business.id)
 
 
@@ -114,12 +114,12 @@ def test_earliest_expiry_is_used_first_and_expired_is_never_sold(business, owner
     business.add_stock(item.variant_id, "5", "100", batch="LAST-DAY", expiry=day(0))
     business.add_stock(item.variant_id, "5", "100", batch="OLD", expiry=day(-1))
     row = business.stock_of(item.variant_id)
-    assert (row["on_hand"], row["sellable"]) == ("20.000", "15.000")
+    assert (row["on_hand"], row["sellable"]) == ("20", "15")
     sell(business, item, "8")
     assert business.batches_of(item.variant_id) == {
-        "OLD": "5.000",
-        "SOON": "2.000",
-        "LATE": "5.000",
+        "OLD": "5",
+        "SOON": "2",
+        "LATE": "5",
     }
     with pytest.raises(Conflict, match="Only 7"):
         sell(business, item, "8")
@@ -152,7 +152,7 @@ def test_stock_cannot_go_below_zero(business, owner_db):
     problem = adjust(business, "damaged", item, "4", expect=409)
     assert problem["code"] == "insufficient_stock"
     assert problem["details"]["items"][0]["available"] == "3"
-    assert business.stock_of(item.variant_id)["on_hand"] == "3.000"
+    assert business.stock_of(item.variant_id)["on_hand"] == "3"
     assert_books_agree(owner_db, business.id)
 
 
@@ -161,12 +161,12 @@ def test_offline_oversell_is_corrected_when_goods_arrive(business, owner_db):
     taken = sell(business, item, "5", offline=True)
     assert [piece.short for piece in taken] == [0, 3]
     row = business.stock_of(item.variant_id)
-    assert (row["on_hand"], row["value"]) == ("-3.000", "-300.0000")
+    assert (row["on_hand"], row["value"]) == ("-3", "-300")
     assert_books_agree(owner_db, business.id)
     # The three sold early really cost 120 each, so 60 more goes to cost of sales.
     business.add_stock(item.variant_id, "10", "120")
     row = business.stock_of(item.variant_id)
-    assert (row["on_hand"], row["value"]) == ("7.000", "840.0000")
+    assert (row["on_hand"], row["value"]) == ("7", "840")
     assert business.balances()["cost_of_sales"] == 500 + 60
     assert_books_agree(owner_db, business.id)
 
@@ -176,15 +176,15 @@ def test_storekeeper_changes_wait_for_a_manager(business, owner_db):
     storekeeper = business.staff("Storekeeper")
     waiting = adjust(storekeeper, "damaged", item, "2")
     assert waiting["status"] == "pending"
-    assert business.stock_of(item.variant_id)["on_hand"] == "10.000"
+    assert business.stock_of(item.variant_id)["on_hand"] == "10"
     path = f"/stock/adjustments/{waiting['id']}/decision"
     storekeeper.post(path, {"approve": True}, expect=403)
     assert business.post(path, {"approve": True}, expect=200)["status"] == "posted"
     business.post(path, {"approve": True}, expect=409)
-    assert business.stock_of(item.variant_id)["on_hand"] == "8.000"
+    assert business.stock_of(item.variant_id)["on_hand"] == "8"
     rejected = adjust(storekeeper, "lost", item, "5")
     business.post(f"/stock/adjustments/{rejected['id']}/decision", {"approve": False}, expect=200)
-    assert business.stock_of(item.variant_id)["on_hand"] == "8.000"
+    assert business.stock_of(item.variant_id)["on_hand"] == "8"
     assert_books_agree(owner_db, business.id)
 
 
@@ -209,9 +209,9 @@ def test_counting_corrects_the_records(business, owner_db):
             ],
         },
     )
-    assert sorted(line["quantity"] for line in count["lines"]) == ["-3.000", "2.000"]
-    assert business.stock_of(plus.variant_id)["on_hand"] == "12.000"
-    assert business.stock_of(minus.variant_id)["on_hand"] == "7.000"
+    assert sorted(line["quantity"] for line in count["lines"]) == ["-3", "2"]
+    assert business.stock_of(plus.variant_id)["on_hand"] == "12"
+    assert business.stock_of(minus.variant_id)["on_hand"] == "7"
     assert business.balances()["stock_variance"] == 600
     assert_books_agree(owner_db, business.id)
 
@@ -230,8 +230,8 @@ def test_transfer_between_branches(business, owner_db):
         },
     )
     assert [(line["batch_number"], line["quantity"]) for line in transfer["lines"]] == [
-        ("A", "4.000"),
-        ("B", "2.000"),
+        ("A", "4"),
+        ("B", "2"),
     ]
     assert business.balances()["goods_in_transit"] > 0
     assert_books_agree(owner_db, business.id)
@@ -242,7 +242,7 @@ def test_transfer_between_branches(business, owner_db):
     short = {"lines": [{"line_id": transfer["lines"][1]["id"], "received": "1"}]}
     assert business.post(path, short, expect=200)["status"] == "received"
     business.post(path, short, expect=409)
-    assert business.batches_of(item.variant_id, other["id"]) == {"A": "4.000", "B": "1.000"}
+    assert business.batches_of(item.variant_id, other["id"]) == {"A": "4", "B": "1"}
     balances = business.balances()
     assert "goods_in_transit" not in balances
     assert balances["stock_variance"] > 0
@@ -263,7 +263,7 @@ def test_cancelled_transfer_returns_everything(business, owner_db):
     before = Decimal("233.3331")
     business.post(f"/stock/transfers/{transfer['id']}/cancel", expect=200)
     row = business.stock_of(item.variant_id)
-    assert (row["on_hand"], Decimal(row["value"])) == ("7.000", before)
+    assert (row["on_hand"], Decimal(row["value"])) == ("7", before)
     assert_books_agree(owner_db, business.id)
 
 
@@ -315,7 +315,7 @@ def test_simultaneous_sales_never_oversell(business, owner_db):
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(attempt, range(35)))
     assert sum(results) == 20
-    assert business.stock_of(item.variant_id)["on_hand"] == "0.000"
+    assert business.stock_of(item.variant_id)["on_hand"] == "0"
     assert_books_agree(owner_db, business.id)
 
 

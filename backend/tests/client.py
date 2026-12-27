@@ -1,5 +1,6 @@
 """Small helpers that use the public API the way the real screens do."""
 
+import re
 import uuid
 from collections.abc import Callable
 from decimal import Decimal
@@ -9,6 +10,17 @@ import httpx
 from fastapi.testclient import TestClient
 
 PASSWORD = "Correct-horse-9-battery"
+
+
+def plain(value: Any) -> Any:
+    """Write numbers the short way ("5" instead of "5.0000") so tests are easy to read."""
+    if isinstance(value, dict):
+        return {key: plain(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [plain(item) for item in value]
+    if isinstance(value, str) and re.fullmatch(r"-?\d+\.\d+", value):
+        return value.rstrip("0").rstrip(".")
+    return value
 
 
 class Api:
@@ -37,11 +49,11 @@ class Api:
         return response
 
     def get(self, path: str, expect: int | None = 200, **kw: Any) -> Any:
-        return self.request("GET", path, expect=expect, **kw).json()
+        return plain(self.request("GET", path, expect=expect, **kw).json())
 
     def post(self, path: str, body: Any = None, expect: int | None = 201, **kw: Any) -> Any:
         response = self.request("POST", path, json=body or {}, expect=expect, **kw)
-        return response.json() if response.content else None
+        return plain(response.json()) if response.content else None
 
     def register(self, email: str, name: str) -> dict[str, Any]:
         me: dict[str, Any] = self.post(
@@ -63,6 +75,7 @@ class Business:
 
     def __init__(self, api: Api, new_api: Callable[[], Api], organization: dict[str, Any]) -> None:
         self.api = api
+        self.owner = self
         self.new_api = new_api
         self.organization = organization
         self.id: str = organization["id"]
@@ -82,7 +95,7 @@ class Business:
         return self.api.post(self.path + path, body, expect, **kw)
 
     def patch(self, path: str, body: Any, expect: int = 200) -> Any:
-        return self.api.request("PATCH", self.path + path, json=body, expect=expect).json()
+        return plain(self.api.request("PATCH", self.path + path, json=body, expect=expect).json())
 
     def role_id(self, name: str) -> str:
         return next(role["id"] for role in self.get("/roles") if role["name"] == name)
@@ -104,6 +117,7 @@ class Business:
         api.csrf, api.email = me["csrf_token"], email
         person = Business.__new__(Business)
         person.__dict__.update(self.__dict__, api=api)
+        person.__dict__.pop("till", None)
         return person
 
     def set_pin(self, pin: str = "4812") -> str:
@@ -113,6 +127,87 @@ class Business:
         )
         membership_id: str = self.get("/me")["membership_id"]
         return membership_id
+
+    # ---- Selling ----
+
+    def open_till(self, opening_float: str = "0") -> dict[str, Any]:
+        """Open a new till at the main branch."""
+        device = self.owner.post(
+            "/devices",
+            {"branch_id": self.branch["id"], "name": "Till", "code": uuid.uuid4().hex[:6].upper()},
+        )
+        shift: dict[str, Any] = self.post(
+            "/shifts", {"device_id": device["id"], "opening_float": opening_float}
+        )
+        return shift
+
+    def _till(self) -> dict[str, Any]:
+        """This business's own till, opened when first needed."""
+        if not hasattr(self, "till"):
+            self.till = self.open_till()
+        return self.till
+
+    def sell(
+        self,
+        lines: list[tuple[Any, ...]],
+        *,
+        cash: str | None = None,
+        payments: list[dict[str, Any]] | None = None,
+        shift: dict[str, Any] | None = None,
+        expect: int = 201,
+        key: str | None = None,
+        **options: Any,
+    ) -> dict[str, Any]:
+        """Sell (item or pack ID, quantity[, price]). Pays the exact total in cash by default."""
+        body = []
+        total = -Decimal(options.get("discount", "0"))
+        for item, quantity, *price in lines:
+            pack = item if isinstance(item, str) else item.pack_id
+            unit_price = price[0] if price else item.variant["packs"][0]["price"]
+            body.append({"pack_id": pack, "quantity": quantity, "unit_price": unit_price})
+            total += Decimal(quantity) * Decimal(unit_price)
+        if payments is None:
+            # Enough for tax added on top; the server works out the change.
+            payments = [{"method": "cash", "amount": cash or str(total * 2 or 1)}]
+        result: dict[str, Any] = self.post(
+            "/sales",
+            {
+                "shift_id": (shift or self._till())["id"],
+                "lines": body,
+                "payments": payments,
+                **options,
+            },
+            expect,
+            **({"key": key} if key else {}),
+        )
+        return result
+
+    def refund(
+        self,
+        sale: dict[str, Any],
+        lines: list[tuple[str, bool]],
+        *,
+        refunds: list[dict[str, Any]],
+        shift: dict[str, Any] | None = None,
+        expect: int = 201,
+        **options: Any,
+    ) -> dict[str, Any]:
+        """Return (quantity, put back on the shelf) for each line of a sale, in order."""
+        result: dict[str, Any] = self.post(
+            f"/sales/{sale['id']}/returns",
+            {
+                "reason": "Customer changed their mind",
+                "lines": [
+                    {"sale_line_id": line["id"], "quantity": quantity, "restock": restock}
+                    for line, (quantity, restock) in zip(sale["lines"], lines, strict=False)
+                ],
+                "refunds": refunds,
+                "shift_id": (shift or self._till())["id"],
+                **options,
+            },
+            expect,
+        )
+        return result
 
     # ---- Products and stock ----
 

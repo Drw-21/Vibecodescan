@@ -67,7 +67,11 @@ class JournalLine(TenantMixin, Base):
         CheckConstraint(
             "(debit > 0 AND credit = 0) OR (credit > 0 AND debit = 0)", name="one_side"
         ),
-        links={"entry_id": "journal_entries", "account_id": "accounts"},
+        links={
+            "entry_id": "journal_entries",
+            "account_id": "accounts",
+            "customer_id": "customers",
+        },
     )
 
     entry_id: Mapped[uuid.UUID]
@@ -75,3 +79,5 @@ class JournalLine(TenantMixin, Base):
     debit: Mapped[Decimal] = mapped_column(server_default=text("0"))
     credit: Mapped[Decimal] = mapped_column(server_default=text("0"))
     memo: Mapped[str | None] = mapped_column(String(500))
+    # Who owes, for the account "Owed by customers".
+    customer_id: Mapped[uuid.UUID | None]

@@ -15,6 +15,11 @@ flowchart TD
   catalog --> taxes
   inventory --> catalog
   inventory --> accounting
+  payments --> accounting
+  customers --> payments
+  sales --> customers
+  sales --> inventory
+  sales --> members
 ```
 
 A lower module that must trigger something in a higher one uses a hook in `app/core/hooks.py`.

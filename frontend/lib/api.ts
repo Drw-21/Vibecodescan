@@ -8,6 +8,8 @@ export class ApiError extends Error {
     readonly code: string,
     readonly fields: { field: string; message: string }[] = [],
     readonly requestId?: string,
+    /** Extra facts, such as the new prices when a price has changed. */
+    readonly details: Record<string, unknown> = {},
   ) {
     super(message);
     this.name = "ApiError";
@@ -139,6 +141,7 @@ export async function call<T>(
       problem.code ?? "unknown",
       Array.isArray(problem.details) ? problem.details : [],
       problem.request_id,
+      Array.isArray(problem.details) ? {} : ((problem.details ?? {}) as Record<string, unknown>),
     );
   }
   return body as T;

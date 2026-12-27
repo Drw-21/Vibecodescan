@@ -37,17 +37,28 @@ class Line:
     debit: Decimal = ZERO
     credit: Decimal = ZERO
     memo: str | None = None
+    customer_id: uuid.UUID | None = None
 
 
-def debit(account: str | uuid.UUID, amount: Decimal, memo: str | None = None) -> Line:
+def debit(
+    account: str | uuid.UUID,
+    amount: Decimal,
+    memo: str | None = None,
+    *,
+    customer_id: uuid.UUID | None = None,
+) -> Line:
     """A negative amount becomes a credit, so corrections need no special cases."""
-    if amount < 0:
-        return Line(account, credit=-amount, memo=memo)
-    return Line(account, debit=amount, memo=memo)
+    return Line(account, max(amount, ZERO), max(-amount, ZERO), memo, customer_id)
 
 
-def credit(account: str | uuid.UUID, amount: Decimal, memo: str | None = None) -> Line:
-    return debit(account, -amount, memo)
+def credit(
+    account: str | uuid.UUID,
+    amount: Decimal,
+    memo: str | None = None,
+    *,
+    customer_id: uuid.UUID | None = None,
+) -> Line:
+    return debit(account, -amount, memo, customer_id=customer_id)
 
 
 def seed_accounts(db: Session, organization: Organization, _user_id: uuid.UUID) -> None:
@@ -137,6 +148,7 @@ def post(
             debit=line.debit,
             credit=line.credit,
             memo=line.memo,
+            customer_id=line.customer_id,
         )
         for line in lines
     )
