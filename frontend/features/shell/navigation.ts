@@ -6,6 +6,8 @@ import {
   Boxes,
   Building2,
   LayoutDashboard,
+  Lightbulb,
+  MessageCircleQuestion,
   ReceiptText,
   ScanBarcode,
   Tag,
@@ -25,6 +27,13 @@ export interface NavigationItem {
 
 export const NAVIGATION: NavigationItem[] = [
   { label: "Overview", path: "dashboard", icon: LayoutDashboard, anyOf: [] },
+  { label: "Insights", path: "insights", icon: Lightbulb, anyOf: ["insights.view"] },
+  {
+    label: "Ask the analyst",
+    path: "analyst",
+    icon: MessageCircleQuestion,
+    anyOf: ["analyst.ask"],
+  },
   { label: "Till", path: "till", icon: ScanBarcode, anyOf: ["sales.create"] },
   { label: "Sales", path: "sales", icon: ReceiptText, anyOf: ["sales.create", "sales.view"] },
   { label: "Customers", path: "customers", icon: Users, anyOf: ["customers.view"] },

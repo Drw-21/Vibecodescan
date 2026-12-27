@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from app.modules.accounting.router import router as accounting_router
 from app.modules.accounting.service import seed_accounts
+from app.modules.analyst.router import router as analyst_router
 from app.modules.audit.router import router as audit_router
 from app.modules.authentication.router import router as authentication_router
 from app.modules.catalog.router import router as catalog_router
@@ -11,6 +12,7 @@ from app.modules.catalog.service import batch_tracking_changing
 from app.modules.customers.router import router as customers_router
 from app.modules.employees.router import router as employees_router
 from app.modules.expenses.router import router as expenses_router
+from app.modules.insights.router import router as insights_router
 from app.modules.inventory.router import router as inventory_router
 from app.modules.inventory.service import refuse_tracking_change_with_stock
 from app.modules.members.router import router as members_router
@@ -45,6 +47,8 @@ ROUTERS: list[APIRouter] = [
     employees_router,
     reporting_router,
     pharmacy_router,
+    insights_router,
+    analyst_router,
 ]
 
 

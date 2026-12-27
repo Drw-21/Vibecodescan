@@ -51,6 +51,7 @@ class OrganizationUpdate(Input):
     offline_limit_hours: int | None = Field(default=None, ge=1, le=168)
     pharmacy_enabled: bool | None = None
     attendance_enabled: bool | None = None
+    analyst_enabled: bool | None = None
     loyalty_spend_per_point: NonNegativeMoney | None = None
     loyalty_point_value: NonNegativeMoney | None = None
 
@@ -75,6 +76,7 @@ class OrganizationOutput(Output):
     offline_limit_hours: int
     pharmacy_enabled: bool
     attendance_enabled: bool
+    analyst_enabled: bool
     loyalty_spend_per_point: Decimal
     loyalty_point_value: Decimal
 

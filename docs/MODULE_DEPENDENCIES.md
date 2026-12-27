@@ -28,6 +28,11 @@ flowchart TD
   reporting --> inventory
   reporting --> accounting
   purchasing --> inventory
+  insights --> reporting
+  insights --> pharmacy
+  insights --> purchasing
+  analyst --> insights
+  analyst --> reporting
   purchasing --> payments
 ```
 

@@ -69,3 +69,10 @@ Reports have no tables. They are added up from the journal, sales and stock each
 | `prescriptions`, `prescription_lines` | What a prescriber wrote, and how much was given |
 | `dispensings` | Register of restricted sales and their returns. Rows are only added |
 | `recalls`, `recall_batches` | Batches blocked from sale. Tracing is read from stock, sales and deliveries |
+
+## Insights and analyst
+| Table | Holds |
+|---|---|
+| `forecast_runs` | Every forecast, or the reason there is none: model and version, data used, range, evaluation. Old runs are kept and compared with what happened |
+| `anomalies` | Unusual figures, the records behind them, and the review |
+| `analyst_questions` | Questions, answers, and every figure looked up. Only the person who asked can read them |

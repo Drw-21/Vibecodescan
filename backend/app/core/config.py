@@ -54,6 +54,12 @@ class Settings(BaseSettings):
     smtp_password: SecretStr | None = None
     email_from: str = "BusinessOS <no-reply@localhost>"
 
+    # The AI business analyst. It stays off until both are set.
+    anthropic_api_key: SecretStr | None = None
+    analyst_model: str | None = None
+    # Questions a business may ask in 24 hours, as each one costs money.
+    analyst_daily_questions: int = Field(default=50, ge=0)
+
     @model_validator(mode="after")
     def refuse_unsafe_production_settings(self) -> "Settings":
         if self.environment in {"staging", "production"}:

@@ -25,6 +25,12 @@ x-backend-environment: &backend-environment
   BUSINESSOS_SMTP_USERNAME: ${BUSINESSOS_SMTP_USERNAME:-}
   BUSINESSOS_SMTP_PASSWORD: ${BUSINESSOS_SMTP_PASSWORD:-}
   BUSINESSOS_EMAIL_FROM: ${BUSINESSOS_EMAIL_FROM:-BusinessOS <no-reply@localhost>}
+  # The AI business analyst. It stays off while either is empty.
+  BUSINESSOS_ANTHROPIC_API_KEY: ${BUSINESSOS_ANTHROPIC_API_KEY:-}
+  BUSINESSOS_ANALYST_MODEL: ${BUSINESSOS_ANALYST_MODEL:-}
+  BUSINESSOS_ANALYST_DAILY_QUESTIONS: ${BUSINESSOS_ANALYST_DAILY_QUESTIONS:-50}
+  # The forecasting library prepares itself here, as the rest of the disk is read-only.
+  NUMBA_CACHE_DIR: /tmp/numba
 
 services:
   postgres:

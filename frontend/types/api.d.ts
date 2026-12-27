@@ -295,6 +295,58 @@ export interface paths {
         patch: operations["update_account_api_v1_organizations__organization_id__accounts__account_id__patch"];
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/analyst/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Questions */
+        get: operations["read_questions_api_v1_organizations__organization_id__analyst_questions_get"];
+        put?: never;
+        /** Ask Question */
+        post: operations["ask_question_api_v1_organizations__organization_id__analyst_questions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/analyst/questions/{question_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Question */
+        get: operations["read_question_api_v1_organizations__organization_id__analyst_questions__question_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/analyst/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Status */
+        get: operations["read_status_api_v1_organizations__organization_id__analyst_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organizations/{organization_id}/approvers": {
         parameters: {
             query?: never;
@@ -697,6 +749,159 @@ export interface paths {
         put?: never;
         /** Receive Goods */
         post: operations["receive_goods_api_v1_organizations__organization_id__goods_receipts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/anomalies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Anomalies */
+        get: operations["read_anomalies_api_v1_organizations__organization_id__insights_anomalies_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/anomalies/{anomaly_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review Anomaly */
+        post: operations["review_anomaly_api_v1_organizations__organization_id__insights_anomalies__anomaly_id__review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Changes */
+        get: operations["read_changes_api_v1_organizations__organization_id__insights_changes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Customer Insights */
+        get: operations["read_customer_insights_api_v1_organizations__organization_id__insights_customers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/forecasts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Forecasts */
+        get: operations["read_forecasts_api_v1_organizations__organization_id__insights_forecasts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Product Performance */
+        get: operations["read_product_performance_api_v1_organizations__organization_id__insights_products_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refresh Insights */
+        post: operations["refresh_insights_api_v1_organizations__organization_id__insights_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Stock Insights */
+        get: operations["read_stock_insights_api_v1_organizations__organization_id__insights_stock_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/insights/trends": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Trends */
+        get: operations["read_trends_api_v1_organizations__organization_id__insights_trends_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2236,6 +2441,62 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** AnalystStatus */
+        AnalystStatus: {
+            /** Questions Left */
+            questions_left: number;
+            /** Status */
+            status: string;
+        };
+        /** AnomalyOutput */
+        AnomalyOutput: {
+            /** Branch Id */
+            branch_id: string | null;
+            /**
+             * Happened On
+             * Format: date
+             */
+            happened_on: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Measure */
+            measure: string;
+            /** Note */
+            note: string | null;
+            /** Records */
+            records: {
+                [key: string]: unknown;
+            }[];
+            /** Reviewed At */
+            reviewed_at: string | null;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+            /** Usual */
+            usual: string;
+            /** Usual High */
+            usual_high: string;
+            /** Usual Low */
+            usual_low: string;
+            /** Value */
+            value: string;
+        };
+        /** AnomalyReview */
+        AnomalyReview: {
+            /** Note */
+            note: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "explained" | "problem";
+        };
         /** AttendanceCorrection */
         AttendanceCorrection: {
             /** Ended At */
@@ -2492,6 +2753,79 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** CategoryRow */
+        CategoryRow: {
+            /** Gross Profit */
+            gross_profit: string;
+            /** Margin */
+            margin: string | null;
+            /** Name */
+            name: string;
+            /** Quantity */
+            quantity: string;
+            /** Sales */
+            sales: string;
+        };
+        /** ChangeRow */
+        ChangeRow: {
+            /** After */
+            after: string;
+            /** Before */
+            before: string;
+            /** Change */
+            change: string;
+            /** Name */
+            name: string;
+        };
+        /** Changes */
+        Changes: {
+            /** Branches */
+            branches: components["schemas"]["ChangeRow"][];
+            /** Categories */
+            categories: components["schemas"]["ChangeRow"][];
+            /** Change */
+            change: string;
+            /** Change Share */
+            change_share: string | null;
+            /** From Sale Count */
+            from_sale_count: string;
+            /** From Sale Size */
+            from_sale_size: string;
+            /** Out Of Stock */
+            out_of_stock: string[];
+            /** Previous Sale Count */
+            previous_sale_count: number;
+            /** Previous Sales */
+            previous_sales: string;
+            /**
+             * Previous Since
+             * Format: date
+             */
+            previous_since: string;
+            /**
+             * Previous Until
+             * Format: date
+             */
+            previous_until: string;
+            /** Products Down */
+            products_down: components["schemas"]["ChangeRow"][];
+            /** Products Up */
+            products_up: components["schemas"]["ChangeRow"][];
+            /** Sale Count */
+            sale_count: number;
+            /** Sales */
+            sales: string;
+            /**
+             * Since
+             * Format: date
+             */
+            since: string;
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
+        };
         /** ClassInput */
         ClassInput: {
             /**
@@ -2536,6 +2870,18 @@ export interface components {
              */
             branch_id: string;
         };
+        /** Cohort */
+        Cohort: {
+            /** Customers */
+            customers: number;
+            /**
+             * Month
+             * Format: date
+             */
+            month: string;
+            /** Returned */
+            returned: string[];
+        };
         /** CountCreate */
         CountCreate: {
             /**
@@ -2579,6 +2925,27 @@ export interface components {
             phone?: string | null;
             /** Tax Number */
             tax_number?: string | null;
+        };
+        /** CustomerInsights */
+        CustomerInsights: {
+            /** Cohorts */
+            cohorts: components["schemas"]["Cohort"][];
+            /** Days Between Purchases */
+            days_between_purchases: string | null;
+            /** Known Customers */
+            known_customers: number;
+            /** Known Share */
+            known_share: string | null;
+            /** Pairs */
+            pairs: components["schemas"]["PairRow"][];
+            /** Repeat Share */
+            repeat_share: string | null;
+            /** Segments */
+            segments: components["schemas"]["Segment"][];
+            /** Slipping */
+            slipping: components["schemas"]["SlippingCustomer"][];
+            /** Smallest Group */
+            smallest_group: number;
         };
         /** CustomerOutput */
         CustomerOutput: {
@@ -2695,6 +3062,20 @@ export interface components {
              * Format: date
              */
             until: string;
+        };
+        /** DayForecast */
+        DayForecast: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** High */
+            high: string;
+            /** Low */
+            low: string;
+            /** Value */
+            value: string;
         };
         /** Decision */
         Decision: {
@@ -2903,6 +3284,80 @@ export interface components {
             sale_count: number;
             /** Sales */
             sales: string;
+        };
+        /** ForecastOutput */
+        ForecastOutput: {
+            /** Branch Id */
+            branch_id: string | null;
+            /** Checks */
+            checks: number | null;
+            /** Data From */
+            data_from: string | null;
+            /**
+             * Data Until
+             * Format: date
+             */
+            data_until: string;
+            /** Days */
+            days: components["schemas"]["DayForecast"][];
+            /** Error */
+            error: string | null;
+            /** High */
+            high: string | null;
+            /** Horizon */
+            horizon: number;
+            /** Is Simple */
+            is_simple: boolean | null;
+            /** Low */
+            low: string | null;
+            /**
+             * Made At
+             * Format: date-time
+             */
+            made_at: string;
+            /** Model */
+            model: string | null;
+            /** Model Version */
+            model_version: string;
+            /** Reason */
+            reason: string | null;
+            /** Simple Error */
+            simple_error: string | null;
+            /** Subject */
+            subject: string;
+            /** Total */
+            total: string | null;
+        };
+        /**
+         * ForecastRecord
+         * @description How past forecasts compared with what really happened.
+         */
+        ForecastRecord: {
+            /** Average Error */
+            average_error: string | null;
+            /** Branch Id */
+            branch_id: string | null;
+            /** Compared */
+            compared: number;
+            /** Horizon */
+            horizon: number;
+            /** Inside Range */
+            inside_range: string;
+            /** Is Drifting */
+            is_drifting: boolean;
+            /** Subject */
+            subject: string;
+        };
+        /** Forecasts */
+        Forecasts: {
+            /** Forecasts */
+            forecasts: components["schemas"]["ForecastOutput"][];
+            /** Is Refreshing */
+            is_refreshing: boolean;
+            /** Record */
+            record: components["schemas"]["ForecastRecord"][];
+            /** Refreshed At */
+            refreshed_at: string | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -3441,6 +3896,27 @@ export interface components {
             /** Is Available */
             is_available: boolean;
         };
+        /** NewProduct */
+        NewProduct: {
+            /**
+             * First Sold On
+             * Format: date
+             */
+            first_sold_on: string;
+            /** Label */
+            label: string;
+            /** Last Two Weeks */
+            last_two_weeks: string;
+            /** Two Weeks Before */
+            two_weeks_before: string;
+            /** Unit */
+            unit: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
         /** OrderInput */
         OrderInput: {
             /**
@@ -3585,6 +4061,8 @@ export interface components {
         OrganizationOutput: {
             /** Address */
             address: string | null;
+            /** Analyst Enabled */
+            analyst_enabled: boolean;
             /** Attendance Enabled */
             attendance_enabled: boolean;
             /** Cashier Discount Limit */
@@ -3645,6 +4123,8 @@ export interface components {
         OrganizationUpdate: {
             /** Address */
             address?: string | null;
+            /** Analyst Enabled */
+            analyst_enabled?: boolean | null;
             /** Attendance Enabled */
             attendance_enabled?: boolean | null;
             /** Cashier Discount Limit */
@@ -3761,6 +4241,13 @@ export interface components {
         Page_AdjustmentOutput_: {
             /** Items */
             items: components["schemas"]["AdjustmentOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[AnomalyOutput] */
+        Page_AnomalyOutput_: {
+            /** Items */
+            items: components["schemas"]["AnomalyOutput"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -3896,6 +4383,17 @@ export interface components {
             items: components["schemas"]["TransferOutput"][];
             /** Next Cursor */
             next_cursor?: string | null;
+        };
+        /** PairRow */
+        PairRow: {
+            /** First */
+            first: string;
+            /** Lift */
+            lift: string;
+            /** Sales */
+            sales: number;
+            /** Second */
+            second: string;
         };
         /** PasswordChange */
         PasswordChange: {
@@ -4173,6 +4671,35 @@ export interface components {
             /** Variants */
             variants: components["schemas"]["VariantOutput"][];
         };
+        /** ProductPerformance */
+        ProductPerformance: {
+            /** Categories */
+            categories: components["schemas"]["CategoryRow"][];
+            /** Products */
+            products: components["schemas"]["ProductRow"][];
+        };
+        /** ProductRow */
+        ProductRow: {
+            /** Gross Profit */
+            gross_profit: string;
+            /** Label */
+            label: string;
+            /** Margin */
+            margin: string | null;
+            /** Quantity */
+            quantity: string;
+            /** Sales */
+            sales: string;
+            /** Share Of Sales */
+            share_of_sales: string | null;
+            /** Unit */
+            unit: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
         /** ProductUpdate */
         ProductUpdate: {
             /** Brand */
@@ -4287,6 +4814,45 @@ export interface components {
              * Format: uuid
              */
             variant_id: string;
+        };
+        /** QuestionCreate */
+        QuestionCreate: {
+            /** Conversation Id */
+            conversation_id?: string | null;
+            /** Question */
+            question: string;
+        };
+        /** QuestionOutput */
+        QuestionOutput: {
+            /** Answer */
+            answer: string | null;
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Evidence */
+            evidence: {
+                [key: string]: unknown;
+            }[];
+            /** Finished At */
+            finished_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Problem */
+            problem: string | null;
+            /** Question */
+            question: string;
+            /** Status */
+            status: string;
         };
         /** RateInput */
         RateInput: {
@@ -4920,6 +5486,17 @@ export interface components {
             /** Total */
             total: string;
         };
+        /** Segment */
+        Segment: {
+            /** Customers */
+            customers: number;
+            /** Name */
+            name: string;
+            /** Sales */
+            sales: string;
+            /** Yearly Profit */
+            yearly_profit: string | null;
+        };
         /** ShiftClose */
         ShiftClose: {
             /** Counted Cash */
@@ -4976,6 +5553,36 @@ export interface components {
             /** Totals */
             totals: components["schemas"]["MethodTotal"][];
         };
+        /** SlippingCustomer */
+        SlippingCustomer: {
+            /**
+             * Customer Id
+             * Format: uuid
+             */
+            customer_id: string;
+            /** Days Since */
+            days_since: number;
+            /**
+             * Last Bought On
+             * Format: date
+             */
+            last_bought_on: string;
+            /** Name */
+            name: string;
+            /** Usual Days Between */
+            usual_days_between: string;
+        };
+        /** SlotFigures */
+        SlotFigures: {
+            /** Hour */
+            hour: number;
+            /** Sale Count */
+            sale_count: number;
+            /** Sales */
+            sales: string;
+            /** Weekday */
+            weekday: number;
+        };
         /** StaffActivity */
         StaffActivity: {
             /** Discounts */
@@ -5021,6 +5628,76 @@ export interface components {
             occurred_at: string;
             /** Reference */
             reference: string | null;
+        };
+        /** StockAdvice */
+        StockAdvice: {
+            /** Basis */
+            basis: string;
+            /** Daily Demand */
+            daily_demand: string | null;
+            /** Days Left */
+            days_left: string | null;
+            /** Excess Quantity */
+            excess_quantity: string;
+            /** Excess Value */
+            excess_value: string;
+            /** Expiry Quantity */
+            expiry_quantity: string;
+            /** Expiry Value */
+            expiry_value: string;
+            /** Label */
+            label: string;
+            /** Last Sold On */
+            last_sold_on: string | null;
+            /** Lead Basis */
+            lead_basis: string;
+            /** Lead Days */
+            lead_days: string;
+            /** Movement */
+            movement: string;
+            /** On Order */
+            on_order: string;
+            /** Risk */
+            risk: string;
+            /** Sellable */
+            sellable: string;
+            /** Stock Value */
+            stock_value: string;
+            /** Suggested Order */
+            suggested_order: string;
+            /** Supplier Id */
+            supplier_id: string | null;
+            /** Supplier Name */
+            supplier_name: string | null;
+            /** Unit */
+            unit: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** StockInsights */
+        StockInsights: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Cover Days */
+            cover_days: number;
+            /** Dead Value */
+            dead_value: string;
+            /** Excess Value */
+            excess_value: string;
+            /** Expiry Value */
+            expiry_value: string;
+            /** Items */
+            items: components["schemas"]["StockAdvice"][];
+            /** Stock Value */
+            stock_value: string;
+            /** Turnover */
+            turnover: string | null;
         };
         /** StockOutput */
         StockOutput: {
@@ -5448,6 +6125,44 @@ export interface components {
              * Format: date-time
              */
             start: string;
+        };
+        /** TrendRow */
+        TrendRow: {
+            /** Change */
+            change: string | null;
+            /** Direction */
+            direction: string;
+            /** Label */
+            label: string;
+            /** Unit */
+            unit: string | null;
+            /** Variant Id */
+            variant_id: string | null;
+            /** Weeks */
+            weeks: string[];
+        };
+        /** Trends */
+        Trends: {
+            /** Business */
+            business: components["schemas"]["TrendRow"][];
+            /** Emerging */
+            emerging: components["schemas"]["NewProduct"][];
+            /** First Week */
+            first_week: string | null;
+            /** Products */
+            products: components["schemas"]["TrendRow"][];
+            /** Products Checked */
+            products_checked: number;
+            /** Reason */
+            reason: string | null;
+            /** Slots */
+            slots: components["schemas"]["SlotFigures"][];
+            /** Weekly Pattern */
+            weekly_pattern: boolean | null;
+            /** Weeks */
+            weeks: number;
+            /** Yearly Pattern */
+            yearly_pattern: string[] | null;
         };
         /** TrialBalance */
         TrialBalance: {
@@ -6154,6 +6869,139 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AccountOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_questions_api_v1_organizations__organization_id__analyst_questions_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_question_api_v1_organizations__organization_id__analyst_questions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_question_api_v1_organizations__organization_id__analyst_questions__question_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_status_api_v1_organizations__organization_id__analyst_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalystStatus"];
                 };
             };
             /** @description Validation Error */
@@ -7227,6 +8075,310 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReceiptOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_anomalies_api_v1_organizations__organization_id__insights_anomalies_get: {
+        parameters: {
+            query?: {
+                branch_id?: string | null;
+                status?: ("open" | "reviewed") | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_AnomalyOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_anomaly_api_v1_organizations__organization_id__insights_anomalies__anomaly_id__review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                anomaly_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnomalyReview"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnomalyOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_changes_api_v1_organizations__organization_id__insights_changes_get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+                branch_id?: string | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changes"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_customer_insights_api_v1_organizations__organization_id__insights_customers_get: {
+        parameters: {
+            query?: {
+                branch_id?: string | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerInsights"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_forecasts_api_v1_organizations__organization_id__insights_forecasts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forecasts"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_product_performance_api_v1_organizations__organization_id__insights_products_get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+                branch_id?: string | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductPerformance"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_insights_api_v1_organizations__organization_id__insights_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_stock_insights_api_v1_organizations__organization_id__insights_stock_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                cover_days?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockInsights"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_trends_api_v1_organizations__organization_id__insights_trends_get: {
+        parameters: {
+            query?: {
+                branch_id?: string | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Trends"];
                 };
             };
             /** @description Validation Error */

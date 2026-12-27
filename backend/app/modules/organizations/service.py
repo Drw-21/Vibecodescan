@@ -35,6 +35,7 @@ REQUIRED_FIELDS = {
     "offline_limit_hours",
     "pharmacy_enabled",
     "attendance_enabled",
+    "analyst_enabled",
     "loyalty_spend_per_point",
     "loyalty_point_value",
     "is_active",

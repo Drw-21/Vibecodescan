@@ -35,6 +35,8 @@ class Organization(IdMixin, Base):
     offline_limit_hours: Mapped[int] = mapped_column(default=72)
     pharmacy_enabled: Mapped[bool] = mapped_column(default=False)
     attendance_enabled: Mapped[bool] = mapped_column(default=False)
+    # Lets the business analyst send summary figures to an outside AI service.
+    analyst_enabled: Mapped[bool] = mapped_column(default=False)
     # Money spent to earn one loyalty point, and what one point is worth. Zero switches it off.
     loyalty_spend_per_point: Mapped[Decimal] = mapped_column(default=Decimal("0"))
     loyalty_point_value: Mapped[Decimal] = mapped_column(default=Decimal("0"))

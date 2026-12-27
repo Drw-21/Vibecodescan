@@ -5,12 +5,14 @@ description = "BusinessOS API and background worker"
 requires-python = ">=3.13,<3.14"
 dependencies = [
   "alembic==1.20.1",
+  "anthropic==2.25.0",
   "argon2-cffi==25.1.0",
   "celery==5.7.0",
   "cryptography>=46,<60",
   "email-validator==2.4.0",
   "fastapi==0.168.5",
   "httpx==0.29.0",
+  "numpy==2.5.5",
   "packaging==26.4",
   "prometheus-client==0.27.0",
   "psycopg[binary]==3.3.11",
@@ -18,7 +20,9 @@ dependencies = [
   "pydantic-settings==2.16.4",
   "pyotp==2.12.5",
   "redis>=5,<9",
+  "scipy==1.18.1",
   "sqlalchemy==2.1.10",
+  "statsforecast==2.1.1",
   "structlog==26.1.0",
   "tzdata>=2025.1",
   "uvicorn[standard]==0.58.0",
@@ -56,7 +60,7 @@ plugins = ["pydantic.mypy"]
 files = ["app"]
 
 [[tool.mypy.overrides]]
-module = ["celery.*"]
+module = ["celery.*", "scipy.*", "statsforecast.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

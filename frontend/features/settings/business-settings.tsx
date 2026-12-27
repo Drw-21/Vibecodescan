@@ -24,6 +24,7 @@ const schema = z.object({
   prices_include_tax: z.boolean(),
   pharmacy_enabled: z.boolean(),
   attendance_enabled: z.boolean(),
+  analyst_enabled: z.boolean(),
   discount_percent: percent,
   loyalty_spend_per_point: amount,
   loyalty_point_value: amount,
@@ -45,6 +46,7 @@ export function BusinessSettings() {
     prices_include_tax: settings.prices_include_tax,
     pharmacy_enabled: settings.pharmacy_enabled,
     attendance_enabled: settings.attendance_enabled,
+    analyst_enabled: settings.analyst_enabled,
     discount_percent: toText(multiply(fixed(settings.cashier_discount_limit), HUNDRED)),
     loyalty_spend_per_point: toText(fixed(settings.loyalty_spend_per_point)),
     loyalty_point_value: toText(fixed(settings.loyalty_point_value)),
@@ -107,6 +109,11 @@ export function BusinessSettings() {
             label="Record working hours"
             hint="Staff start and end work from their Overview page."
             {...form.register("attendance_enabled")}
+          />
+          <Checkbox
+            label="AI business analyst"
+            hint="Sends questions and summary figures, including product, branch and supplier names, to an outside AI service (Anthropic). Names of customers, patients and staff in your records are not sent."
+            {...form.register("analyst_enabled")}
           />
         </Card>
         <Card className="grid gap-4 p-5 sm:grid-cols-2">

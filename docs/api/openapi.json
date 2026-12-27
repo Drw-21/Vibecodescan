@@ -456,6 +456,156 @@
     "title": "Amount",
     "type": "object"
    },
+   "AnalystStatus": {
+    "properties": {
+     "questions_left": {
+      "title": "Questions Left",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "questions_left"
+    ],
+    "title": "AnalystStatus",
+    "type": "object"
+   },
+   "AnomalyOutput": {
+    "properties": {
+     "branch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch Id"
+     },
+     "happened_on": {
+      "format": "date",
+      "title": "Happened On",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "measure": {
+      "title": "Measure",
+      "type": "string"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "records": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Records",
+      "type": "array"
+     },
+     "reviewed_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reviewed At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     },
+     "usual": {
+      "title": "Usual",
+      "type": "string"
+     },
+     "usual_high": {
+      "title": "Usual High",
+      "type": "string"
+     },
+     "usual_low": {
+      "title": "Usual Low",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "branch_id",
+     "happened_on",
+     "title",
+     "measure",
+     "value",
+     "usual",
+     "usual_low",
+     "usual_high",
+     "records",
+     "status",
+     "note",
+     "reviewed_at"
+    ],
+    "title": "AnomalyOutput",
+    "type": "object"
+   },
+   "AnomalyReview": {
+    "additionalProperties": false,
+    "properties": {
+     "note": {
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Note",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "explained",
+       "problem"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "note"
+    ],
+    "title": "AnomalyReview",
+    "type": "object"
+   },
    "AttendanceCorrection": {
     "additionalProperties": false,
     "properties": {
@@ -1153,6 +1303,193 @@
     "title": "CategoryOutput",
     "type": "object"
    },
+   "CategoryRow": {
+    "properties": {
+     "gross_profit": {
+      "title": "Gross Profit",
+      "type": "string"
+     },
+     "margin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Margin"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "quantity",
+     "sales",
+     "gross_profit",
+     "margin"
+    ],
+    "title": "CategoryRow",
+    "type": "object"
+   },
+   "ChangeRow": {
+    "properties": {
+     "after": {
+      "title": "After",
+      "type": "string"
+     },
+     "before": {
+      "title": "Before",
+      "type": "string"
+     },
+     "change": {
+      "title": "Change",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "before",
+     "after",
+     "change"
+    ],
+    "title": "ChangeRow",
+    "type": "object"
+   },
+   "Changes": {
+    "properties": {
+     "branches": {
+      "items": {
+       "$ref": "#/components/schemas/ChangeRow"
+      },
+      "title": "Branches",
+      "type": "array"
+     },
+     "categories": {
+      "items": {
+       "$ref": "#/components/schemas/ChangeRow"
+      },
+      "title": "Categories",
+      "type": "array"
+     },
+     "change": {
+      "title": "Change",
+      "type": "string"
+     },
+     "change_share": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Change Share"
+     },
+     "from_sale_count": {
+      "title": "From Sale Count",
+      "type": "string"
+     },
+     "from_sale_size": {
+      "title": "From Sale Size",
+      "type": "string"
+     },
+     "out_of_stock": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Out Of Stock",
+      "type": "array"
+     },
+     "previous_sale_count": {
+      "title": "Previous Sale Count",
+      "type": "integer"
+     },
+     "previous_sales": {
+      "title": "Previous Sales",
+      "type": "string"
+     },
+     "previous_since": {
+      "format": "date",
+      "title": "Previous Since",
+      "type": "string"
+     },
+     "previous_until": {
+      "format": "date",
+      "title": "Previous Until",
+      "type": "string"
+     },
+     "products_down": {
+      "items": {
+       "$ref": "#/components/schemas/ChangeRow"
+      },
+      "title": "Products Down",
+      "type": "array"
+     },
+     "products_up": {
+      "items": {
+       "$ref": "#/components/schemas/ChangeRow"
+      },
+      "title": "Products Up",
+      "type": "array"
+     },
+     "sale_count": {
+      "title": "Sale Count",
+      "type": "integer"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     },
+     "since": {
+      "format": "date",
+      "title": "Since",
+      "type": "string"
+     },
+     "until": {
+      "format": "date",
+      "title": "Until",
+      "type": "string"
+     }
+    },
+    "required": [
+     "since",
+     "until",
+     "previous_since",
+     "previous_until",
+     "sales",
+     "previous_sales",
+     "change",
+     "change_share",
+     "sale_count",
+     "previous_sale_count",
+     "from_sale_count",
+     "from_sale_size",
+     "branches",
+     "categories",
+     "products_down",
+     "products_up",
+     "out_of_stock"
+    ],
+    "title": "Changes",
+    "type": "object"
+   },
    "ClassInput": {
     "additionalProperties": false,
     "properties": {
@@ -1231,6 +1568,33 @@
      "branch_id"
     ],
     "title": "ClockInput",
+    "type": "object"
+   },
+   "Cohort": {
+    "properties": {
+     "customers": {
+      "title": "Customers",
+      "type": "integer"
+     },
+     "month": {
+      "format": "date",
+      "title": "Month",
+      "type": "string"
+     },
+     "returned": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Returned",
+      "type": "array"
+     }
+    },
+    "required": [
+     "month",
+     "customers",
+     "returned"
+    ],
+    "title": "Cohort",
     "type": "object"
    },
    "CountCreate": {
@@ -1401,6 +1765,92 @@
      "name"
     ],
     "title": "CustomerCreate",
+    "type": "object"
+   },
+   "CustomerInsights": {
+    "properties": {
+     "cohorts": {
+      "items": {
+       "$ref": "#/components/schemas/Cohort"
+      },
+      "title": "Cohorts",
+      "type": "array"
+     },
+     "days_between_purchases": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days Between Purchases"
+     },
+     "known_customers": {
+      "title": "Known Customers",
+      "type": "integer"
+     },
+     "known_share": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Known Share"
+     },
+     "pairs": {
+      "items": {
+       "$ref": "#/components/schemas/PairRow"
+      },
+      "title": "Pairs",
+      "type": "array"
+     },
+     "repeat_share": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repeat Share"
+     },
+     "segments": {
+      "items": {
+       "$ref": "#/components/schemas/Segment"
+      },
+      "title": "Segments",
+      "type": "array"
+     },
+     "slipping": {
+      "items": {
+       "$ref": "#/components/schemas/SlippingCustomer"
+      },
+      "title": "Slipping",
+      "type": "array"
+     },
+     "smallest_group": {
+      "title": "Smallest Group",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "known_customers",
+     "known_share",
+     "repeat_share",
+     "days_between_purchases",
+     "segments",
+     "cohorts",
+     "slipping",
+     "pairs",
+     "smallest_group"
+    ],
+    "title": "CustomerInsights",
     "type": "object"
    },
    "CustomerOutput": {
@@ -1788,6 +2238,35 @@
      "now"
     ],
     "title": "Dashboard",
+    "type": "object"
+   },
+   "DayForecast": {
+    "properties": {
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "high": {
+      "title": "High",
+      "type": "string"
+     },
+     "low": {
+      "title": "Low",
+      "type": "string"
+     },
+     "value": {
+      "title": "Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "day",
+     "value",
+     "low",
+     "high"
+    ],
+    "title": "DayForecast",
     "type": "object"
    },
    "Decision": {
@@ -2403,6 +2882,284 @@
      "net_profit"
     ],
     "title": "Figures",
+    "type": "object"
+   },
+   "ForecastOutput": {
+    "properties": {
+     "branch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch Id"
+     },
+     "checks": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Checks"
+     },
+     "data_from": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data From"
+     },
+     "data_until": {
+      "format": "date",
+      "title": "Data Until",
+      "type": "string"
+     },
+     "days": {
+      "items": {
+       "$ref": "#/components/schemas/DayForecast"
+      },
+      "title": "Days",
+      "type": "array"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "high": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "High"
+     },
+     "horizon": {
+      "title": "Horizon",
+      "type": "integer"
+     },
+     "is_simple": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Simple"
+     },
+     "low": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Low"
+     },
+     "made_at": {
+      "format": "date-time",
+      "title": "Made At",
+      "type": "string"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model"
+     },
+     "model_version": {
+      "title": "Model Version",
+      "type": "string"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "simple_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Simple Error"
+     },
+     "subject": {
+      "title": "Subject",
+      "type": "string"
+     },
+     "total": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total"
+     }
+    },
+    "required": [
+     "subject",
+     "branch_id",
+     "horizon",
+     "made_at",
+     "data_from",
+     "data_until",
+     "reason",
+     "total",
+     "low",
+     "high",
+     "days",
+     "model",
+     "model_version",
+     "is_simple",
+     "checks",
+     "error",
+     "simple_error"
+    ],
+    "title": "ForecastOutput",
+    "type": "object"
+   },
+   "ForecastRecord": {
+    "description": "How past forecasts compared with what really happened.",
+    "properties": {
+     "average_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Error"
+     },
+     "branch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch Id"
+     },
+     "compared": {
+      "title": "Compared",
+      "type": "integer"
+     },
+     "horizon": {
+      "title": "Horizon",
+      "type": "integer"
+     },
+     "inside_range": {
+      "title": "Inside Range",
+      "type": "string"
+     },
+     "is_drifting": {
+      "title": "Is Drifting",
+      "type": "boolean"
+     },
+     "subject": {
+      "title": "Subject",
+      "type": "string"
+     }
+    },
+    "required": [
+     "subject",
+     "branch_id",
+     "horizon",
+     "compared",
+     "inside_range",
+     "average_error",
+     "is_drifting"
+    ],
+    "title": "ForecastRecord",
+    "type": "object"
+   },
+   "Forecasts": {
+    "properties": {
+     "forecasts": {
+      "items": {
+       "$ref": "#/components/schemas/ForecastOutput"
+      },
+      "title": "Forecasts",
+      "type": "array"
+     },
+     "is_refreshing": {
+      "title": "Is Refreshing",
+      "type": "boolean"
+     },
+     "record": {
+      "items": {
+       "$ref": "#/components/schemas/ForecastRecord"
+      },
+      "title": "Record",
+      "type": "array"
+     },
+     "refreshed_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Refreshed At"
+     }
+    },
+    "required": [
+     "refreshed_at",
+     "is_refreshing",
+     "forecasts",
+     "record"
+    ],
+    "title": "Forecasts",
     "type": "object"
    },
    "HTTPValidationError": {
@@ -3905,6 +4662,46 @@
     "title": "MyAttendance",
     "type": "object"
    },
+   "NewProduct": {
+    "properties": {
+     "first_sold_on": {
+      "format": "date",
+      "title": "First Sold On",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "last_two_weeks": {
+      "title": "Last Two Weeks",
+      "type": "string"
+     },
+     "two_weeks_before": {
+      "title": "Two Weeks Before",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant_id",
+     "label",
+     "unit",
+     "first_sold_on",
+     "last_two_weeks",
+     "two_weeks_before"
+    ],
+    "title": "NewProduct",
+    "type": "object"
+   },
    "OrderInput": {
     "additionalProperties": false,
     "properties": {
@@ -4243,6 +5040,10 @@
       ],
       "title": "Address"
      },
+     "analyst_enabled": {
+      "title": "Analyst Enabled",
+      "type": "boolean"
+     },
      "attendance_enabled": {
       "title": "Attendance Enabled",
       "type": "boolean"
@@ -4373,6 +5174,7 @@
      "offline_limit_hours",
      "pharmacy_enabled",
      "attendance_enabled",
+     "analyst_enabled",
      "loyalty_spend_per_point",
      "loyalty_point_value"
     ],
@@ -4420,6 +5222,17 @@
        }
       ],
       "title": "Address"
+     },
+     "analyst_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Analyst Enabled"
      },
      "attendance_enabled": {
       "anyOf": [
@@ -4902,6 +5715,33 @@
      "items"
     ],
     "title": "Page[AdjustmentOutput]",
+    "type": "object"
+   },
+   "Page_AnomalyOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/AnomalyOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[AnomalyOutput]",
     "type": "object"
    },
    "Page_AuditOutput_": {
@@ -5415,6 +6255,34 @@
      "items"
     ],
     "title": "Page[TransferOutput]",
+    "type": "object"
+   },
+   "PairRow": {
+    "properties": {
+     "first": {
+      "title": "First",
+      "type": "string"
+     },
+     "lift": {
+      "title": "Lift",
+      "type": "string"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "integer"
+     },
+     "second": {
+      "title": "Second",
+      "type": "string"
+     }
+    },
+    "required": [
+     "first",
+     "second",
+     "sales",
+     "lift"
+    ],
+    "title": "PairRow",
     "type": "object"
    },
    "PasswordChange": {
@@ -6221,6 +7089,93 @@
     "title": "ProductOutput",
     "type": "object"
    },
+   "ProductPerformance": {
+    "properties": {
+     "categories": {
+      "items": {
+       "$ref": "#/components/schemas/CategoryRow"
+      },
+      "title": "Categories",
+      "type": "array"
+     },
+     "products": {
+      "items": {
+       "$ref": "#/components/schemas/ProductRow"
+      },
+      "title": "Products",
+      "type": "array"
+     }
+    },
+    "required": [
+     "products",
+     "categories"
+    ],
+    "title": "ProductPerformance",
+    "type": "object"
+   },
+   "ProductRow": {
+    "properties": {
+     "gross_profit": {
+      "title": "Gross Profit",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "margin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Margin"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     },
+     "share_of_sales": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Share Of Sales"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant_id",
+     "label",
+     "unit",
+     "quantity",
+     "sales",
+     "gross_profit",
+     "margin",
+     "share_of_sales"
+    ],
+    "title": "ProductRow",
+    "type": "object"
+   },
    "ProductUpdate": {
     "additionalProperties": false,
     "properties": {
@@ -6535,6 +7490,116 @@
      "created_at"
     ],
     "title": "PurchaseReturnOutput",
+    "type": "object"
+   },
+   "QuestionCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "conversation_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conversation Id"
+     },
+     "question": {
+      "maxLength": 1000,
+      "minLength": 3,
+      "title": "Question",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "title": "QuestionCreate",
+    "type": "object"
+   },
+   "QuestionOutput": {
+    "properties": {
+     "answer": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Answer"
+     },
+     "conversation_id": {
+      "format": "uuid",
+      "title": "Conversation Id",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "evidence": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Evidence",
+      "type": "array"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "problem": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Problem"
+     },
+     "question": {
+      "title": "Question",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "conversation_id",
+     "question",
+     "status",
+     "answer",
+     "problem",
+     "evidence",
+     "created_at",
+     "finished_at"
+    ],
+    "title": "QuestionOutput",
     "type": "object"
    },
    "RateInput": {
@@ -8310,6 +9375,41 @@
     "title": "SaleSummary",
     "type": "object"
    },
+   "Segment": {
+    "properties": {
+     "customers": {
+      "title": "Customers",
+      "type": "integer"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     },
+     "yearly_profit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Yearly Profit"
+     }
+    },
+    "required": [
+     "name",
+     "customers",
+     "sales",
+     "yearly_profit"
+    ],
+    "title": "Segment",
+    "type": "object"
+   },
    "ShiftClose": {
     "additionalProperties": false,
     "properties": {
@@ -8495,6 +9595,69 @@
     "title": "ShiftOutput",
     "type": "object"
    },
+   "SlippingCustomer": {
+    "properties": {
+     "customer_id": {
+      "format": "uuid",
+      "title": "Customer Id",
+      "type": "string"
+     },
+     "days_since": {
+      "title": "Days Since",
+      "type": "integer"
+     },
+     "last_bought_on": {
+      "format": "date",
+      "title": "Last Bought On",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "usual_days_between": {
+      "title": "Usual Days Between",
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id",
+     "name",
+     "last_bought_on",
+     "usual_days_between",
+     "days_since"
+    ],
+    "title": "SlippingCustomer",
+    "type": "object"
+   },
+   "SlotFigures": {
+    "properties": {
+     "hour": {
+      "title": "Hour",
+      "type": "integer"
+     },
+     "sale_count": {
+      "title": "Sale Count",
+      "type": "integer"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     },
+     "weekday": {
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "weekday",
+     "hour",
+     "sales",
+     "sale_count"
+    ],
+    "title": "SlotFigures",
+    "type": "object"
+   },
    "StaffActivity": {
     "properties": {
      "discounts": {
@@ -8590,6 +9753,216 @@
      "amount"
     ],
     "title": "StatementLine",
+    "type": "object"
+   },
+   "StockAdvice": {
+    "properties": {
+     "basis": {
+      "title": "Basis",
+      "type": "string"
+     },
+     "daily_demand": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Daily Demand"
+     },
+     "days_left": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Days Left"
+     },
+     "excess_quantity": {
+      "title": "Excess Quantity",
+      "type": "string"
+     },
+     "excess_value": {
+      "title": "Excess Value",
+      "type": "string"
+     },
+     "expiry_quantity": {
+      "title": "Expiry Quantity",
+      "type": "string"
+     },
+     "expiry_value": {
+      "title": "Expiry Value",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "last_sold_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Sold On"
+     },
+     "lead_basis": {
+      "title": "Lead Basis",
+      "type": "string"
+     },
+     "lead_days": {
+      "title": "Lead Days",
+      "type": "string"
+     },
+     "movement": {
+      "title": "Movement",
+      "type": "string"
+     },
+     "on_order": {
+      "title": "On Order",
+      "type": "string"
+     },
+     "risk": {
+      "title": "Risk",
+      "type": "string"
+     },
+     "sellable": {
+      "title": "Sellable",
+      "type": "string"
+     },
+     "stock_value": {
+      "title": "Stock Value",
+      "type": "string"
+     },
+     "suggested_order": {
+      "title": "Suggested Order",
+      "type": "string"
+     },
+     "supplier_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Supplier Id"
+     },
+     "supplier_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Supplier Name"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant_id",
+     "label",
+     "unit",
+     "sellable",
+     "on_order",
+     "basis",
+     "daily_demand",
+     "days_left",
+     "lead_days",
+     "lead_basis",
+     "supplier_id",
+     "supplier_name",
+     "risk",
+     "suggested_order",
+     "last_sold_on",
+     "movement",
+     "stock_value",
+     "excess_quantity",
+     "excess_value",
+     "expiry_quantity",
+     "expiry_value"
+    ],
+    "title": "StockAdvice",
+    "type": "object"
+   },
+   "StockInsights": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "cover_days": {
+      "title": "Cover Days",
+      "type": "integer"
+     },
+     "dead_value": {
+      "title": "Dead Value",
+      "type": "string"
+     },
+     "excess_value": {
+      "title": "Excess Value",
+      "type": "string"
+     },
+     "expiry_value": {
+      "title": "Expiry Value",
+      "type": "string"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/StockAdvice"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "stock_value": {
+      "title": "Stock Value",
+      "type": "string"
+     },
+     "turnover": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Turnover"
+     }
+    },
+    "required": [
+     "branch_id",
+     "cover_days",
+     "items",
+     "stock_value",
+     "excess_value",
+     "dead_value",
+     "expiry_value",
+     "turnover"
+    ],
+    "title": "StockInsights",
     "type": "object"
    },
    "StockOutput": {
@@ -9806,6 +11179,171 @@
     "title": "TrendPoint",
     "type": "object"
    },
+   "TrendRow": {
+    "properties": {
+     "change": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Change"
+     },
+     "direction": {
+      "title": "Direction",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     },
+     "variant_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Variant Id"
+     },
+     "weeks": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Weeks",
+      "type": "array"
+     }
+    },
+    "required": [
+     "variant_id",
+     "label",
+     "unit",
+     "direction",
+     "change",
+     "weeks"
+    ],
+    "title": "TrendRow",
+    "type": "object"
+   },
+   "Trends": {
+    "properties": {
+     "business": {
+      "items": {
+       "$ref": "#/components/schemas/TrendRow"
+      },
+      "title": "Business",
+      "type": "array"
+     },
+     "emerging": {
+      "items": {
+       "$ref": "#/components/schemas/NewProduct"
+      },
+      "title": "Emerging",
+      "type": "array"
+     },
+     "first_week": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Week"
+     },
+     "products": {
+      "items": {
+       "$ref": "#/components/schemas/TrendRow"
+      },
+      "title": "Products",
+      "type": "array"
+     },
+     "products_checked": {
+      "title": "Products Checked",
+      "type": "integer"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "slots": {
+      "items": {
+       "$ref": "#/components/schemas/SlotFigures"
+      },
+      "title": "Slots",
+      "type": "array"
+     },
+     "weekly_pattern": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Weekly Pattern"
+     },
+     "weeks": {
+      "title": "Weeks",
+      "type": "integer"
+     },
+     "yearly_pattern": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Yearly Pattern"
+     }
+    },
+    "required": [
+     "first_week",
+     "weeks",
+     "reason",
+     "business",
+     "products",
+     "products_checked",
+     "emerging",
+     "slots",
+     "weekly_pattern",
+     "yearly_pattern"
+    ],
+    "title": "Trends",
+    "type": "object"
+   },
    "TrialBalance": {
     "properties": {
      "day": {
@@ -10951,6 +12489,229 @@
     "summary": "Update Account",
     "tags": [
      "Accounting"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/analyst/questions": {
+   "get": {
+    "operationId": "read_questions_api_v1_organizations__organization_id__analyst_questions_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/QuestionOutput"
+         },
+         "title": "Response Read Questions Api V1 Organizations  Organization Id  Analyst Questions Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Questions",
+    "tags": [
+     "Business analyst"
+    ]
+   },
+   "post": {
+    "operationId": "ask_question_api_v1_organizations__organization_id__analyst_questions_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QuestionCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuestionOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ask Question",
+    "tags": [
+     "Business analyst"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/analyst/questions/{question_id}": {
+   "get": {
+    "operationId": "read_question_api_v1_organizations__organization_id__analyst_questions__question_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "question_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Question Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuestionOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Question",
+    "tags": [
+     "Business analyst"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/analyst/status": {
+   "get": {
+    "operationId": "read_status_api_v1_organizations__organization_id__analyst_status_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalystStatus"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Status",
+    "tags": [
+     "Business analyst"
     ]
    }
   },
@@ -12955,6 +14716,607 @@
     "summary": "Receive Goods",
     "tags": [
      "Purchasing"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/anomalies": {
+   "get": {
+    "operationId": "read_anomalies_api_v1_organizations__organization_id__insights_anomalies_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Branch Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "open",
+          "reviewed"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_AnomalyOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Anomalies",
+    "tags": [
+     "Insights"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/anomalies/{anomaly_id}/review": {
+   "post": {
+    "operationId": "review_anomaly_api_v1_organizations__organization_id__insights_anomalies__anomaly_id__review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "anomaly_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Anomaly Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AnomalyReview"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnomalyOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Review Anomaly",
+    "tags": [
+     "Insights"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/changes": {
+   "get": {
+    "operationId": "read_changes_api_v1_organizations__organization_id__insights_changes_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Branch Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changes"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Changes",
+    "tags": [
+     "Insights"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/customers": {
+   "get": {
+    "operationId": "read_customer_insights_api_v1_organizations__organization_id__insights_customers_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Branch Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CustomerInsights"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Customer Insights",
+    "tags": [
+     "Insights"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/forecasts": {
+   "get": {
+    "operationId": "read_forecasts_api_v1_organizations__organization_id__insights_forecasts_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Forecasts"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Forecasts",
+    "tags": [
+     "Insights"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/products": {
+   "get": {
+    "operationId": "read_product_performance_api_v1_organizations__organization_id__insights_products_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Branch Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductPerformance"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Product Performance",
+    "tags": [
+     "Insights"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/refresh": {
+   "post": {
+    "operationId": "refresh_insights_api_v1_organizations__organization_id__insights_refresh_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Refresh Insights",
+    "tags": [
+     "Insights"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/stock": {
+   "get": {
+    "operationId": "read_stock_insights_api_v1_organizations__organization_id__insights_stock_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cover_days",
+      "required": false,
+      "schema": {
+       "default": 14,
+       "maximum": 180,
+       "minimum": 1,
+       "title": "Cover Days",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StockInsights"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Stock Insights",
+    "tags": [
+     "Insights"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/insights/trends": {
+   "get": {
+    "operationId": "read_trends_api_v1_organizations__organization_id__insights_trends_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Branch Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Trends"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Trends",
+    "tags": [
+     "Insights"
     ]
    }
   },

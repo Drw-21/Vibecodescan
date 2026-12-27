@@ -1,5 +1,12 @@
 # Changelog
 
+## Phase 8: Insights and AI analyst
+- What to order, from forecast demand, stock on order and measured delivery times.
+- What changed between two periods, reliable trends, busy times, product and customer groups.
+- Sales, cash and demand forecasts with a likely range, tested against simple methods before use.
+- Unusual sales, refunds, expenses, stock losses and supplier prices, to review.
+- An optional AI analyst that can only read, and whose every figure is checked before it is shown.
+
 ## Phase 7: Pharmacy
 - Generic names, strength, form, manufacturer and registration number. Brands can be found by generic name.
 - Selling rules set by each business: prescription, pharmacist approval, register.

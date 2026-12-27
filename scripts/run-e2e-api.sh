@@ -10,6 +10,8 @@ export BUSINESSOS_MIGRATION_DATABASE_URL="postgresql+psycopg://postgres:postgres
 export BUSINESSOS_REDIS_URL="${E2E_REDIS_URL:-redis://localhost:56379/2}"
 export BUSINESSOS_SESSION_COOKIE_SECURE=false
 export BUSINESSOS_RATE_LIMIT_PER_MINUTE=0 BUSINESSOS_RATE_LIMIT_AUTH_PER_MINUTE=0
+# No worker runs here, so nothing is ever sent to the outside AI service.
+export BUSINESSOS_ANTHROPIC_API_KEY=not-a-real-key BUSINESSOS_ANALYST_MODEL=none
 uv run -q python - "$server" <<'PYTHON'
 import sys
 import psycopg

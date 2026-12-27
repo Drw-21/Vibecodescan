@@ -11,10 +11,15 @@
 | Hidden changes | Audit log that even the database owner cannot edit without removing its trigger | `test_the_audit_log_cannot_be_changed...` |
 | Floods of requests | Limits per session and address, and on request size | `test_platform.py` |
 | Leaked secrets | Read from the environment only; production refuses to start with the development secret | `test_production_refuses_unsafe_settings` |
+| The AI analyst changing or leaking something | It has only read lookups, each in a read-only database transaction with the asker's own permissions. Off until the owner agrees. Names of customers, patients and staff in the records are not sent | `test_analyst.py` |
+| The AI analyst inventing figures | Every number in an answer must appear in a lookup, or the answer is not shown | `test_invented_figures_are_never_shown` |
 
 ## Known limits
 - If Redis stops, request limits are not applied, so that shops can keep selling. The limit on failed
   sign-ins is kept in PostgreSQL and still applies.
+- The figure check proves that a number exists in the records, not that the sentence around it is right.
+  The figures behind each answer are shown so that people can check.
+- Whatever a person types into the analyst is sent to the outside service, names included.
 - No outside penetration test has been done. Arrange one before storing real customers' data.
 - Uganda's Data Protection and Privacy Act, 2019 applies to customer and prescription records. Ask a
   lawyer about registration and retention.

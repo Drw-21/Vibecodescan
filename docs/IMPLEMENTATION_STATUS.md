@@ -11,7 +11,8 @@
 | 5. Accounting reports, expenses, employees | Working. No payroll. An accountant has not checked the reports |
 | 6. Dashboard | Working |
 | 7. Pharmacy | Working. The selling rules are starting points; a pharmacist and the regulator must confirm them |
-| 8. Forecasting, insights, AI analyst | Planned |
+| 8. Forecasting and insights | Working on made-up history only. No real shop's sales have been forecast yet |
+| 8. AI analyst | Built and tested with a stand-in for the outside AI service. **Never tried with the real service**, which needs a paid account |
 | 9. Selling offline | Planned |
 | 10. Security review, load tests, backups | Planned |
 
