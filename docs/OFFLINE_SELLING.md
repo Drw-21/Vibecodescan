@@ -36,7 +36,7 @@ included expired batches, but staff must look at the date on the pack.
   answer was lost, sending it again finds the first one.
 - **The server decides.** It checks permissions, the till, the receipt number and the total again. It
   keeps the prices and tax the customer paid, and reports where these were out of date.
-- **A wrong clock** on the device is corrected by comparing it with the server's.
+- **A clock on the device that is wrong** by more than 5 minutes is corrected by comparing it with the server's.
 - **A till closed too early** (for example from another device) gets its cash count corrected.
 - **Refused sales** stay on the device with the reason, and can be tried again.
 - **Someone else's waiting sales** are sent only by that person or a manager.

@@ -98,8 +98,10 @@ def accept_sale(ctx: Context, key: str | None, data: OfflineSaleInput) -> Offlin
         if not data.number.startswith(f"{prefix}-OFF-"):
             raise RuleViolation("This receipt number belongs to another till.", code="wrong_number")
         now = datetime.now(UTC)
-        occurred_at = now - (data.sent_at - data.occurred_at)
+        occurred_at = data.occurred_at
+        # A smaller difference is mostly the time it took to send, so the till's time is better.
         if abs(now - data.sent_at) > MAX_CLOCK_ERROR:
+            occurred_at = now - (data.sent_at - data.occurred_at)
             concerns.append(Concern("clock", {"till_time": data.occurred_at.isoformat()}))
         occurred_at = min(max(occurred_at, shift.opened_at), now)
         limit = get_organization(ctx).offline_limit_hours

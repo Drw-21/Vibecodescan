@@ -190,7 +190,8 @@ def test_a_price_changed_after_the_sale_is_not_a_problem(till: Till) -> None:
     soap = shop.product("Soap", "2500", stock="10")
     sale = till.sale(soap)
     shop.patch(f"/packs/{soap.pack_id}", {"price": "3000"})
-    sale["sent_at"] = datetime.now(UTC).isoformat()
+    # Sending took a while, which must not move the sale to after the change.
+    sale["sent_at"] = (datetime.now(UTC) - timedelta(seconds=20)).isoformat()
     assert till.send(sale)["issues"] == 0
 
 
