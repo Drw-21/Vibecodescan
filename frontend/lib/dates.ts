@@ -25,3 +25,21 @@ export function addDays(date: string, days: number): string {
   value.setUTCDate(value.getUTCDate() + days);
   return value.toISOString().slice(0, 10);
 }
+
+/** A moment as the text a date-and-time box needs, in the business's time zone. */
+export function toLocalInput(value: string, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    dateStyle: "short",
+    timeStyle: "short",
+    hourCycle: "h23",
+  }).format(new Date(value));
+  return parts.replace(", ", "T");
+}
+
+/** The opposite: what someone typed in the business's time zone, as a moment in UTC. */
+export function fromLocalInput(text: string, timeZone: string): string {
+  const asUtc = Date.parse(`${text}:00Z`);
+  const shown = Date.parse(`${toLocalInput(new Date(asUtc).toISOString(), timeZone)}:00Z`);
+  return new Date(asUtc - (shown - asUtc)).toISOString();
+}

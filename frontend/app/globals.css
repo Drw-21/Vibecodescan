@@ -16,6 +16,9 @@
   --color-warning-soft: #fdf1dc;
   --color-info: #1f5fa8;
   --color-info-soft: #e7f0fa;
+  /* Chart colours, checked for colour blindness as a set. */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --radius-control: 0.5rem;
   --radius-card: 0.75rem;

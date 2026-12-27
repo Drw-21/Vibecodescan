@@ -34,6 +34,7 @@ REQUIRED_FIELDS = {
     "cashier_discount_limit",
     "offline_limit_hours",
     "pharmacy_enabled",
+    "attendance_enabled",
     "loyalty_spend_per_point",
     "loyalty_point_value",
     "is_active",

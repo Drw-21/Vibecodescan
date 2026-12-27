@@ -94,6 +94,8 @@ DEFAULT_ROLES: dict[str, frozenset[Permission]] = {
             P.STOCK_TRANSFER,
             P.PURCHASING_VIEW,
             P.PURCHASING_RECEIVE,
+            # Can record an expense, which then waits for approval.
+            P.EXPENSES_CREATE,
         }
     ),
     "Accountant": frozenset(

@@ -60,10 +60,6 @@ class CountCreate(Input):
         return self
 
 
-class Decision(Input):
-    approve: bool
-
-
 class AdjustmentLineOutput(Output):
     variant_id: uuid.UUID
     batch_id: uuid.UUID | None

@@ -13,7 +13,12 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [["list"]],
-  use: { baseURL: `http://localhost:${webPort}`, trace: "off", locale: "en-UG" },
+  use: {
+    baseURL: `http://localhost:${webPort}`,
+    trace: "off",
+    locale: "en-UG",
+    actionTimeout: 10_000,
+  },
   projects: [
     { name: "computer", use: { ...devices["Desktop Chrome"] }, testIgnore: /phone\.spec\.ts/ },
     { name: "phone", use: { ...devices["Pixel 7"] }, testMatch: /phone\.spec\.ts/ },

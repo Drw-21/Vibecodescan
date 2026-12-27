@@ -6,6 +6,8 @@ from app.modules.audit import models as audit
 from app.modules.authentication import models as authentication
 from app.modules.catalog import models as catalog
 from app.modules.customers import models as customers
+from app.modules.employees import models as employees
+from app.modules.expenses import models as expenses
 from app.modules.inventory import models as inventory
 from app.modules.members import models as members
 from app.modules.organizations import models as organizations
@@ -22,6 +24,8 @@ __all__ = [
     "authentication",
     "catalog",
     "customers",
+    "employees",
+    "expenses",
     "inventory",
     "members",
     "organizations",

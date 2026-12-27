@@ -1,5 +1,12 @@
 # Changelog
 
+## Phases 5 and 6: Accounts, expenses, staff records and overview
+- Profit and loss, balance sheet, cash flow, trial balance, account history and tax summary.
+- Journal entries by hand, reversals, own accounts and closing the books.
+- Expenses with approval, payment from the till and cancellation. Storekeepers may now ask for expenses.
+- Employee records, optional working hours and sales by person.
+- Overview with sales, profit, best sellers, payment methods and what needs attention now.
+
 ## Phase 4: Purchasing
 - Suppliers with terms, balances, account history and measured delivery times.
 - Orders, deliveries in parts, invoices, payments, cancellations and returns to suppliers.

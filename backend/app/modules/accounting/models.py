@@ -26,6 +26,8 @@ class Account(TenantMixin, Base):
     system_key: Mapped[str | None] = mapped_column(String(50))
     # Matches detailed records, such as stock. Only the software may post to it.
     is_control: Mapped[bool] = mapped_column(default=False)
+    # Kept for years, such as a vehicle or a bank loan. Decides its place in the cash flow.
+    is_long_term: Mapped[bool] = mapped_column(default=False)
     is_active: Mapped[bool] = mapped_column(default=True)
 
 

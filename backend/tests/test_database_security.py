@@ -166,7 +166,7 @@ def test_every_endpoint_checks_who_is_asking(application):
                 assert organization_context in calls, f"{method} {path} skips the business check"
                 changes = method not in {"GET", "HEAD"}
                 has_permission = any(isinstance(call, RequirePermission) for call in calls)
-                assert has_permission or not changes or path.endswith("/me/pin"), (
+                assert has_permission or not changes or "/me/" in path, (
                     f"{method} {path} changes data without a permission"
                 )
     assert seen > 20

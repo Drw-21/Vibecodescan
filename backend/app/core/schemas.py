@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 from typing import Any, Self
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Input(BaseModel):
@@ -12,6 +12,14 @@ class Input(BaseModel):
 
 class Output(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
+
+class Decision(Input):
+    approve: bool
+
+
+class Reason(Input):
+    reason: str = Field(min_length=3, max_length=500)
 
 
 class Page[Item](Output):

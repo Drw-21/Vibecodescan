@@ -51,3 +51,12 @@ PostgreSQL refuses an entry whose debits and credits differ, and any entry in cl
 | `supplier_invoices` | Bills. One bill can cover several deliveries |
 | `supplier_payments` | Payments. They settle the invoices that are due first |
 | `purchase_returns` | Goods sent back |
+
+## Expenses and staff
+| Table | Holds |
+|---|---|
+| `expenses` | Money spent. Enters the journal only once approved |
+| `employees` | People who work here, optionally linked to a sign-in account |
+| `attendance` | When each person started and ended work. Corrections are kept in the audit log |
+
+Reports have no tables. They are added up from the journal, sales and stock each time.

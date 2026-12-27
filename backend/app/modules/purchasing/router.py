@@ -6,12 +6,11 @@ from fastapi import APIRouter, Query
 from app.api.dependencies import IdempotencyKey, allowed
 from app.core.context import Context
 from app.core.permissions import Permission
-from app.core.schemas import Page
+from app.core.schemas import Page, Reason
 from app.modules.accounting.schemas import StatementLine
 from app.modules.platform.service import run_once
 from app.modules.purchasing import service
 from app.modules.purchasing.schemas import (
-    CancelInput,
     InvoiceInput,
     InvoiceOutput,
     OrderInput,
@@ -195,7 +194,7 @@ def create_invoice(
 
 @router.post("/supplier-invoices/{invoice_id}/cancel")
 def cancel_invoice(
-    invoice_id: uuid.UUID, data: CancelInput, ctx: Context = allowed(PAY)
+    invoice_id: uuid.UUID, data: Reason, ctx: Context = allowed(PAY)
 ) -> InvoiceOutput:
     return service.cancel_invoice(ctx, invoice_id, data.reason)
 
@@ -216,7 +215,7 @@ def pay_supplier(
 
 @router.post("/supplier-payments/{payment_id}/cancel")
 def cancel_payment(
-    payment_id: uuid.UUID, data: CancelInput, ctx: Context = allowed(PAY)
+    payment_id: uuid.UUID, data: Reason, ctx: Context = allowed(PAY)
 ) -> SupplierPaymentOutput:
     return service.cancel_payment(ctx, payment_id, data.reason)
 

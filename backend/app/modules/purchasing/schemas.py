@@ -194,10 +194,6 @@ class SupplierPaymentOutput(Output):
     cancelled_at: datetime | None
 
 
-class CancelInput(Input):
-    reason: str = Field(min_length=3, max_length=500)
-
-
 class PurchaseReturnInput(Input):
     supplier_id: uuid.UUID
     branch_id: uuid.UUID

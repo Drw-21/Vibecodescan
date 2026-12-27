@@ -10,6 +10,11 @@
       "title": "Code",
       "type": "string"
      },
+     "is_long_term": {
+      "default": false,
+      "title": "Is Long Term",
+      "type": "boolean"
+     },
      "name": {
       "maxLength": 200,
       "minLength": 1,
@@ -55,6 +60,10 @@
       "title": "Is Control",
       "type": "boolean"
      },
+     "is_long_term": {
+      "title": "Is Long Term",
+      "type": "boolean"
+     },
      "name": {
       "title": "Name",
       "type": "string"
@@ -89,6 +98,7 @@
      "type",
      "system_key",
      "is_control",
+     "is_long_term",
      "is_active"
     ],
     "title": "AccountOutput",
@@ -410,6 +420,132 @@
     "title": "AdjustmentOutput",
     "type": "object"
    },
+   "Amount": {
+    "properties": {
+     "account_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Account Id"
+     },
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "account_id",
+     "code",
+     "name",
+     "amount"
+    ],
+    "title": "Amount",
+    "type": "object"
+   },
+   "AttendanceCorrection": {
+    "additionalProperties": false,
+    "properties": {
+     "ended_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ended At"
+     },
+     "reason": {
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     },
+     "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "started_at",
+     "ended_at",
+     "reason"
+    ],
+    "title": "AttendanceCorrection",
+    "type": "object"
+   },
+   "AttendanceOutput": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "employee_id": {
+      "format": "uuid",
+      "title": "Employee Id",
+      "type": "string"
+     },
+     "employee_name": {
+      "title": "Employee Name",
+      "type": "string"
+     },
+     "ended_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ended At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_corrected": {
+      "title": "Is Corrected",
+      "type": "boolean"
+     },
+     "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "employee_id",
+     "employee_name",
+     "branch_id",
+     "started_at",
+     "ended_at",
+     "is_corrected"
+    ],
+    "title": "AttendanceOutput",
+    "type": "object"
+   },
    "AuditOutput": {
     "properties": {
      "action": {
@@ -470,6 +606,59 @@
      "details"
     ],
     "title": "AuditOutput",
+    "type": "object"
+   },
+   "BalanceSheet": {
+    "properties": {
+     "assets": {
+      "items": {
+       "$ref": "#/components/schemas/Amount"
+      },
+      "title": "Assets",
+      "type": "array"
+     },
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "equity": {
+      "items": {
+       "$ref": "#/components/schemas/Amount"
+      },
+      "title": "Equity",
+      "type": "array"
+     },
+     "liabilities": {
+      "items": {
+       "$ref": "#/components/schemas/Amount"
+      },
+      "title": "Liabilities",
+      "type": "array"
+     },
+     "total_assets": {
+      "title": "Total Assets",
+      "type": "string"
+     },
+     "total_equity": {
+      "title": "Total Equity",
+      "type": "string"
+     },
+     "total_liabilities": {
+      "title": "Total Liabilities",
+      "type": "string"
+     }
+    },
+    "required": [
+     "day",
+     "assets",
+     "total_assets",
+     "liabilities",
+     "total_liabilities",
+     "equity",
+     "total_equity"
+    ],
+    "title": "BalanceSheet",
     "type": "object"
    },
    "BatchOutput": {
@@ -616,6 +805,40 @@
     "title": "BranchCreate",
     "type": "object"
    },
+   "BranchFigures": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "gross_profit": {
+      "title": "Gross Profit",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "sale_count": {
+      "title": "Sale Count",
+      "type": "integer"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     }
+    },
+    "required": [
+     "branch_id",
+     "name",
+     "sales",
+     "gross_profit",
+     "sale_count"
+    ],
+    "title": "BranchFigures",
+    "type": "object"
+   },
    "BranchOutput": {
     "properties": {
      "address": {
@@ -724,20 +947,81 @@
     "title": "BranchUpdate",
     "type": "object"
    },
-   "CancelInput": {
-    "additionalProperties": false,
+   "CashFlow": {
     "properties": {
-     "reason": {
-      "maxLength": 500,
-      "minLength": 3,
-      "title": "Reason",
+     "change": {
+      "title": "Change",
+      "type": "string"
+     },
+     "closing": {
+      "title": "Closing",
+      "type": "string"
+     },
+     "financing": {
+      "items": {
+       "$ref": "#/components/schemas/CashFlowLine"
+      },
+      "title": "Financing",
+      "type": "array"
+     },
+     "investing": {
+      "items": {
+       "$ref": "#/components/schemas/CashFlowLine"
+      },
+      "title": "Investing",
+      "type": "array"
+     },
+     "opening": {
+      "title": "Opening",
+      "type": "string"
+     },
+     "operating": {
+      "items": {
+       "$ref": "#/components/schemas/CashFlowLine"
+      },
+      "title": "Operating",
+      "type": "array"
+     },
+     "since": {
+      "format": "date",
+      "title": "Since",
+      "type": "string"
+     },
+     "until": {
+      "format": "date",
+      "title": "Until",
       "type": "string"
      }
     },
     "required": [
-     "reason"
+     "since",
+     "until",
+     "opening",
+     "operating",
+     "investing",
+     "financing",
+     "change",
+     "closing"
     ],
-    "title": "CancelInput",
+    "title": "CashFlow",
+    "type": "object"
+   },
+   "CashFlowLine": {
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "amount"
+    ],
+    "title": "CashFlowLine",
     "type": "object"
    },
    "CashMovementInput": {
@@ -819,6 +1103,21 @@
      "name"
     ],
     "title": "CategoryOutput",
+    "type": "object"
+   },
+   "ClockInput": {
+    "additionalProperties": false,
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "branch_id"
+    ],
+    "title": "ClockInput",
     "type": "object"
    },
    "CountCreate": {
@@ -1297,6 +1596,87 @@
     "title": "CustomerUpdate",
     "type": "object"
    },
+   "Dashboard": {
+    "properties": {
+     "branches": {
+      "items": {
+       "$ref": "#/components/schemas/BranchFigures"
+      },
+      "title": "Branches",
+      "type": "array"
+     },
+     "figures": {
+      "$ref": "#/components/schemas/Figures"
+     },
+     "now": {
+      "$ref": "#/components/schemas/RightNow"
+     },
+     "payment_methods": {
+      "items": {
+       "$ref": "#/components/schemas/MethodFigures"
+      },
+      "title": "Payment Methods",
+      "type": "array"
+     },
+     "previous": {
+      "$ref": "#/components/schemas/Figures"
+     },
+     "previous_since": {
+      "format": "date",
+      "title": "Previous Since",
+      "type": "string"
+     },
+     "previous_until": {
+      "format": "date",
+      "title": "Previous Until",
+      "type": "string"
+     },
+     "since": {
+      "format": "date",
+      "title": "Since",
+      "type": "string"
+     },
+     "top_products": {
+      "items": {
+       "$ref": "#/components/schemas/ProductFigures"
+      },
+      "title": "Top Products",
+      "type": "array"
+     },
+     "trend": {
+      "items": {
+       "$ref": "#/components/schemas/TrendPoint"
+      },
+      "title": "Trend",
+      "type": "array"
+     },
+     "trend_step": {
+      "title": "Trend Step",
+      "type": "string"
+     },
+     "until": {
+      "format": "date",
+      "title": "Until",
+      "type": "string"
+     }
+    },
+    "required": [
+     "since",
+     "until",
+     "previous_since",
+     "previous_until",
+     "figures",
+     "previous",
+     "trend_step",
+     "trend",
+     "branches",
+     "top_products",
+     "payment_methods",
+     "now"
+    ],
+    "title": "Dashboard",
+    "type": "object"
+   },
    "Decision": {
     "additionalProperties": false,
     "properties": {
@@ -1403,6 +1783,513 @@
      }
     },
     "title": "DeviceUpdate",
+    "type": "object"
+   },
+   "EmployeeInput": {
+    "additionalProperties": false,
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "ended_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ended On"
+     },
+     "full_name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Full Name",
+      "type": "string"
+     },
+     "job_title": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Title"
+     },
+     "membership_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Membership Id"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 1000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "started_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started On"
+     }
+    },
+    "required": [
+     "full_name",
+     "branch_id"
+    ],
+    "title": "EmployeeInput",
+    "type": "object"
+   },
+   "EmployeeOutput": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "ended_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ended On"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "job_title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Title"
+     },
+     "membership_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Membership Id"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "started_on": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started On"
+     }
+    },
+    "required": [
+     "id",
+     "full_name",
+     "job_title",
+     "phone",
+     "branch_id",
+     "membership_id",
+     "started_on",
+     "ended_on",
+     "note"
+    ],
+    "title": "EmployeeOutput",
+    "type": "object"
+   },
+   "ExpenseCategory": {
+    "properties": {
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ],
+    "title": "ExpenseCategory",
+    "type": "object"
+   },
+   "ExpenseInput": {
+    "additionalProperties": false,
+    "properties": {
+     "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+     },
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+     },
+     "method": {
+      "enum": [
+       "cash",
+       "mtn_momo",
+       "airtel_money",
+       "card",
+       "bank"
+      ],
+      "title": "Method",
+      "type": "string"
+     },
+     "net": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "gt": 0,
+      "max_digits": 19,
+      "title": "Net"
+     },
+     "paid_to": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Paid To"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "shift_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Shift Id"
+     },
+     "spent_on": {
+      "format": "date",
+      "title": "Spent On",
+      "type": "string"
+     },
+     "tax": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Tax"
+     }
+    },
+    "required": [
+     "branch_id",
+     "account_id",
+     "description",
+     "spent_on",
+     "net",
+     "method"
+    ],
+    "title": "ExpenseInput",
+    "type": "object"
+   },
+   "ExpenseOutput": {
+    "properties": {
+     "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+     },
+     "account_name": {
+      "title": "Account Name",
+      "type": "string"
+     },
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "created_by": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created By"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "method": {
+      "title": "Method",
+      "type": "string"
+     },
+     "net": {
+      "title": "Net",
+      "type": "string"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "paid_to": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Paid To"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "spent_on": {
+      "format": "date",
+      "title": "Spent On",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "tax": {
+      "title": "Tax",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "number",
+     "branch_id",
+     "account_id",
+     "account_name",
+     "description",
+     "paid_to",
+     "spent_on",
+     "net",
+     "tax",
+     "method",
+     "reference",
+     "status",
+     "created_by",
+     "created_at"
+    ],
+    "title": "ExpenseOutput",
+    "type": "object"
+   },
+   "Figures": {
+    "description": "The headline figures of a period. Money is without tax.",
+    "properties": {
+     "average_sale": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Sale"
+     },
+     "expenses": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expenses"
+     },
+     "gross_margin": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gross Margin"
+     },
+     "gross_profit": {
+      "title": "Gross Profit",
+      "type": "string"
+     },
+     "net_profit": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Net Profit"
+     },
+     "sale_count": {
+      "title": "Sale Count",
+      "type": "integer"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     }
+    },
+    "required": [
+     "sales",
+     "sale_count",
+     "average_sale",
+     "gross_profit",
+     "gross_margin",
+     "expenses",
+     "net_profit"
+    ],
+    "title": "Figures",
     "type": "object"
    },
    "HTTPValidationError": {
@@ -2094,6 +2981,96 @@
     "title": "JournalLineOutput",
     "type": "object"
    },
+   "Ledger": {
+    "properties": {
+     "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+     },
+     "has_more": {
+      "title": "Has More",
+      "type": "boolean"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/LedgerLine"
+      },
+      "title": "Lines",
+      "type": "array"
+     },
+     "opening": {
+      "title": "Opening",
+      "type": "string"
+     }
+    },
+    "required": [
+     "account_id",
+     "opening",
+     "lines",
+     "has_more"
+    ],
+    "title": "Ledger",
+    "type": "object"
+   },
+   "LedgerLine": {
+    "properties": {
+     "balance": {
+      "title": "Balance",
+      "type": "string"
+     },
+     "credit": {
+      "title": "Credit",
+      "type": "string"
+     },
+     "debit": {
+      "title": "Debit",
+      "type": "string"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "entry_date": {
+      "format": "date",
+      "title": "Entry Date",
+      "type": "string"
+     },
+     "entry_id": {
+      "format": "uuid",
+      "title": "Entry Id",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     }
+    },
+    "required": [
+     "id",
+     "entry_id",
+     "entry_date",
+     "description",
+     "reference",
+     "debit",
+     "credit",
+     "balance"
+    ],
+    "title": "LedgerLine",
+    "type": "object"
+   },
    "LockInput": {
     "additionalProperties": false,
     "properties": {
@@ -2439,6 +3416,24 @@
     "title": "MemberUpdate",
     "type": "object"
    },
+   "MethodFigures": {
+    "properties": {
+     "amount": {
+      "title": "Amount",
+      "type": "string"
+     },
+     "method": {
+      "title": "Method",
+      "type": "string"
+     }
+    },
+    "required": [
+     "method",
+     "amount"
+    ],
+    "title": "MethodFigures",
+    "type": "object"
+   },
    "MethodTotal": {
     "properties": {
      "amount": {
@@ -2587,6 +3582,30 @@
      "has_pin"
     ],
     "title": "MyAccess",
+    "type": "object"
+   },
+   "MyAttendance": {
+    "properties": {
+     "current": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AttendanceOutput"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "is_available": {
+      "title": "Is Available",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "is_available",
+     "current"
+    ],
+    "title": "MyAttendance",
     "type": "object"
    },
    "OrderInput": {
@@ -2927,6 +3946,10 @@
       ],
       "title": "Address"
      },
+     "attendance_enabled": {
+      "title": "Attendance Enabled",
+      "type": "boolean"
+     },
      "cashier_discount_limit": {
       "title": "Cashier Discount Limit",
       "type": "string"
@@ -3052,6 +4075,7 @@
      "cashier_discount_limit",
      "offline_limit_hours",
      "pharmacy_enabled",
+     "attendance_enabled",
      "loyalty_spend_per_point",
      "loyalty_point_value"
     ],
@@ -3099,6 +4123,17 @@
        }
       ],
       "title": "Address"
+     },
+     "attendance_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Attendance Enabled"
      },
      "cashier_discount_limit": {
       "anyOf": [
@@ -3624,6 +4659,33 @@
      "items"
     ],
     "title": "Page[CustomerOutput]",
+    "type": "object"
+   },
+   "Page_ExpenseOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ExpenseOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[ExpenseOutput]",
     "type": "object"
    },
    "Page_InvoiceOutput_": {
@@ -4357,6 +5419,45 @@
     "title": "ProductCreate",
     "type": "object"
    },
+   "ProductFigures": {
+    "properties": {
+     "gross_profit": {
+      "title": "Gross Profit",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant_id",
+     "label",
+     "quantity",
+     "unit",
+     "sales",
+     "gross_profit"
+    ],
+    "title": "ProductFigures",
+    "type": "object"
+   },
    "ProductOutput": {
     "properties": {
      "brand": {
@@ -4536,6 +5637,78 @@
      }
     },
     "title": "ProductUpdate",
+    "type": "object"
+   },
+   "ProfitAndLoss": {
+    "properties": {
+     "cost_of_sales": {
+      "items": {
+       "$ref": "#/components/schemas/Amount"
+      },
+      "title": "Cost Of Sales",
+      "type": "array"
+     },
+     "expenses": {
+      "items": {
+       "$ref": "#/components/schemas/Amount"
+      },
+      "title": "Expenses",
+      "type": "array"
+     },
+     "gross_profit": {
+      "title": "Gross Profit",
+      "type": "string"
+     },
+     "net_profit": {
+      "title": "Net Profit",
+      "type": "string"
+     },
+     "other_income": {
+      "items": {
+       "$ref": "#/components/schemas/Amount"
+      },
+      "title": "Other Income",
+      "type": "array"
+     },
+     "sales": {
+      "items": {
+       "$ref": "#/components/schemas/Amount"
+      },
+      "title": "Sales",
+      "type": "array"
+     },
+     "since": {
+      "format": "date",
+      "title": "Since",
+      "type": "string"
+     },
+     "total_expenses": {
+      "title": "Total Expenses",
+      "type": "string"
+     },
+     "total_sales": {
+      "title": "Total Sales",
+      "type": "string"
+     },
+     "until": {
+      "format": "date",
+      "title": "Until",
+      "type": "string"
+     }
+    },
+    "required": [
+     "since",
+     "until",
+     "sales",
+     "total_sales",
+     "cost_of_sales",
+     "gross_profit",
+     "other_income",
+     "expenses",
+     "total_expenses",
+     "net_profit"
+    ],
+    "title": "ProfitAndLoss",
     "type": "object"
    },
    "PurchaseReturnInput": {
@@ -4738,6 +5911,22 @@
      "valid_from"
     ],
     "title": "RateOutput",
+    "type": "object"
+   },
+   "Reason": {
+    "additionalProperties": false,
+    "properties": {
+     "reason": {
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "Reason",
     "type": "object"
    },
    "ReceiptInput": {
@@ -5309,6 +6498,84 @@
      "reason"
     ],
     "title": "ReversalInput",
+    "type": "object"
+   },
+   "RightNow": {
+    "description": "Where the business stands at this moment, whatever period is shown.",
+    "properties": {
+     "cash": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Amount"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cash"
+     },
+     "expired_batches": {
+      "title": "Expired Batches",
+      "type": "integer"
+     },
+     "expired_value": {
+      "title": "Expired Value",
+      "type": "string"
+     },
+     "expiring_batches": {
+      "title": "Expiring Batches",
+      "type": "integer"
+     },
+     "expiring_value": {
+      "title": "Expiring Value",
+      "type": "string"
+     },
+     "low_stock_items": {
+      "title": "Low Stock Items",
+      "type": "integer"
+     },
+     "owed_by_customers": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Owed By Customers"
+     },
+     "owed_to_suppliers": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Owed To Suppliers"
+     },
+     "stock_value": {
+      "title": "Stock Value",
+      "type": "string"
+     }
+    },
+    "required": [
+     "cash",
+     "owed_by_customers",
+     "owed_to_suppliers",
+     "stock_value",
+     "low_stock_items",
+     "expired_batches",
+     "expired_value",
+     "expiring_batches",
+     "expiring_value"
+    ],
+    "title": "RightNow",
     "type": "object"
    },
    "RoleInput": {
@@ -6024,6 +7291,55 @@
      "totals"
     ],
     "title": "ShiftOutput",
+    "type": "object"
+   },
+   "StaffActivity": {
+    "properties": {
+     "discounts": {
+      "title": "Discounts",
+      "type": "string"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "return_count": {
+      "title": "Return Count",
+      "type": "integer"
+     },
+     "returns": {
+      "title": "Returns",
+      "type": "string"
+     },
+     "sale_count": {
+      "title": "Sale Count",
+      "type": "integer"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     },
+     "till_difference": {
+      "title": "Till Difference",
+      "type": "string"
+     },
+     "user_id": {
+      "format": "uuid",
+      "title": "User Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "user_id",
+     "full_name",
+     "sale_count",
+     "sales",
+     "discounts",
+     "return_count",
+     "returns",
+     "till_difference"
+    ],
+    "title": "StaffActivity",
     "type": "object"
    },
    "StatementLine": {
@@ -6842,6 +8158,88 @@
     "title": "TaxCodeUpdate",
     "type": "object"
    },
+   "TaxReport": {
+    "properties": {
+     "collected": {
+      "title": "Collected",
+      "type": "string"
+     },
+     "difference": {
+      "title": "Difference",
+      "type": "string"
+     },
+     "paid_on_purchases": {
+      "title": "Paid On Purchases",
+      "type": "string"
+     },
+     "sales": {
+      "items": {
+       "$ref": "#/components/schemas/TaxRow"
+      },
+      "title": "Sales",
+      "type": "array"
+     },
+     "since": {
+      "format": "date",
+      "title": "Since",
+      "type": "string"
+     },
+     "until": {
+      "format": "date",
+      "title": "Until",
+      "type": "string"
+     }
+    },
+    "required": [
+     "since",
+     "until",
+     "sales",
+     "collected",
+     "paid_on_purchases",
+     "difference"
+    ],
+    "title": "TaxReport",
+    "type": "object"
+   },
+   "TaxRow": {
+    "properties": {
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "net": {
+      "title": "Net",
+      "type": "string"
+     },
+     "rate": {
+      "title": "Rate",
+      "type": "string"
+     },
+     "tax": {
+      "title": "Tax",
+      "type": "string"
+     },
+     "tax_code_id": {
+      "format": "uuid",
+      "title": "Tax Code Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tax_code_id",
+     "name",
+     "kind",
+     "rate",
+     "net",
+     "tax"
+    ],
+    "title": "TaxRow",
+    "type": "object"
+   },
    "TillItem": {
     "description": "One pack that can be sold, with what the till needs to price it.",
     "properties": {
@@ -7175,6 +8573,96 @@
      }
     },
     "title": "TransferReceive",
+    "type": "object"
+   },
+   "TrendPoint": {
+    "properties": {
+     "gross_profit": {
+      "title": "Gross Profit",
+      "type": "string"
+     },
+     "sale_count": {
+      "title": "Sale Count",
+      "type": "integer"
+     },
+     "sales": {
+      "title": "Sales",
+      "type": "string"
+     },
+     "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start",
+     "sales",
+     "gross_profit",
+     "sale_count"
+    ],
+    "title": "TrendPoint",
+    "type": "object"
+   },
+   "TrialBalance": {
+    "properties": {
+     "day": {
+      "format": "date",
+      "title": "Day",
+      "type": "string"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/TrialBalanceRow"
+      },
+      "title": "Rows",
+      "type": "array"
+     },
+     "total": {
+      "title": "Total",
+      "type": "string"
+     }
+    },
+    "required": [
+     "day",
+     "rows",
+     "total"
+    ],
+    "title": "TrialBalance",
+    "type": "object"
+   },
+   "TrialBalanceRow": {
+    "properties": {
+     "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+     },
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "credit": {
+      "title": "Credit",
+      "type": "string"
+     },
+     "debit": {
+      "title": "Debit",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "account_id",
+     "code",
+     "name",
+     "debit",
+     "credit"
+    ],
+    "title": "TrialBalanceRow",
     "type": "object"
    },
    "TwoStepDisable": {
@@ -8312,6 +9800,136 @@
     "summary": "List Approvers",
     "tags": [
      "Staff and roles"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/attendance": {
+   "get": {
+    "operationId": "list_attendance_api_v1_organizations__organization_id__attendance_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AttendanceOutput"
+         },
+         "title": "Response List Attendance Api V1 Organizations  Organization Id  Attendance Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Attendance",
+    "tags": [
+     "Employees"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/attendance/{attendance_id}": {
+   "patch": {
+    "operationId": "correct_attendance_api_v1_organizations__organization_id__attendance__attendance_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "attendance_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Attendance Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AttendanceCorrection"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AttendanceOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Correct Attendance",
+    "tags": [
+     "Employees"
     ]
    }
   },
@@ -9454,6 +11072,513 @@
     ]
    }
   },
+  "/api/v1/organizations/{organization_id}/employees": {
+   "get": {
+    "operationId": "list_employees_api_v1_organizations__organization_id__employees_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/EmployeeOutput"
+         },
+         "title": "Response List Employees Api V1 Organizations  Organization Id  Employees Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Employees",
+    "tags": [
+     "Employees"
+    ]
+   },
+   "post": {
+    "operationId": "create_employee_api_v1_organizations__organization_id__employees_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EmployeeInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EmployeeOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Employee",
+    "tags": [
+     "Employees"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/employees/{employee_id}": {
+   "put": {
+    "operationId": "update_employee_api_v1_organizations__organization_id__employees__employee_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "employee_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Employee Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EmployeeInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EmployeeOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Employee",
+    "tags": [
+     "Employees"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/expense-categories": {
+   "get": {
+    "operationId": "list_categories_api_v1_organizations__organization_id__expense_categories_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ExpenseCategory"
+         },
+         "title": "Response List Categories Api V1 Organizations  Organization Id  Expense Categories Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Categories",
+    "tags": [
+     "Expenses"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/expenses": {
+   "get": {
+    "description": "People who may not approve expenses see only their own.",
+    "operationId": "list_expenses_api_v1_organizations__organization_id__expenses_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "pending",
+          "approved",
+          "rejected",
+          "cancelled"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_ExpenseOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Expenses",
+    "tags": [
+     "Expenses"
+    ]
+   },
+   "post": {
+    "operationId": "create_expense_api_v1_organizations__organization_id__expenses_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExpenseInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExpenseOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Expense",
+    "tags": [
+     "Expenses"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/expenses/{expense_id}/cancel": {
+   "post": {
+    "operationId": "cancel_expense_api_v1_organizations__organization_id__expenses__expense_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "expense_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Expense Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Reason"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExpenseOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Expense",
+    "tags": [
+     "Expenses"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/expenses/{expense_id}/decision": {
+   "post": {
+    "operationId": "decide_expense_api_v1_organizations__organization_id__expenses__expense_id__decision_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "expense_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Expense Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Decision"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExpenseOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Decide Expense",
+    "tags": [
+     "Expenses"
+    ]
+   }
+  },
   "/api/v1/organizations/{organization_id}/goods-receipts": {
    "get": {
     "operationId": "list_receipts_api_v1_organizations__organization_id__goods_receipts_get",
@@ -10069,6 +12194,145 @@
     "summary": "My Access",
     "tags": [
      "Staff and roles"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/me/attendance": {
+   "get": {
+    "operationId": "my_attendance_api_v1_organizations__organization_id__me_attendance_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MyAttendance"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "My Attendance",
+    "tags": [
+     "Employees"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/me/attendance/start": {
+   "post": {
+    "operationId": "clock_in_api_v1_organizations__organization_id__me_attendance_start_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClockInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MyAttendance"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Clock In",
+    "tags": [
+     "Employees"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/me/attendance/stop": {
+   "post": {
+    "operationId": "clock_out_api_v1_organizations__organization_id__me_attendance_stop_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MyAttendance"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Clock Out",
+    "tags": [
+     "Employees"
     ]
    }
   },
@@ -11326,6 +13590,578 @@
     "summary": "Return Goods",
     "tags": [
      "Purchasing"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/reports/balance-sheet": {
+   "get": {
+    "operationId": "read_balance_sheet_api_v1_organizations__organization_id__reports_balance_sheet_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BalanceSheet"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Balance Sheet",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/reports/cash-flow": {
+   "get": {
+    "operationId": "read_cash_flow_api_v1_organizations__organization_id__reports_cash_flow_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CashFlow"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Cash Flow",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/reports/dashboard": {
+   "get": {
+    "operationId": "read_dashboard_api_v1_organizations__organization_id__reports_dashboard_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Branch Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Dashboard"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Dashboard",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/reports/ledger/{account_id}": {
+   "get": {
+    "operationId": "read_ledger_api_v1_organizations__organization_id__reports_ledger__account_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "account_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Account Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Ledger"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Ledger",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/reports/profit-and-loss": {
+   "get": {
+    "operationId": "read_profit_and_loss_api_v1_organizations__organization_id__reports_profit_and_loss_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Branch Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfitAndLoss"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Profit And Loss",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/reports/staff-activity": {
+   "get": {
+    "operationId": "read_staff_activity_api_v1_organizations__organization_id__reports_staff_activity_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Branch Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/StaffActivity"
+         },
+         "title": "Response Read Staff Activity Api V1 Organizations  Organization Id  Reports Staff Activity Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Staff Activity",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/reports/tax": {
+   "get": {
+    "operationId": "read_tax_api_v1_organizations__organization_id__reports_tax_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Since",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Until",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TaxReport"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Tax",
+    "tags": [
+     "Reports"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/reports/trial-balance": {
+   "get": {
+    "operationId": "read_trial_balance_api_v1_organizations__organization_id__reports_trial_balance_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "format": "date",
+       "title": "Day",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TrialBalance"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Trial Balance",
+    "tags": [
+     "Reports"
     ]
    }
   },
@@ -13314,7 +16150,7 @@
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/CancelInput"
+        "$ref": "#/components/schemas/Reason"
        }
       }
      },
@@ -13447,7 +16283,7 @@
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/CancelInput"
+        "$ref": "#/components/schemas/Reason"
        }
       }
      },

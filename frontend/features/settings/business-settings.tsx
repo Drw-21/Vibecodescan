@@ -23,6 +23,7 @@ const schema = z.object({
   tax_registered: z.boolean(),
   prices_include_tax: z.boolean(),
   pharmacy_enabled: z.boolean(),
+  attendance_enabled: z.boolean(),
   discount_percent: percent,
   loyalty_spend_per_point: amount,
   loyalty_point_value: amount,
@@ -43,6 +44,7 @@ export function BusinessSettings() {
     tax_registered: settings.tax_registered,
     prices_include_tax: settings.prices_include_tax,
     pharmacy_enabled: settings.pharmacy_enabled,
+    attendance_enabled: settings.attendance_enabled,
     discount_percent: toText(multiply(fixed(settings.cashier_discount_limit), HUNDRED)),
     loyalty_spend_per_point: toText(fixed(settings.loyalty_spend_per_point)),
     loyalty_point_value: toText(fixed(settings.loyalty_point_value)),
@@ -100,6 +102,11 @@ export function BusinessSettings() {
             label="Pharmacy features"
             hint="Batches, expiry, prescriptions and controlled medicines."
             {...form.register("pharmacy_enabled")}
+          />
+          <Checkbox
+            label="Record working hours"
+            hint="Staff start and end work from their Overview page."
+            {...form.register("attendance_enabled")}
           />
         </Card>
         <Card className="grid gap-4 p-5 sm:grid-cols-2">

@@ -1,4 +1,7 @@
 import {
+  BadgeCheck,
+  Calculator,
+  Wallet,
   Boxes,
   Building2,
   LayoutDashboard,
@@ -27,5 +30,8 @@ export const NAVIGATION: NavigationItem[] = [
   { label: "Products", path: "products", icon: Tag, anyOf: ["products.view"] },
   { label: "Stock", path: "stock", icon: Boxes, anyOf: ["stock.view"] },
   { label: "Purchasing", path: "purchasing", icon: Truck, anyOf: ["purchasing.view"] },
+  { label: "Expenses", path: "expenses", icon: Wallet, anyOf: ["expenses.create"] },
+  { label: "Accounts", path: "accounting", icon: Calculator, anyOf: ["accounting.view"] },
+  { label: "Staff records", path: "staff", icon: BadgeCheck, anyOf: ["employees.view"] },
   { label: "Business and staff", path: "settings", icon: Building2, anyOf: [] },
 ];

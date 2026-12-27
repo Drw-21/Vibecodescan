@@ -15,6 +15,7 @@ class AccountCreate(Input):
     code: str = Field(min_length=1, max_length=20)
     name: str = Field(min_length=1, max_length=200)
     type: AccountType
+    is_long_term: bool = False
 
 
 class AccountUpdate(Input):
@@ -29,6 +30,7 @@ class AccountOutput(Output):
     type: AccountType
     system_key: str | None
     is_control: bool
+    is_long_term: bool
     is_active: bool
 
 

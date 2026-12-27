@@ -315,6 +315,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Attendance */
+        get: operations["list_attendance_api_v1_organizations__organization_id__attendance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/attendance/{attendance_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Correct Attendance */
+        patch: operations["correct_attendance_api_v1_organizations__organization_id__attendance__attendance_id__patch"];
+        trace?: never;
+    };
     "/api/v1/organizations/{organization_id}/audit-log": {
         parameters: {
             query?: never;
@@ -544,6 +578,113 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/employees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Employees */
+        get: operations["list_employees_api_v1_organizations__organization_id__employees_get"];
+        put?: never;
+        /** Create Employee */
+        post: operations["create_employee_api_v1_organizations__organization_id__employees_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/employees/{employee_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Employee */
+        put: operations["update_employee_api_v1_organizations__organization_id__employees__employee_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/expense-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Categories */
+        get: operations["list_categories_api_v1_organizations__organization_id__expense_categories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/expenses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Expenses
+         * @description People who may not approve expenses see only their own.
+         */
+        get: operations["list_expenses_api_v1_organizations__organization_id__expenses_get"];
+        put?: never;
+        /** Create Expense */
+        post: operations["create_expense_api_v1_organizations__organization_id__expenses_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/expenses/{expense_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Expense */
+        post: operations["cancel_expense_api_v1_organizations__organization_id__expenses__expense_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/expenses/{expense_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Expense */
+        post: operations["decide_expense_api_v1_organizations__organization_id__expenses__expense_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organizations/{organization_id}/goods-receipts": {
         parameters: {
             query?: never;
@@ -643,6 +784,57 @@ export interface paths {
         get: operations["my_access_api_v1_organizations__organization_id__me_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/me/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Attendance */
+        get: operations["my_attendance_api_v1_organizations__organization_id__me_attendance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/me/attendance/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clock In */
+        post: operations["clock_in_api_v1_organizations__organization_id__me_attendance_start_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/me/attendance/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clock Out */
+        post: operations["clock_out_api_v1_organizations__organization_id__me_attendance_stop_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -902,6 +1094,142 @@ export interface paths {
         put?: never;
         /** Return Goods */
         post: operations["return_goods_api_v1_organizations__organization_id__purchase_returns_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/reports/balance-sheet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Balance Sheet */
+        get: operations["read_balance_sheet_api_v1_organizations__organization_id__reports_balance_sheet_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/reports/cash-flow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Cash Flow */
+        get: operations["read_cash_flow_api_v1_organizations__organization_id__reports_cash_flow_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/reports/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Dashboard */
+        get: operations["read_dashboard_api_v1_organizations__organization_id__reports_dashboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/reports/ledger/{account_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Ledger */
+        get: operations["read_ledger_api_v1_organizations__organization_id__reports_ledger__account_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/reports/profit-and-loss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Profit And Loss */
+        get: operations["read_profit_and_loss_api_v1_organizations__organization_id__reports_profit_and_loss_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/reports/staff-activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Staff Activity */
+        get: operations["read_staff_activity_api_v1_organizations__organization_id__reports_staff_activity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/reports/tax": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Tax */
+        get: operations["read_tax_api_v1_organizations__organization_id__reports_tax_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/reports/trial-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Trial Balance */
+        get: operations["read_trial_balance_api_v1_organizations__organization_id__reports_trial_balance_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1537,6 +1865,11 @@ export interface components {
         AccountCreate: {
             /** Code */
             code: string;
+            /**
+             * Is Long Term
+             * @default false
+             */
+            is_long_term?: boolean;
             /** Name */
             name: string;
             /**
@@ -1558,6 +1891,8 @@ export interface components {
             is_active: boolean;
             /** Is Control */
             is_control: boolean;
+            /** Is Long Term */
+            is_long_term: boolean;
             /** Name */
             name: string;
             /** System Key */
@@ -1660,6 +1995,58 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** Amount */
+        Amount: {
+            /** Account Id */
+            account_id: string | null;
+            /** Amount */
+            amount: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
+        /** AttendanceCorrection */
+        AttendanceCorrection: {
+            /** Ended At */
+            ended_at: string | null;
+            /** Reason */
+            reason: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+        };
+        /** AttendanceOutput */
+        AttendanceOutput: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /**
+             * Employee Id
+             * Format: uuid
+             */
+            employee_id: string;
+            /** Employee Name */
+            employee_name: string;
+            /** Ended At */
+            ended_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Corrected */
+            is_corrected: boolean;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+        };
         /** AuditOutput */
         AuditOutput: {
             /** Action */
@@ -1684,6 +2071,26 @@ export interface components {
             id: string;
             /** User Id */
             user_id: string | null;
+        };
+        /** BalanceSheet */
+        BalanceSheet: {
+            /** Assets */
+            assets: components["schemas"]["Amount"][];
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Equity */
+            equity: components["schemas"]["Amount"][];
+            /** Liabilities */
+            liabilities: components["schemas"]["Amount"][];
+            /** Total Assets */
+            total_assets: string;
+            /** Total Equity */
+            total_equity: string;
+            /** Total Liabilities */
+            total_liabilities: string;
         };
         /** BatchOutput */
         BatchOutput: {
@@ -1730,6 +2137,22 @@ export interface components {
             /** Phone */
             phone?: string | null;
         };
+        /** BranchFigures */
+        BranchFigures: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Gross Profit */
+            gross_profit: string;
+            /** Name */
+            name: string;
+            /** Sale Count */
+            sale_count: number;
+            /** Sales */
+            sales: string;
+        };
         /** BranchOutput */
         BranchOutput: {
             /** Address */
@@ -1759,10 +2182,37 @@ export interface components {
             /** Phone */
             phone?: string | null;
         };
-        /** CancelInput */
-        CancelInput: {
-            /** Reason */
-            reason: string;
+        /** CashFlow */
+        CashFlow: {
+            /** Change */
+            change: string;
+            /** Closing */
+            closing: string;
+            /** Financing */
+            financing: components["schemas"]["CashFlowLine"][];
+            /** Investing */
+            investing: components["schemas"]["CashFlowLine"][];
+            /** Opening */
+            opening: string;
+            /** Operating */
+            operating: components["schemas"]["CashFlowLine"][];
+            /**
+             * Since
+             * Format: date
+             */
+            since: string;
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
+        };
+        /** CashFlowLine */
+        CashFlowLine: {
+            /** Amount */
+            amount: string;
+            /** Name */
+            name: string;
         };
         /** CashMovementInput */
         CashMovementInput: {
@@ -1790,6 +2240,14 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** ClockInput */
+        ClockInput: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
         };
         /** CountCreate */
         CountCreate: {
@@ -1915,6 +2373,42 @@ export interface components {
             /** Tax Number */
             tax_number?: string | null;
         };
+        /** Dashboard */
+        Dashboard: {
+            /** Branches */
+            branches: components["schemas"]["BranchFigures"][];
+            figures: components["schemas"]["Figures"];
+            now: components["schemas"]["RightNow"];
+            /** Payment Methods */
+            payment_methods: components["schemas"]["MethodFigures"][];
+            previous: components["schemas"]["Figures"];
+            /**
+             * Previous Since
+             * Format: date
+             */
+            previous_since: string;
+            /**
+             * Previous Until
+             * Format: date
+             */
+            previous_until: string;
+            /**
+             * Since
+             * Format: date
+             */
+            since: string;
+            /** Top Products */
+            top_products: components["schemas"]["ProductFigures"][];
+            /** Trend */
+            trend: components["schemas"]["TrendPoint"][];
+            /** Trend Step */
+            trend_step: string;
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
+        };
         /** Decision */
         Decision: {
             /** Approve */
@@ -1957,6 +2451,171 @@ export interface components {
             is_active?: boolean | null;
             /** Name */
             name?: string | null;
+        };
+        /** EmployeeInput */
+        EmployeeInput: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Ended On */
+            ended_on?: string | null;
+            /** Full Name */
+            full_name: string;
+            /** Job Title */
+            job_title?: string | null;
+            /** Membership Id */
+            membership_id?: string | null;
+            /** Note */
+            note?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Started On */
+            started_on?: string | null;
+        };
+        /** EmployeeOutput */
+        EmployeeOutput: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Ended On */
+            ended_on: string | null;
+            /** Full Name */
+            full_name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Job Title */
+            job_title: string | null;
+            /** Membership Id */
+            membership_id: string | null;
+            /** Note */
+            note: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Started On */
+            started_on: string | null;
+        };
+        /** ExpenseCategory */
+        ExpenseCategory: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** ExpenseInput */
+        ExpenseInput: {
+            /**
+             * Account Id
+             * Format: uuid
+             */
+            account_id: string;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Description */
+            description: string;
+            /**
+             * Method
+             * @enum {string}
+             */
+            method: "cash" | "mtn_momo" | "airtel_money" | "card" | "bank";
+            /** Net */
+            net: number | string;
+            /** Paid To */
+            paid_to?: string | null;
+            /** Reference */
+            reference?: string | null;
+            /** Shift Id */
+            shift_id?: string | null;
+            /**
+             * Spent On
+             * Format: date
+             */
+            spent_on: string;
+            /**
+             * Tax
+             * @default 0
+             */
+            tax?: number | string;
+        };
+        /** ExpenseOutput */
+        ExpenseOutput: {
+            /**
+             * Account Id
+             * Format: uuid
+             */
+            account_id: string;
+            /** Account Name */
+            account_name: string;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Method */
+            method: string;
+            /** Net */
+            net: string;
+            /** Number */
+            number: string;
+            /** Paid To */
+            paid_to: string | null;
+            /** Reference */
+            reference: string | null;
+            /**
+             * Spent On
+             * Format: date
+             */
+            spent_on: string;
+            /** Status */
+            status: string;
+            /** Tax */
+            tax: string;
+        };
+        /**
+         * Figures
+         * @description The headline figures of a period. Money is without tax.
+         */
+        Figures: {
+            /** Average Sale */
+            average_sale: string | null;
+            /** Expenses */
+            expenses: string | null;
+            /** Gross Margin */
+            gross_margin: string | null;
+            /** Gross Profit */
+            gross_profit: string;
+            /** Net Profit */
+            net_profit: string | null;
+            /** Sale Count */
+            sale_count: number;
+            /** Sales */
+            sales: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -2206,6 +2865,48 @@ export interface components {
             /** Memo */
             memo: string | null;
         };
+        /** Ledger */
+        Ledger: {
+            /**
+             * Account Id
+             * Format: uuid
+             */
+            account_id: string;
+            /** Has More */
+            has_more: boolean;
+            /** Lines */
+            lines: components["schemas"]["LedgerLine"][];
+            /** Opening */
+            opening: string;
+        };
+        /** LedgerLine */
+        LedgerLine: {
+            /** Balance */
+            balance: string;
+            /** Credit */
+            credit: string;
+            /** Debit */
+            debit: string;
+            /** Description */
+            description: string;
+            /**
+             * Entry Date
+             * Format: date
+             */
+            entry_date: string;
+            /**
+             * Entry Id
+             * Format: uuid
+             */
+            entry_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Reference */
+            reference: string | null;
+        };
         /** LockInput */
         LockInput: {
             /** Closed Through */
@@ -2326,6 +3027,13 @@ export interface components {
             /** Role Ids */
             role_ids?: string[] | null;
         };
+        /** MethodFigures */
+        MethodFigures: {
+            /** Amount */
+            amount: string;
+            /** Method */
+            method: string;
+        };
         /** MethodTotal */
         MethodTotal: {
             /** Amount */
@@ -2388,6 +3096,12 @@ export interface components {
             membership_id: string;
             /** Permissions */
             permissions: string[];
+        };
+        /** MyAttendance */
+        MyAttendance: {
+            current: components["schemas"]["AttendanceOutput"] | null;
+            /** Is Available */
+            is_available: boolean;
         };
         /** OrderInput */
         OrderInput: {
@@ -2533,6 +3247,8 @@ export interface components {
         OrganizationOutput: {
             /** Address */
             address: string | null;
+            /** Attendance Enabled */
+            attendance_enabled: boolean;
             /** Cashier Discount Limit */
             cashier_discount_limit: string;
             /** Country */
@@ -2591,6 +3307,8 @@ export interface components {
         OrganizationUpdate: {
             /** Address */
             address?: string | null;
+            /** Attendance Enabled */
+            attendance_enabled?: boolean | null;
             /** Cashier Discount Limit */
             cashier_discount_limit?: number | string | null;
             /** Country */
@@ -2719,6 +3437,13 @@ export interface components {
         Page_CustomerOutput_: {
             /** Items */
             items: components["schemas"]["CustomerOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[ExpenseOutput] */
+        Page_ExpenseOutput_: {
+            /** Items */
+            items: components["schemas"]["ExpenseOutput"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -2937,6 +3662,24 @@ export interface components {
             /** Variants */
             variants: components["schemas"]["VariantCreate"][];
         };
+        /** ProductFigures */
+        ProductFigures: {
+            /** Gross Profit */
+            gross_profit: string;
+            /** Label */
+            label: string;
+            /** Quantity */
+            quantity: string;
+            /** Sales */
+            sales: string;
+            /** Unit */
+            unit: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
         /** ProductOutput */
         ProductOutput: {
             /** Brand */
@@ -2987,6 +3730,35 @@ export interface components {
             tax_code_id?: string | null;
             /** Track Batches */
             track_batches?: boolean | null;
+        };
+        /** ProfitAndLoss */
+        ProfitAndLoss: {
+            /** Cost Of Sales */
+            cost_of_sales: components["schemas"]["Amount"][];
+            /** Expenses */
+            expenses: components["schemas"]["Amount"][];
+            /** Gross Profit */
+            gross_profit: string;
+            /** Net Profit */
+            net_profit: string;
+            /** Other Income */
+            other_income: components["schemas"]["Amount"][];
+            /** Sales */
+            sales: components["schemas"]["Amount"][];
+            /**
+             * Since
+             * Format: date
+             */
+            since: string;
+            /** Total Expenses */
+            total_expenses: string;
+            /** Total Sales */
+            total_sales: string;
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
         };
         /** PurchaseReturnInput */
         PurchaseReturnInput: {
@@ -3076,6 +3848,11 @@ export interface components {
              * Format: date
              */
             valid_from: string;
+        };
+        /** Reason */
+        Reason: {
+            /** Reason */
+            reason: string;
         };
         /** ReceiptInput */
         ReceiptInput: {
@@ -3281,6 +4058,30 @@ export interface components {
         ReversalInput: {
             /** Reason */
             reason: string;
+        };
+        /**
+         * RightNow
+         * @description Where the business stands at this moment, whatever period is shown.
+         */
+        RightNow: {
+            /** Cash */
+            cash: components["schemas"]["Amount"][] | null;
+            /** Expired Batches */
+            expired_batches: number;
+            /** Expired Value */
+            expired_value: string;
+            /** Expiring Batches */
+            expiring_batches: number;
+            /** Expiring Value */
+            expiring_value: string;
+            /** Low Stock Items */
+            low_stock_items: number;
+            /** Owed By Customers */
+            owed_by_customers: string | null;
+            /** Owed To Suppliers */
+            owed_to_suppliers: string | null;
+            /** Stock Value */
+            stock_value: string;
         };
         /** RoleInput */
         RoleInput: {
@@ -3526,6 +4327,28 @@ export interface components {
             opening_float: string;
             /** Totals */
             totals: components["schemas"]["MethodTotal"][];
+        };
+        /** StaffActivity */
+        StaffActivity: {
+            /** Discounts */
+            discounts: string;
+            /** Full Name */
+            full_name: string;
+            /** Return Count */
+            return_count: number;
+            /** Returns */
+            returns: string;
+            /** Sale Count */
+            sale_count: number;
+            /** Sales */
+            sales: string;
+            /** Till Difference */
+            till_difference: string;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
         };
         /** StatementLine */
         StatementLine: {
@@ -3790,6 +4613,45 @@ export interface components {
             /** Is Default */
             is_default?: true | null;
         };
+        /** TaxReport */
+        TaxReport: {
+            /** Collected */
+            collected: string;
+            /** Difference */
+            difference: string;
+            /** Paid On Purchases */
+            paid_on_purchases: string;
+            /** Sales */
+            sales: components["schemas"]["TaxRow"][];
+            /**
+             * Since
+             * Format: date
+             */
+            since: string;
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
+        };
+        /** TaxRow */
+        TaxRow: {
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /** Net */
+            net: string;
+            /** Rate */
+            rate: string;
+            /** Tax */
+            tax: string;
+            /**
+             * Tax Code Id
+             * Format: uuid
+             */
+            tax_code_id: string;
+        };
         /**
          * TillItem
          * @description One pack that can be sold, with what the till needs to price it.
@@ -3924,6 +4786,48 @@ export interface components {
         TransferReceive: {
             /** Lines */
             lines?: components["schemas"]["ReceivedLine"][];
+        };
+        /** TrendPoint */
+        TrendPoint: {
+            /** Gross Profit */
+            gross_profit: string;
+            /** Sale Count */
+            sale_count: number;
+            /** Sales */
+            sales: string;
+            /**
+             * Start
+             * Format: date-time
+             */
+            start: string;
+        };
+        /** TrialBalance */
+        TrialBalance: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Rows */
+            rows: components["schemas"]["TrialBalanceRow"][];
+            /** Total */
+            total: string;
+        };
+        /** TrialBalanceRow */
+        TrialBalanceRow: {
+            /**
+             * Account Id
+             * Format: uuid
+             */
+            account_id: string;
+            /** Code */
+            code: string;
+            /** Credit */
+            credit: string;
+            /** Debit */
+            debit: string;
+            /** Name */
+            name: string;
         };
         /** TwoStepDisable */
         TwoStepDisable: {
@@ -4648,6 +5552,76 @@ export interface operations {
             };
         };
     };
+    list_attendance_api_v1_organizations__organization_id__attendance_get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendanceOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    correct_attendance_api_v1_organizations__organization_id__attendance__attendance_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attendance_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttendanceCorrection"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttendanceOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_audit_log_api_v1_organizations__organization_id__audit_log_get: {
         parameters: {
             query?: {
@@ -5266,6 +6240,284 @@ export interface operations {
             };
         };
     };
+    list_employees_api_v1_organizations__organization_id__employees_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_employee_api_v1_organizations__organization_id__employees_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmployeeInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_employee_api_v1_organizations__organization_id__employees__employee_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                employee_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmployeeInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployeeOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_categories_api_v1_organizations__organization_id__expense_categories_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseCategory"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_expenses_api_v1_organizations__organization_id__expenses_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                status?: ("pending" | "approved" | "rejected" | "cancelled") | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_ExpenseOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_expense_api_v1_organizations__organization_id__expenses_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpenseInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_expense_api_v1_organizations__organization_id__expenses__expense_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                expense_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reason"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_expense_api_v1_organizations__organization_id__expenses__expense_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                expense_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpenseOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_receipts_api_v1_organizations__organization_id__goods_receipts_get: {
         parameters: {
             query: {
@@ -5564,6 +6816,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MyAccess"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_attendance_api_v1_organizations__organization_id__me_attendance_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyAttendance"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clock_in_api_v1_organizations__organization_id__me_attendance_start_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClockInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyAttendance"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clock_out_api_v1_organizations__organization_id__me_attendance_stop_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyAttendance"];
                 };
             };
             /** @description Validation Error */
@@ -6224,6 +7573,282 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PurchaseReturnOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_balance_sheet_api_v1_organizations__organization_id__reports_balance_sheet_get: {
+        parameters: {
+            query: {
+                day: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BalanceSheet"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_cash_flow_api_v1_organizations__organization_id__reports_cash_flow_get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CashFlow"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_dashboard_api_v1_organizations__organization_id__reports_dashboard_get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+                branch_id?: string | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Dashboard"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_ledger_api_v1_organizations__organization_id__reports_ledger__account_id__get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                account_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ledger"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_profit_and_loss_api_v1_organizations__organization_id__reports_profit_and_loss_get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+                branch_id?: string | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfitAndLoss"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_staff_activity_api_v1_organizations__organization_id__reports_staff_activity_get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+                branch_id?: string | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffActivity"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_tax_api_v1_organizations__organization_id__reports_tax_get: {
+        parameters: {
+            query: {
+                since: string;
+                until: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_trial_balance_api_v1_organizations__organization_id__reports_trial_balance_get: {
+        parameters: {
+            query: {
+                day: string;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrialBalance"];
                 };
             };
             /** @description Validation Error */
@@ -7204,7 +8829,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CancelInput"];
+                "application/json": components["schemas"]["Reason"];
             };
         };
         responses: {
@@ -7277,7 +8902,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CancelInput"];
+                "application/json": components["schemas"]["Reason"];
             };
         };
         responses: {

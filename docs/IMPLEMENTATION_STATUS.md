@@ -5,11 +5,11 @@
 | Phase | Status |
 |---|---|
 | 1. Accounts, businesses, branches, staff, security | Working |
-| 2. Products, stock and accounting engine | Working. Journal screens come with Phase 5 |
+| 2. Products, stock and accounting engine | Working |
 | 3. Till, sales and customers | Working. Receipts print through the browser; tested without a real receipt printer or scanner |
 | 4. Purchasing and suppliers | Working. Goods cannot be reserved against an order yet |
-| 5. Accounting reports, expenses, employees | Planned |
-| 6. Dashboard | Planned |
+| 5. Accounting reports, expenses, employees | Working. No payroll. An accountant has not checked the reports |
+| 6. Dashboard | Working |
 | 7. Pharmacy | Planned |
 | 8. Forecasting, insights, AI analyst | Planned |
 | 9. Selling offline | Planned |

@@ -75,6 +75,7 @@ def seed_accounts(db: Session, organization: Organization, _user_id: uuid.UUID) 
             type=item.type,
             system_key=item.key,
             is_control=item.is_control,
+            is_long_term=item.is_long_term,
         )
         for item in STARTING_ACCOUNTS
     )
@@ -415,7 +416,11 @@ def set_lock(ctx: Context, data: LockInput) -> date | None:
 
 
 def balances(
-    ctx: Context, *, since: date | None = None, until: date | None = None
+    ctx: Context,
+    *,
+    since: date | None = None,
+    until: date | None = None,
+    branch_id: uuid.UUID | None = None,
 ) -> dict[uuid.UUID, tuple[Decimal, Decimal]]:
     """Total debits and credits of each account between two dates, inclusive."""
     query = (
@@ -432,13 +437,17 @@ def balances(
         query = query.where(JournalEntry.entry_date >= since)
     if until:
         query = query.where(JournalEntry.entry_date <= until)
+    if branch_id:
+        query = query.where(JournalEntry.branch_id == branch_id)
     return {account_id: (dr, cr) for account_id, dr, cr in ctx.db.execute(query)}
 
 
-def balance_of(ctx: Context, key: str) -> Decimal:
+def balance_of(
+    ctx: Context, key: str, *, since: date | None = None, until: date | None = None
+) -> Decimal:
     """Debits minus credits of one system account."""
     account_id = _resolve(ctx, {key})[key]
-    dr, cr = balances(ctx).get(account_id, (ZERO, ZERO))
+    dr, cr = balances(ctx, since=since, until=until).get(account_id, (ZERO, ZERO))
     return dr - cr
 
 

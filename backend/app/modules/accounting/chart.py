@@ -9,6 +9,7 @@ class StartingAccount(NamedTuple):
     name: str
     type: str
     is_control: bool = False
+    is_long_term: bool = False
 
 
 CASH = "cash"
@@ -45,11 +46,13 @@ STARTING_ACCOUNTS = [
     StartingAccount(INVENTORY, "1200", "Stock", "asset", True),
     StartingAccount(GOODS_IN_TRANSIT, "1210", "Stock moving between branches", "asset", True),
     StartingAccount(INPUT_TAX, "1300", "Tax paid on purchases", "asset"),
+    StartingAccount("equipment", "1500", "Equipment and vehicles", "asset", is_long_term=True),
     StartingAccount(PAYABLE, "2000", "Owed to suppliers", "liability", True),
     StartingAccount(
         GOODS_RECEIVED_NOT_INVOICED, "2010", "Goods received, bill not in", "liability", True
     ),
     StartingAccount(OUTPUT_TAX, "2100", "Tax collected on sales", "liability"),
+    StartingAccount("loans", "2500", "Loans", "liability", is_long_term=True),
     StartingAccount(OWNER_CAPITAL, "3000", "Owner's capital", "equity"),
     StartingAccount(OWNER_DRAWINGS, "3010", "Taken out by the owner", "equity"),
     StartingAccount(OPENING_BALANCE, "3020", "Opening balances", "equity"),

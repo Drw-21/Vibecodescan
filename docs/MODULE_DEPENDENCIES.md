@@ -20,6 +20,11 @@ flowchart TD
   sales --> customers
   sales --> inventory
   sales --> members
+  expenses --> payments
+  employees --> members
+  reporting --> sales
+  reporting --> inventory
+  reporting --> accounting
   purchasing --> inventory
   purchasing --> payments
 ```
