@@ -42,3 +42,9 @@ export function watchForErrors(page: Page): string[] {
   });
   return problems;
 }
+
+/** Saves a picture when SCREENSHOTS names a folder, for people to look at. */
+export async function picture(page: Page, name: string) {
+  const folder = process.env.SCREENSHOTS;
+  if (folder) await page.screenshot({ path: `${folder}/${name}.png` });
+}

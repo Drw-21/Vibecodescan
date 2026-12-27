@@ -23,7 +23,6 @@ INPUT_TAX = "input_tax"
 PAYABLE = "accounts_payable"
 GOODS_RECEIVED_NOT_INVOICED = "goods_received_not_invoiced"
 OUTPUT_TAX = "output_tax"
-LOYALTY_LIABILITY = "loyalty_liability"
 OWNER_CAPITAL = "owner_capital"
 OWNER_DRAWINGS = "owner_drawings"
 OPENING_BALANCE = "opening_balance_equity"
@@ -51,7 +50,6 @@ STARTING_ACCOUNTS = [
         GOODS_RECEIVED_NOT_INVOICED, "2010", "Goods received, bill not in", "liability", True
     ),
     StartingAccount(OUTPUT_TAX, "2100", "Tax collected on sales", "liability"),
-    StartingAccount(LOYALTY_LIABILITY, "2200", "Loyalty points not used yet", "liability", True),
     StartingAccount(OWNER_CAPITAL, "3000", "Owner's capital", "equity"),
     StartingAccount(OWNER_DRAWINGS, "3010", "Taken out by the owner", "equity"),
     StartingAccount(OPENING_BALANCE, "3020", "Opening balances", "equity"),

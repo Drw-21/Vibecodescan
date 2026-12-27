@@ -10,6 +10,11 @@ flowchart TD
   Services --> Platform[platform: idempotency, numbering, outbox]
   members --> organizations
   members --> authentication
+  accounting --> organizations
+  taxes --> organizations
+  catalog --> taxes
+  inventory --> catalog
+  inventory --> accounting
 ```
 
 A lower module that must trigger something in a higher one uses a hook in `app/core/hooks.py`.

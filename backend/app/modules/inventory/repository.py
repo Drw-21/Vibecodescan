@@ -158,7 +158,7 @@ def batch_numbers(
             Batch.organization_id == organization_id, Batch.id.in_(batch_ids)
         )
     )
-    return dict(rows.tuples().all())
+    return dict(list(rows))
 
 
 def movements(

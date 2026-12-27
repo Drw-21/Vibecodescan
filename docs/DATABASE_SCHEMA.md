@@ -13,3 +13,20 @@ PostgreSQL 17. The exact definition is in `backend/migrations`. Every business t
 | `idempotency_keys` | Answers to requests that may be repeated |
 | `document_sequences` | Receipt, order and entry numbers without gaps or repeats |
 | `outbox_events`, `email_messages` | Background work and emails waiting to be sent |
+
+## Products, stock and accounts
+| Table | Holds |
+|---|---|
+| `categories`, `products`, `variants`, `packs` | A product, its sizes or strengths, and the packs it is sold in. Stock is counted in the smallest unit |
+| `price_changes` | Every price a pack has had. Can only be added to |
+| `tax_codes`, `tax_rates` | Tax types, and each rate with its starting day |
+| `batches` | Batch numbers, expiry dates and recalls |
+| `stock_balances` | Quantity per branch, item and batch |
+| `stock_costs` | Quantity and value per branch and item. Value ÷ quantity is the weighted average cost |
+| `stock_movements` | The stock ledger. Can only be added to |
+| `stock_adjustments`, `stock_transfers` and their lines | Changes, counts and moves between branches |
+| `accounts` | Chart of accounts |
+| `journal_entries`, `journal_lines` | Double-entry accounts. Can only be added to |
+| `accounting_locks` | The date up to which the books are closed |
+
+PostgreSQL refuses an entry whose debits and credits differ, and any entry in closed books.

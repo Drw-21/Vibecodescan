@@ -100,7 +100,7 @@ def rates_on(ctx: Context, code_ids: Iterable[uuid.UUID], day: date) -> dict[uui
         .order_by(TaxRate.tax_code_id, TaxRate.valid_from.desc())
         .distinct(TaxRate.tax_code_id)
     )
-    found = dict(rows.tuples().all())
+    found = dict(list(rows))
     return {code_id: found.get(code_id, ZERO) for code_id in wanted}
 
 

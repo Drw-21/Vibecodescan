@@ -8,6 +8,7 @@ import { AuditLog } from "./audit-log";
 import { Branches } from "./branches";
 import { BusinessSettings } from "./business-settings";
 import { Staff } from "./staff";
+import { Taxes } from "./taxes";
 
 export function SettingsScreen() {
   const { can } = useOrganization();
@@ -16,6 +17,7 @@ export function SettingsScreen() {
     { id: "business", label: "Business", content: <BusinessSettings /> },
     { id: "branches", label: "Branches and tills", content: <Branches /> },
   ];
+  tabs.push({ id: "tax", label: "Tax", content: <Taxes /> });
   if (can("members.manage")) tabs.push({ id: "staff", label: "Staff", content: <Staff /> });
   if (can("audit.view")) tabs.push({ id: "audit", label: "Activity log", content: <AuditLog /> });
   return (

@@ -5,7 +5,7 @@
 | Phase | Status |
 |---|---|
 | 1. Accounts, businesses, branches, staff, security | Working |
-| 2. Products, stock and accounting engine | Planned |
+| 2. Products, stock and accounting engine | Working. Journal screens come with Phase 5 |
 | 3. Selling and customers | Planned |
 | 4. Purchasing and suppliers | Planned |
 | 5. Accounting reports, expenses, employees | Planned |
