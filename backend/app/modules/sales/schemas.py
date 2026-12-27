@@ -28,7 +28,8 @@ class SaleCreate(Input):
     payments: list[PaymentInput] = Field(max_length=6)
     note: str | None = Field(default=None, max_length=500)
     approval: ManagerApproval | None = None
-    # Facts that industry add-ons need, such as a prescription.
+    # Approvals and facts that industry add-ons need, such as a pharmacist and a prescription.
+    approvals: dict[str, ManagerApproval] = Field(default_factory=dict, max_length=5)
     extras: dict[str, uuid.UUID | str] = Field(default_factory=dict, max_length=10)
 
     @model_validator(mode="after")

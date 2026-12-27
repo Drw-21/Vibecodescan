@@ -3,11 +3,12 @@
 import { Minus, Percent, Plus, Trash2, UserRound, X } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { EmptyState, ErrorState, Loading, Notice } from "@/components/ui/feedback";
+import { Badge, EmptyState, ErrorState, Loading, Notice } from "@/components/ui/feedback";
 import { Input } from "@/components/ui/field";
 import { Card, PageHeader } from "@/components/ui/layout";
 import { SearchBox } from "@/components/ui/search-box";
 import { useOrganization, useOrgGet } from "@/hooks/use-organization";
+import { useRestrictions } from "@/features/pharmacy/use-restrictions";
 import { useSearch } from "@/hooks/use-search";
 import { callOrg } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -37,6 +38,7 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
     { query: { branch_id: branch.id, search } },
     { placeholderData: (previous) => previous },
   );
+  const rules = useRestrictions();
   const totals = priceCart(cart, settings.prices_include_tax, settings.currency);
   const short = shortItems(cart);
   const money = (value: bigint | string) => formatMoney(value, settings.currency);
@@ -171,6 +173,7 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
                 <CartRow
                   key={line.item.id}
                   label={line.item.label}
+                  rule={rules.get(line.item.variant_id)?.class_name}
                   price={money(line.item.price)}
                   total={money((totals.lines[index]?.amount ?? 0n) - fixed(line.discount))}
                   quantity={line.quantity}
@@ -254,6 +257,7 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
           total={totals.total}
           shiftId={shift.id}
           customer={customer}
+          restrictions={cart.lines.flatMap((line) => rules.get(line.item.variant_id) ?? [])}
           onClose={() => setOpen(null)}
           onPrices={(prices) => {
             change({ type: "prices", prices });
@@ -275,6 +279,7 @@ export function SellScreen({ device, shift }: { device: Device; shift: Shift }) 
 
 function CartRow({
   label,
+  rule,
   price,
   total,
   quantity,
@@ -282,6 +287,7 @@ function CartRow({
   onRemove,
 }: {
   label: string;
+  rule?: string;
   price: string;
   total: string;
   quantity: string;
@@ -299,7 +305,9 @@ function CartRow({
     <li className="p-3">
       <div className="flex justify-between gap-3 text-sm">
         <div>
-          <p className="font-medium">{label}</p>
+          <p className="font-medium">
+            {label} {rule && <Badge tone="warning">{rule}</Badge>}
+          </p>
           <p className="text-muted tabular-nums">{price}</p>
         </div>
         <p className="font-medium whitespace-nowrap tabular-nums">{total}</p>

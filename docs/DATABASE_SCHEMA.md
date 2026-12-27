@@ -60,3 +60,12 @@ PostgreSQL refuses an entry whose debits and credits differ, and any entry in cl
 | `attendance` | When each person started and ended work. Corrections are kept in the audit log |
 
 Reports have no tables. They are added up from the journal, sales and stock each time.
+
+## Pharmacy
+| Table | Holds |
+|---|---|
+| `medicine_classes` | Selling rules: needs a prescription, a pharmacist, a register entry |
+| `medicines` | Generic name, strength, form, manufacturer and rule of a product |
+| `prescriptions`, `prescription_lines` | What a prescriber wrote, and how much was given |
+| `dispensings` | Register of restricted sales and their returns. Rows are only added |
+| `recalls`, `recall_batches` | Batches blocked from sale. Tracing is read from stock, sales and deliveries |

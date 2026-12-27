@@ -36,6 +36,8 @@ class Product(ChangeMixin, TenantMixin, Base):
     name: Mapped[str] = mapped_column(String(200))
     brand: Mapped[str | None] = mapped_column(String(100))
     description: Mapped[str | None] = mapped_column(Text)
+    # Other words people search by, such as the generic name of a medicine.
+    keywords: Mapped[str | None] = mapped_column(String(300))
     kind: Mapped[str] = mapped_column(String(20), default="goods")
     category_id: Mapped[uuid.UUID | None]
     tax_code_id: Mapped[uuid.UUID]

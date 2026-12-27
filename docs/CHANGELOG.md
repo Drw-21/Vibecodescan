@@ -1,5 +1,11 @@
 # Changelog
 
+## Phase 7: Pharmacy
+- Generic names, strength, form, manufacturer and registration number. Brands can be found by generic name.
+- Selling rules set by each business: prescription, pharmacist approval, register.
+- Prescriptions given out in parts, a register that cannot be edited, and recalls with full tracing.
+- Patient records are visible only to people with the Pharmacist role, not even to owners.
+
 ## Phases 5 and 6: Accounts, expenses, staff records and overview
 - Profit and loss, balance sheet, cash flow, trial balance, account history and tax summary.
 - Journal entries by hand, reversals, own accounts and closing the books.

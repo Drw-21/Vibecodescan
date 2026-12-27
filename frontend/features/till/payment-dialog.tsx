@@ -10,6 +10,7 @@ import { useOrganization, useOrgWrite } from "@/hooks/use-organization";
 import { ApiError } from "@/lib/api";
 import { fixed, formatMoney, isNumber, multiply, sum, toText, type Fixed } from "@/lib/money";
 import { ApprovalFields, type Approval } from "./approval";
+import type { Restriction } from "@/features/pharmacy/use-restrictions";
 import type { Cart } from "./cart";
 import type { Customer } from "./customer-picker";
 import { HAS_REFERENCE, METHOD_NAMES, type Method } from "./methods";
@@ -31,6 +32,7 @@ export function PaymentDialog({
   total,
   shiftId,
   customer,
+  restrictions,
   onClose,
   onPrices,
   onDone,
@@ -41,15 +43,23 @@ export function PaymentDialog({
   total: Fixed;
   shiftId: string;
   customer: Customer | null;
+  /** What the law asks for, for items in this sale. */
+  restrictions: Restriction[];
   onClose: () => void;
   onPrices: (prices: { pack_id: string; price: string }[]) => void;
   onDone: (sale: Sale) => void;
 }) {
-  const { settings } = useOrganization();
+  const { settings, can } = useOrganization();
   const sell = useOrgWrite("post", "/sales");
   const [rows, setRows] = useState<Row[]>([{ method: "cash", amount: "", reference: "" }]);
   const [approval, setApproval] = useState<Approval>({ membership_id: "", pin: "" });
   const [needsApproval, setNeedsApproval] = useState<string | null>(null);
+  const needsPrescription = restrictions.some((item) => item.needs_prescription);
+  const needsPharmacist =
+    restrictions.some((item) => item.needs_pharmacist) && !can("pharmacy.approve");
+  const [prescription, setPrescription] = useState("");
+  const [pharmacist, setPharmacist] = useState<Approval>({ membership_id: "", pin: "" });
+  const incomplete = (value: Approval) => !value.membership_id || value.pin.length < 4;
   const [problem, setProblem] = useState<string | null>(null);
   const money = (value: Fixed) => formatMoney(value, settings.currency);
 
@@ -97,6 +107,8 @@ export function PaymentDialog({
             }))
             .filter((row) => fixed(row.amount) > 0n),
           approval: needsApproval ? approval : null,
+          approvals: needsPharmacist ? { pharmacist } : {},
+          extras: needsPrescription ? { prescription: prescription.trim() } : {},
         },
       });
       onDone(sale);
@@ -200,6 +212,26 @@ export function PaymentDialog({
               ? `Still to pay: ${money(-change)}`
               : ""}
         </p>
+        {needsPrescription && (
+          <Field
+            label="Prescription number"
+            hint="From the Pharmacy page, such as RX-000012. A pharmacist records it first."
+          >
+            <Input
+              value={prescription}
+              autoComplete="off"
+              onChange={(event) => setPrescription(event.target.value)}
+            />
+          </Field>
+        )}
+        {needsPharmacist && (
+          <ApprovalFields
+            who="Pharmacist"
+            reason="A pharmacist must approve this sale."
+            value={pharmacist}
+            onChange={setPharmacist}
+          />
+        )}
         {needsApproval && (
           <ApprovalFields reason={needsApproval} value={approval} onChange={setApproval} />
         )}
@@ -212,7 +244,9 @@ export function PaymentDialog({
             invalid ||
             change < 0n ||
             change > cash ||
-            (needsApproval !== null && (!approval.membership_id || approval.pin.length < 4))
+            (needsApproval !== null && incomplete(approval)) ||
+            (needsPrescription && !prescription.trim()) ||
+            (needsPharmacist && incomplete(pharmacist))
           }
         >
           Finish sale

@@ -193,6 +193,12 @@ def update_product(ctx: Context, product_id: uuid.UUID, data: ProductUpdate) -> 
     return describe(ctx, [product])[0]
 
 
+def set_keywords(ctx: Context, product_id: uuid.UUID, keywords: str | None) -> None:
+    """Other words to find a product by. Filled in by add-ons."""
+    _product(ctx, product_id).keywords = keywords
+    ctx.db.flush()
+
+
 def _add_variant(ctx: Context, product_id: uuid.UUID, data: VariantCreate) -> Variant:
     if data.sku and _taken(ctx, Variant.sku, data.sku):
         raise Conflict(f"Product code {data.sku} is already used.", code="sku_taken")

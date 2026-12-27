@@ -64,6 +64,7 @@ class SaleCheck:
 
 sale_checking: Hook[[Context, SaleCheck]] = Hook("sale_checking")
 sale_completed: Hook[[Context, SaleCheck, Sale]] = Hook("sale_completed")
+sale_returned: Hook[[Context, Sale, SaleReturn, Sequence[SaleReturnLine]]] = Hook("sale_returned")
 
 
 @dataclass(frozen=True)
@@ -617,6 +618,7 @@ def create_return(ctx: Context, sale_id: uuid.UUID, data: ReturnCreate) -> Retur
         approved_by=approved_by,
     )
     ctx.db.flush()
+    sale_returned(ctx, sale, returned, lines)
     return ReturnOutput(
         **{
             name: getattr(returned, name)

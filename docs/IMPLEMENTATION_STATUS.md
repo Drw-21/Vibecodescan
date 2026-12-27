@@ -10,7 +10,7 @@
 | 4. Purchasing and suppliers | Working. Goods cannot be reserved against an order yet |
 | 5. Accounting reports, expenses, employees | Working. No payroll. An accountant has not checked the reports |
 | 6. Dashboard | Working |
-| 7. Pharmacy | Planned |
+| 7. Pharmacy | Working. The selling rules are starting points; a pharmacist and the regulator must confirm them |
 | 8. Forecasting, insights, AI analyst | Planned |
 | 9. Selling offline | Planned |
 | 10. Security review, load tests, backups | Planned |

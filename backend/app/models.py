@@ -12,6 +12,7 @@ from app.modules.inventory import models as inventory
 from app.modules.members import models as members
 from app.modules.organizations import models as organizations
 from app.modules.payments import models as payments
+from app.modules.pharmacy import models as pharmacy
 from app.modules.platform import models as platform
 from app.modules.purchasing import models as purchasing
 from app.modules.sales import models as sales
@@ -30,6 +31,7 @@ __all__ = [
     "members",
     "organizations",
     "payments",
+    "pharmacy",
     "platform",
     "purchasing",
     "sales",

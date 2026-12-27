@@ -50,6 +50,7 @@ def find_products(
             or_(
                 Product.name.ilike(contains(word)),
                 Product.brand.ilike(contains(word)),
+                Product.keywords.ilike(contains(word)),
                 Product.id.in_(by_code),
             )
         )
@@ -182,6 +183,7 @@ def search_packs(
                 or_(
                     Product.name.ilike(contains(word)),
                     Product.brand.ilike(contains(word)),
+                    Product.keywords.ilike(contains(word)),
                     Variant.name.ilike(contains(word)),
                     Variant.sku.ilike(contains(word)),
                     Pack.name.ilike(contains(word)),

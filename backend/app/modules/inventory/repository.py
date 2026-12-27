@@ -90,6 +90,7 @@ def stock_levels(
         query = query.where(
             or_(
                 Product.name.ilike(contains(word)),
+                Product.keywords.ilike(contains(word)),
                 Variant.name.ilike(contains(word)),
                 Variant.sku.ilike(contains(word)),
                 Variant.id.in_(by_barcode),

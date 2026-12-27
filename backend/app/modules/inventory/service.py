@@ -1,5 +1,5 @@
 import uuid
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -23,6 +23,7 @@ from app.modules.catalog.schemas import CategoryInput, PackCreate, ProductCreate
 from app.modules.inventory import ledger, repository
 from app.modules.inventory.ledger import Adding, Taking, now_source
 from app.modules.inventory.models import (
+    Batch,
     StockAdjustment,
     StockAdjustmentLine,
     StockBalance,
@@ -129,6 +130,22 @@ def list_batches(
         )
         for balance, batch, variant, product in rows
     ]
+
+
+def set_batch_status(ctx: Context, batch_ids: Collection[uuid.UUID], status: str) -> None:
+    """Block batches from sale everywhere, or release them."""
+    rows = ctx.db.scalars(
+        select(Batch)
+        .where(Batch.organization_id == ctx.organization_id, Batch.id.in_(batch_ids))
+        .order_by(Batch.id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    ).all()
+    if len(rows) != len(batch_ids):
+        raise NotFound("Batch not found.")
+    for row in rows:
+        row.status = status
+    ctx.db.flush()
 
 
 def list_movements(ctx: Context, branch_id: uuid.UUID, **filters: Any) -> list[MovementOutput]:

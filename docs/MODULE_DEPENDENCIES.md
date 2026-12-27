@@ -20,6 +20,8 @@ flowchart TD
   sales --> customers
   sales --> inventory
   sales --> members
+  pharmacy --> sales
+  pharmacy --> purchasing
   expenses --> payments
   employees --> members
   reporting --> sales

@@ -1,4 +1,5 @@
 import {
+  Pill,
   BadgeCheck,
   Calculator,
   Wallet,
@@ -30,6 +31,13 @@ export const NAVIGATION: NavigationItem[] = [
   { label: "Products", path: "products", icon: Tag, anyOf: ["products.view"] },
   { label: "Stock", path: "stock", icon: Boxes, anyOf: ["stock.view"] },
   { label: "Purchasing", path: "purchasing", icon: Truck, anyOf: ["purchasing.view"] },
+  {
+    label: "Pharmacy",
+    path: "pharmacy",
+    icon: Pill,
+    anyOf: ["pharmacy.view", "pharmacy.manage"],
+    pharmacyOnly: true,
+  },
   { label: "Expenses", path: "expenses", icon: Wallet, anyOf: ["expenses.create"] },
   { label: "Accounts", path: "accounting", icon: Calculator, anyOf: ["accounting.view"] },
   { label: "Staff records", path: "staff", icon: BadgeCheck, anyOf: ["employees.view"] },

@@ -943,6 +943,236 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/pharmacy/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Batches */
+        get: operations["search_batches_api_v1_organizations__organization_id__pharmacy_batches_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/classes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Classes */
+        get: operations["list_classes_api_v1_organizations__organization_id__pharmacy_classes_get"];
+        put?: never;
+        /** Create Class */
+        post: operations["create_class_api_v1_organizations__organization_id__pharmacy_classes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/classes/{class_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Class */
+        put: operations["update_class_api_v1_organizations__organization_id__pharmacy_classes__class_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/medicines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Medicines */
+        get: operations["list_medicines_api_v1_organizations__organization_id__pharmacy_medicines_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/medicines/{product_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Medicine */
+        put: operations["save_medicine_api_v1_organizations__organization_id__pharmacy_medicines__product_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/prescriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Prescriptions */
+        get: operations["list_prescriptions_api_v1_organizations__organization_id__pharmacy_prescriptions_get"];
+        put?: never;
+        /** Create Prescription */
+        post: operations["create_prescription_api_v1_organizations__organization_id__pharmacy_prescriptions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/prescriptions/{prescription_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Prescription */
+        get: operations["read_prescription_api_v1_organizations__organization_id__pharmacy_prescriptions__prescription_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/prescriptions/{prescription_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Prescription */
+        post: operations["cancel_prescription_api_v1_organizations__organization_id__pharmacy_prescriptions__prescription_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/recalls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Recalls */
+        get: operations["list_recalls_api_v1_organizations__organization_id__pharmacy_recalls_get"];
+        put?: never;
+        /** Open Recall */
+        post: operations["open_recall_api_v1_organizations__organization_id__pharmacy_recalls_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/recalls/{recall_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Recall */
+        get: operations["read_recall_api_v1_organizations__organization_id__pharmacy_recalls__recall_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/recalls/{recall_id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Close Recall */
+        post: operations["close_recall_api_v1_organizations__organization_id__pharmacy_recalls__recall_id__close_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Register
+         * @description Controlled medicines sold, and any sale that missed a rule. Or every restricted sale.
+         */
+        get: operations["list_register_api_v1_organizations__organization_id__pharmacy_register_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/pharmacy/restrictions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Restrictions
+         * @description Items a till may sell only with a prescription or a pharmacist.
+         */
+        get: operations["list_restrictions_api_v1_organizations__organization_id__pharmacy_restrictions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organizations/{organization_id}/products": {
         parameters: {
             query?: never;
@@ -2092,6 +2322,27 @@ export interface components {
             /** Total Liabilities */
             total_liabilities: string;
         };
+        /** BatchChoice */
+        BatchChoice: {
+            /** Expiry Date */
+            expiry_date: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /** Number */
+            number: string;
+            /** Status */
+            status: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
         /** BatchOutput */
         BatchOutput: {
             /** Expiry Date */
@@ -2240,6 +2491,42 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** ClassInput */
+        ClassInput: {
+            /**
+             * In Register
+             * @default false
+             */
+            in_register?: boolean;
+            /** Name */
+            name: string;
+            /**
+             * Needs Pharmacist
+             * @default false
+             */
+            needs_pharmacist?: boolean;
+            /**
+             * Needs Prescription
+             * @default false
+             */
+            needs_prescription?: boolean;
+        };
+        /** ClassOutput */
+        ClassOutput: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** In Register */
+            in_register: boolean;
+            /** Name */
+            name: string;
+            /** Needs Pharmacist */
+            needs_pharmacist: boolean;
+            /** Needs Prescription */
+            needs_prescription: boolean;
         };
         /** ClockInput */
         ClockInput: {
@@ -2990,6 +3277,57 @@ export interface components {
             organizations: components["schemas"]["OrganizationSummary"][];
             user: components["schemas"]["UserOutput"];
         };
+        /** MedicineInput */
+        MedicineInput: {
+            /**
+             * Class Id
+             * Format: uuid
+             */
+            class_id: string;
+            /** Dosage Form */
+            dosage_form?: string | null;
+            /** Generic Name */
+            generic_name: string;
+            /** Manufacturer */
+            manufacturer?: string | null;
+            /** Registration Number */
+            registration_number?: string | null;
+            /** Strength */
+            strength?: string | null;
+        };
+        /** MedicineOutput */
+        MedicineOutput: {
+            /**
+             * Class Id
+             * Format: uuid
+             */
+            class_id: string;
+            /** Dosage Form */
+            dosage_form: string | null;
+            /** Generic Name */
+            generic_name: string;
+            /** Manufacturer */
+            manufacturer: string | null;
+            /** Registration Number */
+            registration_number: string | null;
+            /** Strength */
+            strength: string | null;
+        };
+        /** MedicineRow */
+        MedicineRow: {
+            /** Brand */
+            brand: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            medicine: components["schemas"]["MedicineOutput"] | null;
+            /** Name */
+            name: string;
+            /** Track Batches */
+            track_batches: boolean;
+        };
         /** MemberOutput */
         MemberOutput: {
             /** All Branches */
@@ -3461,6 +3799,13 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** Page[MedicineRow] */
+        Page_MedicineRow_: {
+            /** Items */
+            items: components["schemas"]["MedicineRow"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** Page[MovementOutput] */
         Page_MovementOutput_: {
             /** Items */
@@ -3472,6 +3817,13 @@ export interface components {
         Page_OrderOutput_: {
             /** Items */
             items: components["schemas"]["OrderOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[PrescriptionOutput] */
+        Page_PrescriptionOutput_: {
+            /** Items */
+            items: components["schemas"]["PrescriptionOutput"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -3621,6 +3973,113 @@ export interface components {
              * Format: password
              */
             pin: string;
+        };
+        /** PrescriptionInput */
+        PrescriptionInput: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Customer Id */
+            customer_id?: string | null;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Lines */
+            lines: components["schemas"]["PrescriptionLineInput"][];
+            /** Note */
+            note?: string | null;
+            /** Patient Name */
+            patient_name: string;
+            /** Patient Phone */
+            patient_phone?: string | null;
+            /** Prescriber Name */
+            prescriber_name: string;
+            /** Prescriber Registration */
+            prescriber_registration?: string | null;
+            /** Valid Until */
+            valid_until?: string | null;
+        };
+        /** PrescriptionLineInput */
+        PrescriptionLineInput: {
+            /** Directions */
+            directions?: string | null;
+            /** Quantity */
+            quantity: number | string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** PrescriptionLineOutput */
+        PrescriptionLineOutput: {
+            /** Directions */
+            directions: string | null;
+            /** Dispensed */
+            dispensed: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /** Quantity */
+            quantity: string;
+            /** Unit */
+            unit: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** PrescriptionOutput */
+        PrescriptionOutput: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Customer Id */
+            customer_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Issued On
+             * Format: date
+             */
+            issued_on: string;
+            /** Lines */
+            lines: components["schemas"]["PrescriptionLineOutput"][];
+            /** Note */
+            note: string | null;
+            /** Number */
+            number: string;
+            /** Patient Name */
+            patient_name: string;
+            /** Patient Phone */
+            patient_phone: string | null;
+            /** Prescriber Name */
+            prescriber_name: string;
+            /** Prescriber Registration */
+            prescriber_registration: string | null;
+            /** Status */
+            status: string;
+            /** Valid Until */
+            valid_until: string | null;
         };
         /** PriceChangeOutput */
         PriceChangeOutput: {
@@ -3854,6 +4313,139 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** RecallClose */
+        RecallClose: {
+            /** Outcome */
+            outcome: string;
+            /**
+             * Release
+             * @default false
+             */
+            release?: boolean;
+        };
+        /** RecallDetails */
+        RecallDetails: {
+            /** Batches */
+            batches: components["schemas"]["BatchChoice"][];
+            /** Closed At */
+            closed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** In Stock */
+            in_stock: components["schemas"]["RecallStock"][];
+            /** Number */
+            number: string;
+            /** Outcome */
+            outcome: string | null;
+            /** Reason */
+            reason: string;
+            /** Reference */
+            reference: string | null;
+            /** Sold */
+            sold: components["schemas"]["RecallSale"][];
+            /** Status */
+            status: string;
+            /** Supplied */
+            supplied: components["schemas"]["RecallSupply"][];
+        };
+        /** RecallInput */
+        RecallInput: {
+            /** Batch Ids */
+            batch_ids: string[];
+            /** Reason */
+            reason: string;
+            /** Reference */
+            reference?: string | null;
+        };
+        /**
+         * RecallSale
+         * @description Someone who may still have the medicine.
+         */
+        RecallSale: {
+            /** Batch Number */
+            batch_number: string;
+            /** Customer Name */
+            customer_name: string | null;
+            /** Customer Phone */
+            customer_phone: string | null;
+            /** Label */
+            label: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Quantity */
+            quantity: string;
+            /** Sale Number */
+            sale_number: string;
+        };
+        /** RecallStock */
+        RecallStock: {
+            /** Batch Number */
+            batch_number: string;
+            /** Branch Name */
+            branch_name: string;
+            /** Label */
+            label: string;
+            /** Quantity */
+            quantity: string;
+            /** Unit */
+            unit: string;
+        };
+        /** RecallSummary */
+        RecallSummary: {
+            /** Batches */
+            batches: components["schemas"]["BatchChoice"][];
+            /** Closed At */
+            closed_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Number */
+            number: string;
+            /** Outcome */
+            outcome: string | null;
+            /** Reason */
+            reason: string;
+            /** Reference */
+            reference: string | null;
+            /** Status */
+            status: string;
+        };
+        /** RecallSupply */
+        RecallSupply: {
+            /** Batch Number */
+            batch_number: string;
+            /** Label */
+            label: string;
+            /** Quantity */
+            quantity: string;
+            /** Receipt Number */
+            receipt_number: string;
+            /**
+             * Received At
+             * Format: date-time
+             */
+            received_at: string;
+            /** Supplier Name */
+            supplier_name: string;
+        };
         /** ReceiptInput */
         ReceiptInput: {
             /**
@@ -3981,6 +4573,58 @@ export interface components {
              */
             password: string;
         };
+        /** RegisterRow */
+        RegisterRow: {
+            /** Batch Numbers */
+            batch_numbers: string | null;
+            /** Class Name */
+            class_name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /** Missing */
+            missing: string | null;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Patient Name */
+            patient_name: string | null;
+            /** Pharmacist */
+            pharmacist: string | null;
+            /** Prescriber Name */
+            prescriber_name: string | null;
+            /** Prescription Number */
+            prescription_number: string | null;
+            /** Quantity */
+            quantity: string;
+            /** Sale Number */
+            sale_number: string;
+            /** Unit */
+            unit: string;
+        };
+        /**
+         * Restriction
+         * @description What a till must ask for before it sells this item.
+         */
+        Restriction: {
+            /** Class Name */
+            class_name: string;
+            /** Needs Pharmacist */
+            needs_pharmacist: boolean;
+            /** Needs Prescription */
+            needs_prescription: boolean;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
         /** ReturnCreate */
         ReturnCreate: {
             approval?: components["schemas"]["ManagerApproval"] | null;
@@ -4107,6 +4751,10 @@ export interface components {
         /** SaleCreate */
         SaleCreate: {
             approval?: components["schemas"]["ManagerApproval"] | null;
+            /** Approvals */
+            approvals?: {
+                [key: string]: components["schemas"]["ManagerApproval"];
+            };
             /** Customer Id */
             customer_id?: string | null;
             /**
@@ -7115,6 +7763,559 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PriceChangeOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_batches_api_v1_organizations__organization_id__pharmacy_batches_get: {
+        parameters: {
+            query: {
+                search: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchChoice"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_classes_api_v1_organizations__organization_id__pharmacy_classes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_class_api_v1_organizations__organization_id__pharmacy_classes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_class_api_v1_organizations__organization_id__pharmacy_classes__class_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                class_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_medicines_api_v1_organizations__organization_id__pharmacy_medicines_get: {
+        parameters: {
+            query?: {
+                search?: string | null;
+                missing_only?: boolean;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_MedicineRow_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_medicine_api_v1_organizations__organization_id__pharmacy_medicines__product_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MedicineInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedicineOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_prescriptions_api_v1_organizations__organization_id__pharmacy_prescriptions_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                search?: string | null;
+                status?: ("open" | "completed" | "cancelled") | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_PrescriptionOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_prescription_api_v1_organizations__organization_id__pharmacy_prescriptions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrescriptionInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrescriptionOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_prescription_api_v1_organizations__organization_id__pharmacy_prescriptions__prescription_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                prescription_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrescriptionOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_prescription_api_v1_organizations__organization_id__pharmacy_prescriptions__prescription_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                prescription_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Reason"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrescriptionOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_recalls_api_v1_organizations__organization_id__pharmacy_recalls_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecallSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    open_recall_api_v1_organizations__organization_id__pharmacy_recalls_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecallInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecallDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_recall_api_v1_organizations__organization_id__pharmacy_recalls__recall_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recall_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecallDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    close_recall_api_v1_organizations__organization_id__pharmacy_recalls__recall_id__close_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recall_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecallClose"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecallDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_register_api_v1_organizations__organization_id__pharmacy_register_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                since: string;
+                until: string;
+                everything?: boolean;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegisterRow"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_restrictions_api_v1_organizations__organization_id__pharmacy_restrictions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Restriction"][];
                 };
             };
             /** @description Validation Error */

@@ -18,8 +18,11 @@ from app.modules.members.service import set_up_owner
 from app.modules.organizations.router import router as organizations_router
 from app.modules.organizations.service import organization_created
 from app.modules.payments.router import router as payments_router
+from app.modules.pharmacy import service as pharmacy
+from app.modules.pharmacy.router import router as pharmacy_router
 from app.modules.purchasing.router import router as purchasing_router
 from app.modules.reporting.router import router as reporting_router
+from app.modules.sales import service as sales
 from app.modules.sales.router import router as sales_router
 from app.modules.taxes.router import router as taxes_router
 from app.modules.taxes.service import seed_tax_codes
@@ -41,6 +44,7 @@ ROUTERS: list[APIRouter] = [
     expenses_router,
     employees_router,
     reporting_router,
+    pharmacy_router,
 ]
 
 
@@ -49,3 +53,7 @@ def register_hooks() -> None:
     organization_created.register(seed_accounts)
     organization_created.register(seed_tax_codes)
     batch_tracking_changing.register(refuse_tracking_change_with_stock)
+    organization_created.register(pharmacy.seed_classes)
+    sales.sale_checking.register(pharmacy.check_sale)
+    sales.sale_completed.register(pharmacy.record_sale)
+    sales.sale_returned.register(pharmacy.record_return)
