@@ -242,6 +242,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/accounting-lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Lock */
+        get: operations["read_lock_api_v1_organizations__organization_id__accounting_lock_get"];
+        /** Set Lock */
+        put: operations["set_lock_api_v1_organizations__organization_id__accounting_lock_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Accounts */
+        get: operations["list_accounts_api_v1_organizations__organization_id__accounts_get"];
+        put?: never;
+        /** Create Account */
+        post: operations["create_account_api_v1_organizations__organization_id__accounts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/accounts/{account_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Account */
+        patch: operations["update_account_api_v1_organizations__organization_id__accounts__account_id__patch"];
+        trace?: never;
+    };
     "/api/v1/organizations/{organization_id}/approvers": {
         parameters: {
             query?: never;
@@ -314,6 +367,41 @@ export interface paths {
         patch: operations["update_branch_api_v1_organizations__organization_id__branches__branch_id__patch"];
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Categories */
+        get: operations["list_categories_api_v1_organizations__organization_id__categories_get"];
+        put?: never;
+        /** Create Category */
+        post: operations["create_category_api_v1_organizations__organization_id__categories_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/categories/{category_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Rename Category */
+        patch: operations["rename_category_api_v1_organizations__organization_id__categories__category_id__patch"];
+        trace?: never;
+    };
     "/api/v1/organizations/{organization_id}/devices": {
         parameters: {
             query?: never;
@@ -379,6 +467,41 @@ export interface paths {
         post?: never;
         /** Revoke Invitation */
         delete: operations["revoke_invitation_api_v1_organizations__organization_id__invitations__invitation_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/journal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Journal */
+        get: operations["list_journal_api_v1_organizations__organization_id__journal_get"];
+        put?: never;
+        /** Post Journal */
+        post: operations["post_journal_api_v1_organizations__organization_id__journal_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/journal/{entry_id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reverse Journal */
+        post: operations["reverse_journal_api_v1_organizations__organization_id__journal__entry_id__reverse_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -452,6 +575,110 @@ export interface paths {
         patch: operations["update_member_api_v1_organizations__organization_id__members__membership_id__patch"];
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/packs/{pack_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Pack */
+        patch: operations["update_pack_api_v1_organizations__organization_id__packs__pack_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/packs/{pack_id}/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Price History */
+        get: operations["list_price_history_api_v1_organizations__organization_id__packs__pack_id__prices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Products */
+        get: operations["list_products_api_v1_organizations__organization_id__products_get"];
+        put?: never;
+        /** Create Product */
+        post: operations["create_product_api_v1_organizations__organization_id__products_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/products/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import Products */
+        post: operations["import_products_api_v1_organizations__organization_id__products_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/products/{product_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Product */
+        get: operations["read_product_api_v1_organizations__organization_id__products__product_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Product */
+        patch: operations["update_product_api_v1_organizations__organization_id__products__product_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/products/{product_id}/variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Variant */
+        post: operations["create_variant_api_v1_organizations__organization_id__products__product_id__variants_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organizations/{organization_id}/roles": {
         parameters: {
             query?: never;
@@ -505,6 +732,250 @@ export interface paths {
         patch: operations["update_settings_api_v1_organizations__organization_id__settings_patch"];
         trace?: never;
     };
+    "/api/v1/organizations/{organization_id}/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Stock */
+        get: operations["list_stock_api_v1_organizations__organization_id__stock_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/stock/adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Adjustments */
+        get: operations["list_adjustments_api_v1_organizations__organization_id__stock_adjustments_get"];
+        put?: never;
+        /** Create Adjustment */
+        post: operations["create_adjustment_api_v1_organizations__organization_id__stock_adjustments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/stock/adjustments/{adjustment_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Adjustment */
+        post: operations["decide_adjustment_api_v1_organizations__organization_id__stock_adjustments__adjustment_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/stock/batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Batches
+         * @description Batches with stock, earliest expiry first. At most 500.
+         */
+        get: operations["list_batches_api_v1_organizations__organization_id__stock_batches_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/stock/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Count */
+        post: operations["create_count_api_v1_organizations__organization_id__stock_counts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/stock/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Movements */
+        get: operations["list_movements_api_v1_organizations__organization_id__stock_movements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/stock/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Transfers */
+        get: operations["list_transfers_api_v1_organizations__organization_id__stock_transfers_get"];
+        put?: never;
+        /** Create Transfer */
+        post: operations["create_transfer_api_v1_organizations__organization_id__stock_transfers_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/stock/transfers/{transfer_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Transfer */
+        post: operations["cancel_transfer_api_v1_organizations__organization_id__stock_transfers__transfer_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/stock/transfers/{transfer_id}/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Receive Transfer */
+        post: operations["receive_transfer_api_v1_organizations__organization_id__stock_transfers__transfer_id__receive_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/tax-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Tax Codes */
+        get: operations["list_tax_codes_api_v1_organizations__organization_id__tax_codes_get"];
+        put?: never;
+        /** Create Tax Code */
+        post: operations["create_tax_code_api_v1_organizations__organization_id__tax_codes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/tax-codes/{tax_code_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Tax Code */
+        patch: operations["update_tax_code_api_v1_organizations__organization_id__tax_codes__tax_code_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/tax-codes/{tax_code_id}/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Tax Rate */
+        post: operations["add_tax_rate_api_v1_organizations__organization_id__tax_codes__tax_code_id__rates_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/variants/{variant_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Variant */
+        patch: operations["update_variant_api_v1_organizations__organization_id__variants__variant_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/organizations/{organization_id}/variants/{variant_id}/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Pack */
+        post: operations["create_pack_api_v1_organizations__organization_id__variants__variant_id__packs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -546,6 +1017,133 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AccountCreate */
+        AccountCreate: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "asset" | "liability" | "equity" | "income" | "expense";
+        };
+        /** AccountOutput */
+        AccountOutput: {
+            /** Code */
+            code: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Is Control */
+            is_control: boolean;
+            /** Name */
+            name: string;
+            /** System Key */
+            system_key: string | null;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "asset" | "liability" | "equity" | "income" | "expense";
+        };
+        /** AccountUpdate */
+        AccountUpdate: {
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Name */
+            name?: string | null;
+        };
+        /** AdjustmentCreate */
+        AdjustmentCreate: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "opening" | "found" | "damaged" | "expired" | "lost" | "own_use";
+            /** Lines */
+            lines: components["schemas"]["AdjustmentLineInput"][];
+            /** Reason */
+            reason?: string | null;
+        };
+        /** AdjustmentLineInput */
+        AdjustmentLineInput: {
+            /** Batch Id */
+            batch_id?: string | null;
+            /** Batch Number */
+            batch_number?: string | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Quantity */
+            quantity: number | string;
+            /** Unit Cost */
+            unit_cost?: (number | string) | null;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** AdjustmentLineOutput */
+        AdjustmentLineOutput: {
+            /** Batch Id */
+            batch_id: string | null;
+            /** Batch Number */
+            batch_number: string | null;
+            /** Counted */
+            counted: string | null;
+            /** Label */
+            label: string;
+            /** Quantity */
+            quantity: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** AdjustmentOutput */
+        AdjustmentOutput: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Decided At */
+            decided_at: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Lines */
+            lines: components["schemas"]["AdjustmentLineOutput"][];
+            /** Number */
+            number: string;
+            /** Reason */
+            reason: string | null;
+            /** Requested By */
+            requested_by: string | null;
+            /** Status */
+            status: string;
+        };
         /** AuditOutput */
         AuditOutput: {
             /** Action */
@@ -570,6 +1168,30 @@ export interface components {
             id: string;
             /** User Id */
             user_id: string | null;
+        };
+        /** BatchOutput */
+        BatchOutput: {
+            /** Expiry Date */
+            expiry_date: string | null;
+            /** Id */
+            id: string | null;
+            /** Is Expired */
+            is_expired: boolean;
+            /** Label */
+            label: string;
+            /** Number */
+            number: string | null;
+            /** Quantity */
+            quantity: string;
+            /** Status */
+            status: string;
+            /** Unit */
+            unit: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
         };
         /** BranchAccess */
         BranchAccess: {
@@ -621,6 +1243,50 @@ export interface components {
             /** Phone */
             phone?: string | null;
         };
+        /** CategoryInput */
+        CategoryInput: {
+            /** Name */
+            name: string;
+        };
+        /** CategoryOutput */
+        CategoryOutput: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** CountCreate */
+        CountCreate: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Lines */
+            lines: components["schemas"]["CountLineInput"][];
+            /** Reason */
+            reason?: string | null;
+        };
+        /** CountLineInput */
+        CountLineInput: {
+            /** Batch Id */
+            batch_id?: string | null;
+            /** Counted */
+            counted: number | string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** Decision */
+        Decision: {
+            /** Approve */
+            approve: boolean;
+        };
         /** DeviceCreate */
         DeviceCreate: {
             /**
@@ -663,6 +1329,61 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ImportRequest */
+        ImportRequest: {
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Rows */
+            rows: components["schemas"]["ImportRow"][];
+        };
+        /** ImportResult */
+        ImportResult: {
+            /** Products */
+            products: number;
+            /** With Stock */
+            with_stock: number;
+        };
+        /** ImportRow */
+        ImportRow: {
+            /** Barcode */
+            barcode?: string | null;
+            /** Batch Number */
+            batch_number?: string | null;
+            /** Brand */
+            brand?: string | null;
+            /** Category */
+            category?: string | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Opening Quantity
+             * @default 0
+             */
+            opening_quantity?: number | string;
+            /** Price */
+            price: number | string;
+            /**
+             * Reorder Level
+             * @default 0
+             */
+            reorder_level?: number | string;
+            /** Sku */
+            sku?: string | null;
+            /**
+             * Unit
+             * @default piece
+             */
+            unit?: string;
+            /** Unit Cost */
+            unit_cost?: (number | string) | null;
+            /** Variant */
+            variant?: string | null;
         };
         /**
          * InvitationAccept
@@ -728,6 +1449,70 @@ export interface components {
             /** Token */
             token: string;
         };
+        /** JournalEntryOutput */
+        JournalEntryOutput: {
+            /** Branch Id */
+            branch_id: string | null;
+            /** Created By */
+            created_by: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Entry Date
+             * Format: date
+             */
+            entry_date: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["JournalLineOutput"][];
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Reference */
+            reference: string | null;
+            /**
+             * Reversed
+             * @default false
+             */
+            reversed?: boolean;
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /** Source Type */
+            source_type: string;
+        };
+        /** JournalLineOutput */
+        JournalLineOutput: {
+            /**
+             * Account Id
+             * Format: uuid
+             */
+            account_id: string;
+            /** Credit */
+            credit: string;
+            /** Debit */
+            debit: string;
+            /** Memo */
+            memo: string | null;
+        };
+        /** LockInput */
+        LockInput: {
+            /** Closed Through */
+            closed_through: string | null;
+        };
+        /** LockOutput */
+        LockOutput: {
+            /** Closed Through */
+            closed_through: string | null;
+        };
         /** LoginInput */
         LoginInput: {
             /**
@@ -742,6 +1527,40 @@ export interface components {
              * Format: password
              */
             password: string;
+        };
+        /** ManualEntry */
+        ManualEntry: {
+            /** Branch Id */
+            branch_id?: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Entry Date
+             * Format: date
+             */
+            entry_date: string;
+            /** Lines */
+            lines: components["schemas"]["ManualLine"][];
+        };
+        /** ManualLine */
+        ManualLine: {
+            /**
+             * Account Id
+             * Format: uuid
+             */
+            account_id: string;
+            /**
+             * Credit
+             * @default 0
+             */
+            credit?: number | string;
+            /**
+             * Debit
+             * @default 0
+             */
+            debit?: number | string;
+            /** Memo */
+            memo?: string | null;
         };
         /** Me */
         Me: {
@@ -787,6 +1606,46 @@ export interface components {
             is_active?: boolean | null;
             /** Role Ids */
             role_ids?: string[] | null;
+        };
+        /** MovementOutput */
+        MovementOutput: {
+            /** Batch Id */
+            batch_id: string | null;
+            /**
+             * Branch Id
+             * Format: uuid
+             */
+            branch_id: string;
+            /** Created By */
+            created_by: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Quantity */
+            quantity: string;
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /** Source Type */
+            source_type: string;
+            /** Value */
+            value: string | null;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
         };
         /** MyAccess */
         MyAccess: {
@@ -941,10 +1800,103 @@ export interface components {
             /** Timezone */
             timezone?: string | null;
         };
+        /** PackCreate */
+        PackCreate: {
+            /** Barcode */
+            barcode?: string | null;
+            /** Name */
+            name: string;
+            /** Price */
+            price: number | string;
+            /**
+             * Units
+             * @default 1
+             */
+            units?: number | string;
+        };
+        /** PackOutput */
+        PackOutput: {
+            /** Barcode */
+            barcode: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Name */
+            name: string;
+            /** Price */
+            price: string;
+            /** Units */
+            units: string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /**
+         * PackUpdate
+         * @description The number of units cannot change, because past sales used it. Add another pack instead.
+         */
+        PackUpdate: {
+            /** Barcode */
+            barcode?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Name */
+            name?: string | null;
+            /** Price */
+            price?: (number | string) | null;
+        };
+        /** Page[AdjustmentOutput] */
+        Page_AdjustmentOutput_: {
+            /** Items */
+            items: components["schemas"]["AdjustmentOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** Page[AuditOutput] */
         Page_AuditOutput_: {
             /** Items */
             items: components["schemas"]["AuditOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[JournalEntryOutput] */
+        Page_JournalEntryOutput_: {
+            /** Items */
+            items: components["schemas"]["JournalEntryOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[MovementOutput] */
+        Page_MovementOutput_: {
+            /** Items */
+            items: components["schemas"]["MovementOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[ProductOutput] */
+        Page_ProductOutput_: {
+            /** Items */
+            items: components["schemas"]["ProductOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[StockOutput] */
+        Page_StockOutput_: {
+            /** Items */
+            items: components["schemas"]["StockOutput"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[TransferOutput] */
+        Page_TransferOutput_: {
+            /** Items */
+            items: components["schemas"]["TransferOutput"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -997,6 +1949,127 @@ export interface components {
              */
             pin: string;
         };
+        /** PriceChangeOutput */
+        PriceChangeOutput: {
+            /** Changed By */
+            changed_by: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** New Price */
+            new_price: string;
+            /** Old Price */
+            old_price: string | null;
+        };
+        /** ProductCreate */
+        ProductCreate: {
+            /** Brand */
+            brand?: string | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Description */
+            description?: string | null;
+            /**
+             * Kind
+             * @default goods
+             * @enum {string}
+             */
+            kind?: "goods" | "service";
+            /** Name */
+            name: string;
+            /** Tax Code Id */
+            tax_code_id?: string | null;
+            /**
+             * Track Batches
+             * @default false
+             */
+            track_batches?: boolean;
+            /** Variants */
+            variants: components["schemas"]["VariantCreate"][];
+        };
+        /** ProductOutput */
+        ProductOutput: {
+            /** Brand */
+            brand: string | null;
+            /** Category Id */
+            category_id: string | null;
+            /** Description */
+            description: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /**
+             * Tax Code Id
+             * Format: uuid
+             */
+            tax_code_id: string;
+            /** Track Batches */
+            track_batches: boolean;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Variants */
+            variants: components["schemas"]["VariantOutput"][];
+        };
+        /** ProductUpdate */
+        ProductUpdate: {
+            /** Brand */
+            brand?: string | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Name */
+            name?: string | null;
+            /** Tax Code Id */
+            tax_code_id?: string | null;
+            /** Track Batches */
+            track_batches?: boolean | null;
+        };
+        /** RateInput */
+        RateInput: {
+            /** Rate */
+            rate: number | string;
+            /**
+             * Valid From
+             * Format: date
+             */
+            valid_from: string;
+        };
+        /** RateOutput */
+        RateOutput: {
+            /** Rate */
+            rate: string;
+            /**
+             * Valid From
+             * Format: date
+             */
+            valid_from: string;
+        };
+        /** ReceivedLine */
+        ReceivedLine: {
+            /**
+             * Line Id
+             * Format: uuid
+             */
+            line_id: string;
+            /** Received */
+            received: number | string;
+        };
         /** RegisterInput */
         RegisterInput: {
             /**
@@ -1011,6 +2084,11 @@ export interface components {
              * Format: password
              */
             password: string;
+        };
+        /** ReversalInput */
+        ReversalInput: {
+            /** Reason */
+            reason: string;
         };
         /** RoleInput */
         RoleInput: {
@@ -1032,6 +2110,171 @@ export interface components {
             name: string;
             /** Permissions */
             permissions: string[];
+        };
+        /** StockOutput */
+        StockOutput: {
+            /** Average Cost */
+            average_cost: string | null;
+            /**
+             * Id
+             * Format: uuid
+             * @description The variant
+             */
+            id: string;
+            /** Is Low */
+            is_low: boolean;
+            /** Label */
+            label: string;
+            /** On Hand */
+            on_hand: string;
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
+            /** Reorder Level */
+            reorder_level: string;
+            /** Sellable */
+            sellable: string;
+            /** Sku */
+            sku: string | null;
+            /** Track Batches */
+            track_batches: boolean;
+            /** Unit */
+            unit: string;
+            /** Value */
+            value: string | null;
+        };
+        /** TaxCodeCreate */
+        TaxCodeCreate: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "taxable" | "zero_rated" | "exempt";
+            /** Name */
+            name: string;
+            rate?: components["schemas"]["RateInput"] | null;
+        };
+        /** TaxCodeOutput */
+        TaxCodeOutput: {
+            /** Current Rate */
+            current_rate: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Is Default */
+            is_default: boolean;
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /** Rates */
+            rates: components["schemas"]["RateOutput"][];
+        };
+        /** TaxCodeUpdate */
+        TaxCodeUpdate: {
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Is Default */
+            is_default?: true | null;
+        };
+        /** TransferCreate */
+        TransferCreate: {
+            /**
+             * From Branch Id
+             * Format: uuid
+             */
+            from_branch_id: string;
+            /** Lines */
+            lines: components["schemas"]["TransferLineInput"][];
+            /** Note */
+            note?: string | null;
+            /**
+             * To Branch Id
+             * Format: uuid
+             */
+            to_branch_id: string;
+        };
+        /** TransferLineInput */
+        TransferLineInput: {
+            /** Batch Id */
+            batch_id?: string | null;
+            /** Quantity */
+            quantity: number | string;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** TransferLineOutput */
+        TransferLineOutput: {
+            /** Batch Id */
+            batch_id: string | null;
+            /** Batch Number */
+            batch_number: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Label */
+            label: string;
+            /** Quantity */
+            quantity: string;
+            /** Received */
+            received: string | null;
+            /**
+             * Variant Id
+             * Format: uuid
+             */
+            variant_id: string;
+        };
+        /** TransferOutput */
+        TransferOutput: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * From Branch Id
+             * Format: uuid
+             */
+            from_branch_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Lines */
+            lines: components["schemas"]["TransferLineOutput"][];
+            /** Note */
+            note: string | null;
+            /** Number */
+            number: string;
+            /** Received At */
+            received_at: string | null;
+            /** Status */
+            status: string;
+            /**
+             * To Branch Id
+             * Format: uuid
+             */
+            to_branch_id: string;
+        };
+        /**
+         * TransferReceive
+         * @description Lines that are left out arrived in full.
+         */
+        TransferReceive: {
+            /** Lines */
+            lines?: components["schemas"]["ReceivedLine"][];
         };
         /** TwoStepDisable */
         TwoStepDisable: {
@@ -1079,6 +2322,72 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** VariantCreate */
+        VariantCreate: {
+            /** Name */
+            name?: string | null;
+            /** Packs */
+            packs: components["schemas"]["PackCreate"][];
+            /**
+             * Reorder Level
+             * @default 0
+             */
+            reorder_level?: number | string;
+            /**
+             * Reorder Quantity
+             * @default 0
+             */
+            reorder_quantity?: number | string;
+            /** Sku */
+            sku?: string | null;
+            /**
+             * Unit
+             * @default piece
+             */
+            unit?: string;
+        };
+        /** VariantOutput */
+        VariantOutput: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Active */
+            is_active: boolean;
+            /** Name */
+            name: string | null;
+            /** Packs */
+            packs: components["schemas"]["PackOutput"][];
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
+            /** Reorder Level */
+            reorder_level: string;
+            /** Reorder Quantity */
+            reorder_quantity: string;
+            /** Sku */
+            sku: string | null;
+            /** Unit */
+            unit: string;
+        };
+        /** VariantUpdate */
+        VariantUpdate: {
+            /** Is Active */
+            is_active?: boolean | null;
+            /** Name */
+            name?: string | null;
+            /** Reorder Level */
+            reorder_level?: (number | string) | null;
+            /** Reorder Quantity */
+            reorder_quantity?: (number | string) | null;
+            /** Sku */
+            sku?: string | null;
+            /** Unit */
+            unit?: string | null;
         };
     };
     responses: never;
@@ -1489,6 +2798,174 @@ export interface operations {
             };
         };
     };
+    read_lock_api_v1_organizations__organization_id__accounting_lock_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LockOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_lock_api_v1_organizations__organization_id__accounting_lock_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LockInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LockOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_accounts_api_v1_organizations__organization_id__accounts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_account_api_v1_organizations__organization_id__accounts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_account_api_v1_organizations__organization_id__accounts__account_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                account_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_approvers_api_v1_organizations__organization_id__approvers_get: {
         parameters: {
             query?: never;
@@ -1647,6 +3124,108 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BranchOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_categories_api_v1_organizations__organization_id__categories_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_category_api_v1_organizations__organization_id__categories_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_category_api_v1_organizations__organization_id__categories__category_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                category_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryOutput"];
                 };
             };
             /** @description Validation Error */
@@ -1858,6 +3437,116 @@ export interface operations {
             };
         };
     };
+    list_journal_api_v1_organizations__organization_id__journal_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string | null;
+                since?: string | null;
+                until?: string | null;
+                account_id?: string | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_JournalEntryOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_journal_api_v1_organizations__organization_id__journal_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualEntry"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalEntryOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reverse_journal_api_v1_organizations__organization_id__journal__entry_id__reverse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReversalInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalEntryOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     my_access_api_v1_organizations__organization_id__me_get: {
         parameters: {
             query?: never;
@@ -1976,6 +3665,289 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MemberOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_pack_api_v1_organizations__organization_id__packs__pack_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pack_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_price_history_api_v1_organizations__organization_id__packs__pack_id__prices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pack_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceChangeOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_products_api_v1_organizations__organization_id__products_get: {
+        parameters: {
+            query?: {
+                search?: string | null;
+                category_id?: string | null;
+                include_inactive?: boolean;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_ProductOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_product_api_v1_organizations__organization_id__products_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_products_api_v1_organizations__organization_id__products_import_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_product_api_v1_organizations__organization_id__products__product_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_product_api_v1_organizations__organization_id__products__product_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_variant_api_v1_organizations__organization_id__products__product_id__variants_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VariantCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductOutput"];
                 };
             };
             /** @description Validation Error */
@@ -2144,6 +4116,608 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OrganizationOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_stock_api_v1_organizations__organization_id__stock_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                search?: string | null;
+                low_only?: boolean;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_StockOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_adjustments_api_v1_organizations__organization_id__stock_adjustments_get: {
+        parameters: {
+            query?: {
+                status?: ("pending" | "posted" | "rejected") | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_AdjustmentOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_adjustment_api_v1_organizations__organization_id__stock_adjustments_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustmentCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdjustmentOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_adjustment_api_v1_organizations__organization_id__stock_adjustments__adjustment_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                adjustment_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Decision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdjustmentOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_batches_api_v1_organizations__organization_id__stock_batches_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                variant_id?: string | null;
+                expiring_within_days?: number | null;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_count_api_v1_organizations__organization_id__stock_counts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CountCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdjustmentOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_movements_api_v1_organizations__organization_id__stock_movements_get: {
+        parameters: {
+            query: {
+                branch_id: string;
+                variant_id?: string | null;
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_MovementOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_transfers_api_v1_organizations__organization_id__stock_transfers_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_TransferOutput_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_transfer_api_v1_organizations__organization_id__stock_transfers_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string | null;
+            };
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_transfer_api_v1_organizations__organization_id__stock_transfers__transfer_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transfer_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    receive_transfer_api_v1_organizations__organization_id__stock_transfers__transfer_id__receive_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transfer_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferReceive"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_tax_codes_api_v1_organizations__organization_id__tax_codes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCodeOutput"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_tax_code_api_v1_organizations__organization_id__tax_codes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxCodeCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCodeOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_tax_code_api_v1_organizations__organization_id__tax_codes__tax_code_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tax_code_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxCodeUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCodeOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_tax_rate_api_v1_organizations__organization_id__tax_codes__tax_code_id__rates_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tax_code_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RateInput"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxCodeOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_variant_api_v1_organizations__organization_id__variants__variant_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                variant_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VariantUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductOutput"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_pack_api_v1_organizations__organization_id__variants__variant_id__packs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                variant_id: string;
+                organization_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductOutput"];
                 };
             };
             /** @description Validation Error */

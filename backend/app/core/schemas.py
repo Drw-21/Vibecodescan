@@ -1,3 +1,6 @@
+from collections.abc import Sequence
+from typing import Any, Self
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -16,3 +19,9 @@ class Page[Item](Output):
 
     items: list[Item]
     next_cursor: str | None = None
+
+    @classmethod
+    def of(cls, rows: Sequence[Any], limit: int) -> Self:
+        """Build a page from up to ``limit + 1`` rows. The extra row shows that more exist."""
+        more = len(rows) > limit
+        return cls(items=list(rows[:limit]), next_cursor=str(rows[limit - 1].id) if more else None)

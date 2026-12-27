@@ -1,6 +1,415 @@
 {
  "components": {
   "schemas": {
+   "AccountCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "maxLength": 20,
+      "minLength": 1,
+      "title": "Code",
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "asset",
+       "liability",
+       "equity",
+       "income",
+       "expense"
+      ],
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "name",
+     "type"
+    ],
+    "title": "AccountCreate",
+    "type": "object"
+   },
+   "AccountOutput": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "is_control": {
+      "title": "Is Control",
+      "type": "boolean"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "system_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "System Key"
+     },
+     "type": {
+      "enum": [
+       "asset",
+       "liability",
+       "equity",
+       "income",
+       "expense"
+      ],
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "code",
+     "name",
+     "type",
+     "system_key",
+     "is_control",
+     "is_active"
+    ],
+    "title": "AccountOutput",
+    "type": "object"
+   },
+   "AccountUpdate": {
+    "additionalProperties": false,
+    "properties": {
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "title": "AccountUpdate",
+    "type": "object"
+   },
+   "AdjustmentCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "opening",
+       "found",
+       "damaged",
+       "expired",
+       "lost",
+       "own_use"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/AdjustmentLineInput"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Lines",
+      "type": "array"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "branch_id",
+     "kind",
+     "lines"
+    ],
+    "title": "AdjustmentCreate",
+    "type": "object"
+   },
+   "AdjustmentLineInput": {
+    "additionalProperties": false,
+    "properties": {
+     "batch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Id"
+     },
+     "batch_number": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Number"
+     },
+     "expiry_date": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expiry Date"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "gt": 0,
+      "max_digits": 18,
+      "title": "Quantity"
+     },
+     "unit_cost": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 4,
+        "ge": 0,
+        "max_digits": 19
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit Cost"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant_id",
+     "quantity"
+    ],
+    "title": "AdjustmentLineInput",
+    "type": "object"
+   },
+   "AdjustmentLineOutput": {
+    "properties": {
+     "batch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Id"
+     },
+     "batch_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Number"
+     },
+     "counted": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Counted"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant_id",
+     "batch_id",
+     "quantity",
+     "counted",
+     "label",
+     "batch_number"
+    ],
+    "title": "AdjustmentLineOutput",
+    "type": "object"
+   },
+   "AdjustmentOutput": {
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "decided_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decided At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/AdjustmentLineOutput"
+      },
+      "title": "Lines",
+      "type": "array"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "requested_by": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requested By"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "branch_id",
+     "number",
+     "kind",
+     "reason",
+     "status",
+     "requested_by",
+     "created_at",
+     "decided_at",
+     "lines"
+    ],
+    "title": "AdjustmentOutput",
+    "type": "object"
+   },
    "AuditOutput": {
     "properties": {
      "action": {
@@ -61,6 +470,83 @@
      "details"
     ],
     "title": "AuditOutput",
+    "type": "object"
+   },
+   "BatchOutput": {
+    "properties": {
+     "expiry_date": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expiry Date"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
+     },
+     "is_expired": {
+      "title": "Is Expired",
+      "type": "boolean"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Number"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "variant_id",
+     "label",
+     "unit",
+     "number",
+     "expiry_date",
+     "status",
+     "quantity",
+     "is_expired"
+    ],
+    "title": "BatchOutput",
     "type": "object"
    },
    "BranchAccess": {
@@ -238,6 +724,134 @@
     "title": "BranchUpdate",
     "type": "object"
    },
+   "CategoryInput": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "CategoryInput",
+    "type": "object"
+   },
+   "CategoryOutput": {
+    "properties": {
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ],
+    "title": "CategoryOutput",
+    "type": "object"
+   },
+   "CountCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/CountLineInput"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Lines",
+      "type": "array"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "branch_id",
+     "lines"
+    ],
+    "title": "CountCreate",
+    "type": "object"
+   },
+   "CountLineInput": {
+    "additionalProperties": false,
+    "properties": {
+     "batch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Id"
+     },
+     "counted": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "ge": 0,
+      "max_digits": 18,
+      "title": "Counted"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant_id",
+     "counted"
+    ],
+    "title": "CountLineInput",
+    "type": "object"
+   },
+   "Decision": {
+    "additionalProperties": false,
+    "properties": {
+     "approve": {
+      "title": "Approve",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "approve"
+    ],
+    "title": "Decision",
+    "type": "object"
+   },
    "DeviceCreate": {
     "additionalProperties": false,
     "properties": {
@@ -343,6 +957,222 @@
      }
     },
     "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ImportRequest": {
+    "additionalProperties": false,
+    "properties": {
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/ImportRow"
+      },
+      "maxItems": 300,
+      "minItems": 1,
+      "title": "Rows",
+      "type": "array"
+     }
+    },
+    "required": [
+     "branch_id",
+     "rows"
+    ],
+    "title": "ImportRequest",
+    "type": "object"
+   },
+   "ImportResult": {
+    "properties": {
+     "products": {
+      "title": "Products",
+      "type": "integer"
+     },
+     "with_stock": {
+      "title": "With Stock",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "products",
+     "with_stock"
+    ],
+    "title": "ImportResult",
+    "type": "object"
+   },
+   "ImportRow": {
+    "additionalProperties": false,
+    "properties": {
+     "barcode": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Barcode"
+     },
+     "batch_number": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Number"
+     },
+     "brand": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Brand"
+     },
+     "category": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "expiry_date": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expiry Date"
+     },
+     "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "opening_quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 18,
+      "title": "Opening Quantity"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Price"
+     },
+     "reorder_level": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 18,
+      "title": "Reorder Level"
+     },
+     "sku": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sku"
+     },
+     "unit": {
+      "default": "piece",
+      "maxLength": 30,
+      "minLength": 1,
+      "title": "Unit",
+      "type": "string"
+     },
+     "unit_cost": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 4,
+        "ge": 0,
+        "max_digits": 19
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit Cost"
+     },
+     "variant": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Variant"
+     }
+    },
+    "required": [
+     "name",
+     "price"
+    ],
+    "title": "ImportRow",
     "type": "object"
    },
    "InvitationAccept": {
@@ -509,6 +1339,178 @@
     "title": "InvitationToken",
     "type": "object"
    },
+   "JournalEntryOutput": {
+    "properties": {
+     "branch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch Id"
+     },
+     "created_by": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created By"
+     },
+     "description": {
+      "title": "Description",
+      "type": "string"
+     },
+     "entry_date": {
+      "format": "date",
+      "title": "Entry Date",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/JournalLineOutput"
+      },
+      "title": "Lines",
+      "type": "array"
+     },
+     "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+     },
+     "reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference"
+     },
+     "reversed": {
+      "default": false,
+      "title": "Reversed",
+      "type": "boolean"
+     },
+     "source_id": {
+      "format": "uuid",
+      "title": "Source Id",
+      "type": "string"
+     },
+     "source_type": {
+      "title": "Source Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "entry_date",
+     "occurred_at",
+     "branch_id",
+     "source_type",
+     "source_id",
+     "reference",
+     "description",
+     "created_by",
+     "lines"
+    ],
+    "title": "JournalEntryOutput",
+    "type": "object"
+   },
+   "JournalLineOutput": {
+    "properties": {
+     "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+     },
+     "credit": {
+      "title": "Credit",
+      "type": "string"
+     },
+     "debit": {
+      "title": "Debit",
+      "type": "string"
+     },
+     "memo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Memo"
+     }
+    },
+    "required": [
+     "account_id",
+     "debit",
+     "credit",
+     "memo"
+    ],
+    "title": "JournalLineOutput",
+    "type": "object"
+   },
+   "LockInput": {
+    "additionalProperties": false,
+    "properties": {
+     "closed_through": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Closed Through"
+     }
+    },
+    "required": [
+     "closed_through"
+    ],
+    "title": "LockInput",
+    "type": "object"
+   },
+   "LockOutput": {
+    "properties": {
+     "closed_through": {
+      "anyOf": [
+       {
+        "format": "date",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Closed Through"
+     }
+    },
+    "required": [
+     "closed_through"
+    ],
+    "title": "LockOutput",
+    "type": "object"
+   },
    "LoginInput": {
     "additionalProperties": false,
     "properties": {
@@ -542,6 +1544,107 @@
      "password"
     ],
     "title": "LoginInput",
+    "type": "object"
+   },
+   "ManualEntry": {
+    "additionalProperties": false,
+    "properties": {
+     "branch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch Id"
+     },
+     "description": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+     },
+     "entry_date": {
+      "format": "date",
+      "title": "Entry Date",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/ManualLine"
+      },
+      "maxItems": 200,
+      "minItems": 2,
+      "title": "Lines",
+      "type": "array"
+     }
+    },
+    "required": [
+     "entry_date",
+     "description",
+     "lines"
+    ],
+    "title": "ManualEntry",
+    "type": "object"
+   },
+   "ManualLine": {
+    "additionalProperties": false,
+    "properties": {
+     "account_id": {
+      "format": "uuid",
+      "title": "Account Id",
+      "type": "string"
+     },
+     "credit": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Credit"
+     },
+     "debit": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Debit"
+     },
+     "memo": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Memo"
+     }
+    },
+    "required": [
+     "account_id"
+    ],
+    "title": "ManualLine",
     "type": "object"
    },
    "Me": {
@@ -683,6 +1786,97 @@
      }
     },
     "title": "MemberUpdate",
+    "type": "object"
+   },
+   "MovementOutput": {
+    "properties": {
+     "batch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Id"
+     },
+     "branch_id": {
+      "format": "uuid",
+      "title": "Branch Id",
+      "type": "string"
+     },
+     "created_by": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created By"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "source_id": {
+      "format": "uuid",
+      "title": "Source Id",
+      "type": "string"
+     },
+     "source_type": {
+      "title": "Source Type",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "occurred_at",
+     "branch_id",
+     "variant_id",
+     "batch_id",
+     "kind",
+     "quantity",
+     "value",
+     "source_type",
+     "source_id",
+     "created_by"
+    ],
+    "title": "MovementOutput",
     "type": "object"
    },
    "MyAccess": {
@@ -1198,6 +2392,208 @@
     "title": "OrganizationUpdate",
     "type": "object"
    },
+   "PackCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "barcode": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Barcode"
+     },
+     "name": {
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 4,
+      "ge": 0,
+      "max_digits": 19,
+      "title": "Price"
+     },
+     "units": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "default": "1",
+      "gt": 0,
+      "max_digits": 18,
+      "title": "Units"
+     }
+    },
+    "required": [
+     "name",
+     "price"
+    ],
+    "title": "PackCreate",
+    "type": "object"
+   },
+   "PackOutput": {
+    "properties": {
+     "barcode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Barcode"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "price": {
+      "title": "Price",
+      "type": "string"
+     },
+     "units": {
+      "title": "Units",
+      "type": "string"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "variant_id",
+     "name",
+     "units",
+     "price",
+     "barcode",
+     "is_active"
+    ],
+    "title": "PackOutput",
+    "type": "object"
+   },
+   "PackUpdate": {
+    "additionalProperties": false,
+    "description": "The number of units cannot change, because past sales used it. Add another pack instead.",
+    "properties": {
+     "barcode": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Barcode"
+     },
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 50,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 4,
+        "ge": 0,
+        "max_digits": 19
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     }
+    },
+    "title": "PackUpdate",
+    "type": "object"
+   },
+   "Page_AdjustmentOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/AdjustmentOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[AdjustmentOutput]",
+    "type": "object"
+   },
    "Page_AuditOutput_": {
     "properties": {
      "items": {
@@ -1223,6 +2619,141 @@
      "items"
     ],
     "title": "Page[AuditOutput]",
+    "type": "object"
+   },
+   "Page_JournalEntryOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/JournalEntryOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[JournalEntryOutput]",
+    "type": "object"
+   },
+   "Page_MovementOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/MovementOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[MovementOutput]",
+    "type": "object"
+   },
+   "Page_ProductOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ProductOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[ProductOutput]",
+    "type": "object"
+   },
+   "Page_StockOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/StockOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[StockOutput]",
+    "type": "object"
+   },
+   "Page_TransferOutput_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/TransferOutput"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_cursor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cursor"
+     }
+    },
+    "required": [
+     "items"
+    ],
+    "title": "Page[TransferOutput]",
     "type": "object"
    },
    "PasswordChange": {
@@ -1355,6 +2886,397 @@
     "title": "PinInput",
     "type": "object"
    },
+   "PriceChangeOutput": {
+    "properties": {
+     "changed_by": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Changed By"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "new_price": {
+      "title": "New Price",
+      "type": "string"
+     },
+     "old_price": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Old Price"
+     }
+    },
+    "required": [
+     "created_at",
+     "old_price",
+     "new_price",
+     "changed_by"
+    ],
+    "title": "PriceChangeOutput",
+    "type": "object"
+   },
+   "ProductCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "brand": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Brand"
+     },
+     "category_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Id"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "kind": {
+      "default": "goods",
+      "enum": [
+       "goods",
+       "service"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "tax_code_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tax Code Id"
+     },
+     "track_batches": {
+      "default": false,
+      "title": "Track Batches",
+      "type": "boolean"
+     },
+     "variants": {
+      "items": {
+       "$ref": "#/components/schemas/VariantCreate"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Variants",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "variants"
+    ],
+    "title": "ProductCreate",
+    "type": "object"
+   },
+   "ProductOutput": {
+    "properties": {
+     "brand": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Brand"
+     },
+     "category_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Id"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "tax_code_id": {
+      "format": "uuid",
+      "title": "Tax Code Id",
+      "type": "string"
+     },
+     "track_batches": {
+      "title": "Track Batches",
+      "type": "boolean"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+     },
+     "variants": {
+      "items": {
+       "$ref": "#/components/schemas/VariantOutput"
+      },
+      "title": "Variants",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "brand",
+     "description",
+     "kind",
+     "category_id",
+     "tax_code_id",
+     "track_batches",
+     "is_active",
+     "updated_at",
+     "variants"
+    ],
+    "title": "ProductOutput",
+    "type": "object"
+   },
+   "ProductUpdate": {
+    "additionalProperties": false,
+    "properties": {
+     "brand": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Brand"
+     },
+     "category_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Id"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "maxLength": 2000,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "tax_code_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tax Code Id"
+     },
+     "track_batches": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Track Batches"
+     }
+    },
+    "title": "ProductUpdate",
+    "type": "object"
+   },
+   "RateInput": {
+    "additionalProperties": false,
+    "properties": {
+     "rate": {
+      "anyOf": [
+       {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Rate"
+     },
+     "valid_from": {
+      "format": "date",
+      "title": "Valid From",
+      "type": "string"
+     }
+    },
+    "required": [
+     "rate",
+     "valid_from"
+    ],
+    "title": "RateInput",
+    "type": "object"
+   },
+   "RateOutput": {
+    "properties": {
+     "rate": {
+      "title": "Rate",
+      "type": "string"
+     },
+     "valid_from": {
+      "format": "date",
+      "title": "Valid From",
+      "type": "string"
+     }
+    },
+    "required": [
+     "rate",
+     "valid_from"
+    ],
+    "title": "RateOutput",
+    "type": "object"
+   },
+   "ReceivedLine": {
+    "additionalProperties": false,
+    "properties": {
+     "line_id": {
+      "format": "uuid",
+      "title": "Line Id",
+      "type": "string"
+     },
+     "received": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "ge": 0,
+      "max_digits": 18,
+      "title": "Received"
+     }
+    },
+    "required": [
+     "line_id",
+     "received"
+    ],
+    "title": "ReceivedLine",
+    "type": "object"
+   },
    "RegisterInput": {
     "additionalProperties": false,
     "properties": {
@@ -1382,6 +3304,22 @@
      "password"
     ],
     "title": "RegisterInput",
+    "type": "object"
+   },
+   "ReversalInput": {
+    "additionalProperties": false,
+    "properties": {
+     "reason": {
+      "maxLength": 400,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "ReversalInput",
     "type": "object"
    },
    "RoleInput": {
@@ -1439,6 +3377,454 @@
      "is_system"
     ],
     "title": "RoleOutput",
+    "type": "object"
+   },
+   "StockOutput": {
+    "properties": {
+     "average_cost": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Average Cost"
+     },
+     "id": {
+      "description": "The variant",
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_low": {
+      "title": "Is Low",
+      "type": "boolean"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "on_hand": {
+      "title": "On Hand",
+      "type": "string"
+     },
+     "product_id": {
+      "format": "uuid",
+      "title": "Product Id",
+      "type": "string"
+     },
+     "reorder_level": {
+      "title": "Reorder Level",
+      "type": "string"
+     },
+     "sellable": {
+      "title": "Sellable",
+      "type": "string"
+     },
+     "sku": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sku"
+     },
+     "track_batches": {
+      "title": "Track Batches",
+      "type": "boolean"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "id",
+     "product_id",
+     "label",
+     "sku",
+     "unit",
+     "track_batches",
+     "on_hand",
+     "sellable",
+     "reorder_level",
+     "is_low",
+     "average_cost",
+     "value"
+    ],
+    "title": "StockOutput",
+    "type": "object"
+   },
+   "TaxCodeCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "enum": [
+       "taxable",
+       "zero_rated",
+       "exempt"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "rate": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RateInput"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "kind"
+    ],
+    "title": "TaxCodeCreate",
+    "type": "object"
+   },
+   "TaxCodeOutput": {
+    "properties": {
+     "current_rate": {
+      "title": "Current Rate",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "is_default": {
+      "title": "Is Default",
+      "type": "boolean"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "rates": {
+      "items": {
+       "$ref": "#/components/schemas/RateOutput"
+      },
+      "title": "Rates",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "kind",
+     "is_default",
+     "is_active",
+     "current_rate",
+     "rates"
+    ],
+    "title": "TaxCodeOutput",
+    "type": "object"
+   },
+   "TaxCodeUpdate": {
+    "additionalProperties": false,
+    "properties": {
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     },
+     "is_default": {
+      "anyOf": [
+       {
+        "const": true,
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Default"
+     }
+    },
+    "title": "TaxCodeUpdate",
+    "type": "object"
+   },
+   "TransferCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "from_branch_id": {
+      "format": "uuid",
+      "title": "From Branch Id",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/TransferLineInput"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Lines",
+      "type": "array"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "to_branch_id": {
+      "format": "uuid",
+      "title": "To Branch Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "from_branch_id",
+     "to_branch_id",
+     "lines"
+    ],
+    "title": "TransferCreate",
+    "type": "object"
+   },
+   "TransferLineInput": {
+    "additionalProperties": false,
+    "properties": {
+     "batch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Id"
+     },
+     "quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "gt": 0,
+      "max_digits": 18,
+      "title": "Quantity"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant_id",
+     "quantity"
+    ],
+    "title": "TransferLineInput",
+    "type": "object"
+   },
+   "TransferLineOutput": {
+    "properties": {
+     "batch_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Id"
+     },
+     "batch_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Number"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "string"
+     },
+     "received": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Received"
+     },
+     "variant_id": {
+      "format": "uuid",
+      "title": "Variant Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "variant_id",
+     "batch_id",
+     "quantity",
+     "received",
+     "label",
+     "batch_number"
+    ],
+    "title": "TransferLineOutput",
+    "type": "object"
+   },
+   "TransferOutput": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "from_branch_id": {
+      "format": "uuid",
+      "title": "From Branch Id",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/TransferLineOutput"
+      },
+      "title": "Lines",
+      "type": "array"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "number": {
+      "title": "Number",
+      "type": "string"
+     },
+     "received_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Received At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "to_branch_id": {
+      "format": "uuid",
+      "title": "To Branch Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "number",
+     "from_branch_id",
+     "to_branch_id",
+     "status",
+     "note",
+     "created_at",
+     "received_at",
+     "lines"
+    ],
+    "title": "TransferOutput",
+    "type": "object"
+   },
+   "TransferReceive": {
+    "additionalProperties": false,
+    "description": "Lines that are left out arrived in full.",
+    "properties": {
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/ReceivedLine"
+      },
+      "maxItems": 1000,
+      "title": "Lines",
+      "type": "array"
+     }
+    },
+    "title": "TransferReceive",
     "type": "object"
    },
    "TwoStepDisable": {
@@ -1558,6 +3944,255 @@
      "type"
     ],
     "title": "ValidationError",
+    "type": "object"
+   },
+   "VariantCreate": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "packs": {
+      "items": {
+       "$ref": "#/components/schemas/PackCreate"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Packs",
+      "type": "array"
+     },
+     "reorder_level": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 18,
+      "title": "Reorder Level"
+     },
+     "reorder_quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "decimal_places": 3,
+      "default": "0",
+      "ge": 0,
+      "max_digits": 18,
+      "title": "Reorder Quantity"
+     },
+     "sku": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sku"
+     },
+     "unit": {
+      "default": "piece",
+      "maxLength": 30,
+      "minLength": 1,
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "packs"
+    ],
+    "title": "VariantCreate",
+    "type": "object"
+   },
+   "VariantOutput": {
+    "properties": {
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "is_active": {
+      "title": "Is Active",
+      "type": "boolean"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "packs": {
+      "items": {
+       "$ref": "#/components/schemas/PackOutput"
+      },
+      "title": "Packs",
+      "type": "array"
+     },
+     "product_id": {
+      "format": "uuid",
+      "title": "Product Id",
+      "type": "string"
+     },
+     "reorder_level": {
+      "title": "Reorder Level",
+      "type": "string"
+     },
+     "reorder_quantity": {
+      "title": "Reorder Quantity",
+      "type": "string"
+     },
+     "sku": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sku"
+     },
+     "unit": {
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "product_id",
+     "name",
+     "sku",
+     "unit",
+     "reorder_level",
+     "reorder_quantity",
+     "is_active",
+     "packs"
+    ],
+    "title": "VariantOutput",
+    "type": "object"
+   },
+   "VariantUpdate": {
+    "additionalProperties": false,
+    "properties": {
+     "is_active": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Active"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "reorder_level": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 3,
+        "ge": 0,
+        "max_digits": 18
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reorder Level"
+     },
+     "reorder_quantity": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 3,
+        "ge": 0,
+        "max_digits": 18
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reorder Quantity"
+     },
+     "sku": {
+      "anyOf": [
+       {
+        "maxLength": 60,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sku"
+     },
+     "unit": {
+      "anyOf": [
+       {
+        "maxLength": 30,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Unit"
+     }
+    },
+    "title": "VariantUpdate",
     "type": "object"
    }
   }
@@ -2024,6 +4659,261 @@
     ]
    }
   },
+  "/api/v1/organizations/{organization_id}/accounting-lock": {
+   "get": {
+    "operationId": "read_lock_api_v1_organizations__organization_id__accounting_lock_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LockOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Lock",
+    "tags": [
+     "Accounting"
+    ]
+   },
+   "put": {
+    "operationId": "set_lock_api_v1_organizations__organization_id__accounting_lock_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LockInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LockOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Set Lock",
+    "tags": [
+     "Accounting"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/accounts": {
+   "get": {
+    "operationId": "list_accounts_api_v1_organizations__organization_id__accounts_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AccountOutput"
+         },
+         "title": "Response List Accounts Api V1 Organizations  Organization Id  Accounts Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Accounts",
+    "tags": [
+     "Accounting"
+    ]
+   },
+   "post": {
+    "operationId": "create_account_api_v1_organizations__organization_id__accounts_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AccountCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccountOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Account",
+    "tags": [
+     "Accounting"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/accounts/{account_id}": {
+   "patch": {
+    "operationId": "update_account_api_v1_organizations__organization_id__accounts__account_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "account_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Account Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AccountUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AccountOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Account",
+    "tags": [
+     "Accounting"
+    ]
+   }
+  },
   "/api/v1/organizations/{organization_id}/approvers": {
    "get": {
     "description": "Names of colleagues with a PIN, so a cashier can pick who is approving.",
@@ -2341,6 +5231,167 @@
     ]
    }
   },
+  "/api/v1/organizations/{organization_id}/categories": {
+   "get": {
+    "operationId": "list_categories_api_v1_organizations__organization_id__categories_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CategoryOutput"
+         },
+         "title": "Response List Categories Api V1 Organizations  Organization Id  Categories Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Categories",
+    "tags": [
+     "Products"
+    ]
+   },
+   "post": {
+    "operationId": "create_category_api_v1_organizations__organization_id__categories_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CategoryInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CategoryOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Category",
+    "tags": [
+     "Products"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/categories/{category_id}": {
+   "patch": {
+    "operationId": "rename_category_api_v1_organizations__organization_id__categories__category_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "category_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Category Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CategoryInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CategoryOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Rename Category",
+    "tags": [
+     "Products"
+    ]
+   }
+  },
   "/api/v1/organizations/{organization_id}/devices": {
    "get": {
     "operationId": "list_devices_api_v1_organizations__organization_id__devices_get",
@@ -2646,6 +5697,260 @@
     ]
    }
   },
+  "/api/v1/organizations/{organization_id}/journal": {
+   "get": {
+    "operationId": "list_journal_api_v1_organizations__organization_id__journal_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "since",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Since"
+      }
+     },
+     {
+      "in": "query",
+      "name": "until",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Until"
+      }
+     },
+     {
+      "in": "query",
+      "name": "account_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Account Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_JournalEntryOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Journal",
+    "tags": [
+     "Accounting"
+    ]
+   },
+   "post": {
+    "operationId": "post_journal_api_v1_organizations__organization_id__journal_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ManualEntry"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JournalEntryOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Post Journal",
+    "tags": [
+     "Accounting"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/journal/{entry_id}/reverse": {
+   "post": {
+    "operationId": "reverse_journal_api_v1_organizations__organization_id__journal__entry_id__reverse_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "entry_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Entry Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReversalInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JournalEntryOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reverse Journal",
+    "tags": [
+     "Accounting"
+    ]
+   }
+  },
   "/api/v1/organizations/{organization_id}/me": {
    "get": {
     "operationId": "my_access_api_v1_organizations__organization_id__me_get",
@@ -2842,6 +6147,557 @@
     "summary": "Update Member",
     "tags": [
      "Staff and roles"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/packs/{pack_id}": {
+   "patch": {
+    "operationId": "update_pack_api_v1_organizations__organization_id__packs__pack_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "pack_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Pack Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PackUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Pack",
+    "tags": [
+     "Products"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/packs/{pack_id}/prices": {
+   "get": {
+    "operationId": "list_price_history_api_v1_organizations__organization_id__packs__pack_id__prices_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "pack_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Pack Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/PriceChangeOutput"
+         },
+         "title": "Response List Price History Api V1 Organizations  Organization Id  Packs  Pack Id  Prices Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Price History",
+    "tags": [
+     "Products"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/products": {
+   "get": {
+    "operationId": "list_products_api_v1_organizations__organization_id__products_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "in": "query",
+      "name": "category_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "include_inactive",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Include Inactive",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_ProductOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Products",
+    "tags": [
+     "Products"
+    ]
+   },
+   "post": {
+    "operationId": "create_product_api_v1_organizations__organization_id__products_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProductCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Product",
+    "tags": [
+     "Products"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/products/import": {
+   "post": {
+    "operationId": "import_products_api_v1_organizations__organization_id__products_import_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ImportRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportResult"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Import Products",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/products/{product_id}": {
+   "get": {
+    "operationId": "read_product_api_v1_organizations__organization_id__products__product_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "product_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Product Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Product",
+    "tags": [
+     "Products"
+    ]
+   },
+   "patch": {
+    "operationId": "update_product_api_v1_organizations__organization_id__products__product_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "product_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Product Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProductUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Product",
+    "tags": [
+     "Products"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/products/{product_id}/variants": {
+   "post": {
+    "operationId": "create_variant_api_v1_organizations__organization_id__products__product_id__variants_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "product_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Product Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VariantCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Variant",
+    "tags": [
+     "Products"
     ]
    }
   },
@@ -3097,6 +6953,1207 @@
     "summary": "Update Settings",
     "tags": [
      "Organizations"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock": {
+   "get": {
+    "operationId": "list_stock_api_v1_organizations__organization_id__stock_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Search"
+      }
+     },
+     {
+      "in": "query",
+      "name": "low_only",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Low Only",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_StockOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Stock",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock/adjustments": {
+   "get": {
+    "operationId": "list_adjustments_api_v1_organizations__organization_id__stock_adjustments_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "pending",
+          "posted",
+          "rejected"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_AdjustmentOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Adjustments",
+    "tags": [
+     "Stock"
+    ]
+   },
+   "post": {
+    "operationId": "create_adjustment_api_v1_organizations__organization_id__stock_adjustments_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdjustmentCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdjustmentOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Adjustment",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock/adjustments/{adjustment_id}/decision": {
+   "post": {
+    "operationId": "decide_adjustment_api_v1_organizations__organization_id__stock_adjustments__adjustment_id__decision_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "adjustment_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Adjustment Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Decision"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdjustmentOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Decide Adjustment",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock/batches": {
+   "get": {
+    "description": "Batches with stock, earliest expiry first. At most 500.",
+    "operationId": "list_batches_api_v1_organizations__organization_id__stock_batches_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "variant_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Variant Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "expiring_within_days",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 3650,
+         "minimum": 0,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Expiring Within Days"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/BatchOutput"
+         },
+         "title": "Response List Batches Api V1 Organizations  Organization Id  Stock Batches Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Batches",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock/counts": {
+   "post": {
+    "operationId": "create_count_api_v1_organizations__organization_id__stock_counts_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CountCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdjustmentOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Count",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock/movements": {
+   "get": {
+    "operationId": "list_movements_api_v1_organizations__organization_id__stock_movements_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "branch_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Branch Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "variant_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Variant Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_MovementOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Movements",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock/transfers": {
+   "get": {
+    "operationId": "list_transfers_api_v1_organizations__organization_id__stock_transfers_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "uuid",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_TransferOutput_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Transfers",
+    "tags": [
+     "Stock"
+    ]
+   },
+   "post": {
+    "operationId": "create_transfer_api_v1_organizations__organization_id__stock_transfers_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 100,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TransferCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TransferOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Transfer",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock/transfers/{transfer_id}/cancel": {
+   "post": {
+    "operationId": "cancel_transfer_api_v1_organizations__organization_id__stock_transfers__transfer_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "transfer_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Transfer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TransferOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Transfer",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/stock/transfers/{transfer_id}/receive": {
+   "post": {
+    "operationId": "receive_transfer_api_v1_organizations__organization_id__stock_transfers__transfer_id__receive_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "transfer_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Transfer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TransferReceive"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TransferOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Receive Transfer",
+    "tags": [
+     "Stock"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/tax-codes": {
+   "get": {
+    "operationId": "list_tax_codes_api_v1_organizations__organization_id__tax_codes_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/TaxCodeOutput"
+         },
+         "title": "Response List Tax Codes Api V1 Organizations  Organization Id  Tax Codes Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Tax Codes",
+    "tags": [
+     "Tax"
+    ]
+   },
+   "post": {
+    "operationId": "create_tax_code_api_v1_organizations__organization_id__tax_codes_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TaxCodeCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TaxCodeOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Tax Code",
+    "tags": [
+     "Tax"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/tax-codes/{tax_code_id}": {
+   "patch": {
+    "operationId": "update_tax_code_api_v1_organizations__organization_id__tax_codes__tax_code_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "tax_code_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Tax Code Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TaxCodeUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TaxCodeOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Tax Code",
+    "tags": [
+     "Tax"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/tax-codes/{tax_code_id}/rates": {
+   "post": {
+    "operationId": "add_tax_rate_api_v1_organizations__organization_id__tax_codes__tax_code_id__rates_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "tax_code_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Tax Code Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RateInput"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TaxCodeOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Tax Rate",
+    "tags": [
+     "Tax"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/variants/{variant_id}": {
+   "patch": {
+    "operationId": "update_variant_api_v1_organizations__organization_id__variants__variant_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "variant_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Variant Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VariantUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Variant",
+    "tags": [
+     "Products"
+    ]
+   }
+  },
+  "/api/v1/organizations/{organization_id}/variants/{variant_id}/packs": {
+   "post": {
+    "operationId": "create_pack_api_v1_organizations__organization_id__variants__variant_id__packs_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "variant_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Variant Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "organization_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Organization Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PackCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductOutput"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Pack",
+    "tags": [
+     "Products"
     ]
    }
   },

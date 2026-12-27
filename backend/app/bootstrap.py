@@ -2,20 +2,36 @@
 
 from fastapi import APIRouter
 
+from app.modules.accounting.router import router as accounting_router
+from app.modules.accounting.service import seed_accounts
 from app.modules.audit.router import router as audit_router
 from app.modules.authentication.router import router as authentication_router
+from app.modules.catalog.router import router as catalog_router
+from app.modules.catalog.service import batch_tracking_changing
+from app.modules.inventory.router import router as inventory_router
+from app.modules.inventory.service import refuse_tracking_change_with_stock
 from app.modules.members.router import router as members_router
 from app.modules.members.service import set_up_owner
 from app.modules.organizations.router import router as organizations_router
 from app.modules.organizations.service import organization_created
+from app.modules.taxes.router import router as taxes_router
+from app.modules.taxes.service import seed_tax_codes
 
 ROUTERS: list[APIRouter] = [
     authentication_router,
     organizations_router,
     members_router,
     audit_router,
+    taxes_router,
+    accounting_router,
+    # Before the catalogue, so /products/import is not read as a product ID.
+    inventory_router,
+    catalog_router,
 ]
 
 
 def register_hooks() -> None:
     organization_created.register(set_up_owner)
+    organization_created.register(seed_accounts)
+    organization_created.register(seed_tax_codes)
+    batch_tracking_changing.register(refuse_tracking_change_with_stock)

@@ -2,6 +2,7 @@
 
 import uuid
 from collections.abc import Callable
+from decimal import Decimal
 from typing import Any
 
 import httpx
@@ -112,6 +113,88 @@ class Business:
         )
         membership_id: str = self.get("/me")["membership_id"]
         return membership_id
+
+    # ---- Products and stock ----
+
+    def product(
+        self,
+        name: str = "Item",
+        price: str = "1000",
+        *,
+        stock: str | None = None,
+        cost: str = "600",
+        packs: list[dict[str, Any]] | None = None,
+        **options: Any,
+    ) -> "Item":
+        """Create a product with one variant, and optionally its opening stock."""
+        variant = {"packs": packs or [{"name": "piece", "price": price}]}
+        for field in ("reorder_level", "reorder_quantity", "sku", "unit"):
+            if field in options:
+                variant[field] = options.pop(field)
+        created = self.post("/products", {"name": name, "variants": [variant], **options})
+        item = Item(created)
+        if stock is not None:
+            self.add_stock(item.variant_id, stock, cost)
+        return item
+
+    def add_stock(
+        self,
+        variant_id: str,
+        quantity: str,
+        cost: str,
+        *,
+        batch: str | None = None,
+        expiry: str | None = None,
+        branch_id: str | None = None,
+    ) -> dict[str, Any]:
+        line = {
+            "variant_id": variant_id,
+            "quantity": quantity,
+            "unit_cost": cost,
+            "batch_number": batch,
+            "expiry_date": expiry,
+        }
+        result: dict[str, Any] = self.post(
+            "/stock/adjustments",
+            {"branch_id": branch_id or self.branch["id"], "kind": "opening", "lines": [line]},
+        )
+        return result
+
+    def stock_of(self, variant_id: str, branch_id: str | None = None) -> dict[str, Any]:
+        rows = self.get("/stock", params={"branch_id": branch_id or self.branch["id"]})["items"]
+        return next(row for row in rows if row["id"] == variant_id)
+
+    def batches_of(self, variant_id: str, branch_id: str | None = None) -> dict[str, str]:
+        rows = self.get(
+            "/stock/batches",
+            params={"branch_id": branch_id or self.branch["id"], "variant_id": variant_id},
+        )
+        return {row["number"]: row["quantity"] for row in rows}
+
+    def balances(self) -> dict[str, Decimal]:
+        """Debits minus credits of every system account with a balance."""
+        keys = {account["id"]: account["system_key"] for account in self.get("/accounts")}
+        totals: dict[str, Decimal] = {}
+        cursor = None
+        while True:
+            page = self.get("/journal", params={"limit": 200, "cursor": cursor} if cursor else {})
+            for line in (line for entry in page["items"] for line in entry["lines"]):
+                key = keys[line["account_id"]] or line["account_id"]
+                change = Decimal(line["debit"]) - Decimal(line["credit"])
+                totals[key] = totals.get(key, Decimal(0)) + change
+            cursor = page["next_cursor"]
+            if not cursor:
+                return {key: value for key, value in totals.items() if value}
+
+
+class Item:
+    def __init__(self, product: dict[str, Any]) -> None:
+        self.product = product
+        self.id: str = product["id"]
+        self.variant: dict[str, Any] = product["variants"][0]
+        self.variant_id: str = self.variant["id"]
+        self.packs = {pack["name"]: pack["id"] for pack in self.variant["packs"]}
+        self.pack_id: str = self.variant["packs"][0]["id"]
 
 
 def last_email_token(recipient: str) -> str:
