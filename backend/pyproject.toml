@@ -1,0 +1,92 @@
+[project]
+name = "businessos-backend"
+version = "0.1.0"
+description = "BusinessOS API and background worker"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "alembic==1.20.1",
+  "argon2-cffi==25.1.0",
+  "celery==5.7.0",
+  "cryptography>=46,<60",
+  "email-validator==2.4.0",
+  "fastapi==0.168.5",
+  "httpx==0.29.0",
+  "packaging==26.4",
+  "prometheus-client==0.27.0",
+  "psycopg[binary]==3.3.11",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "pyotp==2.12.5",
+  "redis>=5,<9",
+  "sqlalchemy==2.1.10",
+  "structlog==26.1.0",
+  "tzdata>=2025.1",
+  "uvicorn[standard]==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+  "hypothesis==6.179.0",
+  "import-linter==2.18",
+  "mypy==2.5.0",
+  "pytest==9.2.0",
+  "pytest-xdist==3.9.0",
+  "ruff==0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "DTZ", "RUF", "SIM", "C4", "PT", "N"]
+ignore = ["B008", "RUF001", "RUF002", "RUF012", "N818"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311", "S608"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app"]
+
+[[tool.mypy.overrides]]
+module = ["celery.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["concurrency: runs several real database connections at once"]
+
+[[tool.mypy.overrides]]
+module = ["app.background.worker"]
+disallow_untyped_decorators = false
+
+[tool.importlinter]
+root_package = "app"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Core never depends on business modules"
+type = "forbidden"
+source_modules = ["app.core"]
+forbidden_modules = ["app.modules", "app.api", "app.background"]
+
+[[tool.importlinter.contracts]]
+name = "Services, models and repositories never depend on HTTP code"
+type = "forbidden"
+source_modules = [
+  "app.modules.authentication.service",
+  "app.modules.organizations.service",
+  "app.modules.members.service",
+  "app.modules.audit.service",
+  "app.modules.platform.service",
+]
+forbidden_modules = ["app.api", "fastapi"]
+allow_indirect_imports = true

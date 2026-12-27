@@ -1,0 +1,22 @@
+# Implementation status
+
+**Working** = built and covered by tests that pass. **Planned** = not built.
+
+| Phase | Status |
+|---|---|
+| 1. Accounts, businesses, branches, staff, security | Working |
+| 2. Products, stock and accounting engine | Planned |
+| 3. Selling and customers | Planned |
+| 4. Purchasing and suppliers | Planned |
+| 5. Accounting reports, expenses, employees | Planned |
+| 6. Dashboard | Planned |
+| 7. Pharmacy | Planned |
+| 8. Forecasting, insights, AI analyst | Planned |
+| 9. Selling offline | Planned |
+| 10. Security review, load tests, backups | Planned |
+
+## Needs someone outside the software
+- **EFRIS (tax invoices):** needs registration with Uganda Revenue Authority. Not built.
+- **Verified mobile money:** needs approved MTN and Airtel merchant accounts. Not built.
+- **Email:** needs an email service. Without one, no invitations arrive.
+- **Sign-off** by an accountant, a pharmacist and a lawyer before real use.

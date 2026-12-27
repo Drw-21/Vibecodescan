@@ -1,28 +1,38 @@
-# Scanner
+# BusinessOS
 
-Scans a founder's live, AI-built app (Lovable, Bolt, Replit, v0, Cursor) and returns a
-plain-English security report with copy-paste fix prompts. Working name; rename before launch.
+Sales, stock and accounts for shops and pharmacies, starting in Uganda. Many businesses can use
+one installation, and each one sees only its own data.
 
-- Spec: [`docs/spec.md`](docs/spec.md)
-- Rules for contributors and Claude Code: [`CLAUDE.md`](CLAUDE.md)
-- Decisions: [`docs/decisions/`](docs/decisions/)
-- Changes: [`CHANGELOG.md`](CHANGELOG.md)
+What works today, and what does not yet, is listed honestly in
+[IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md).
 
-## Status
+## Try it on your computer
 
-Milestones 1–5 and 6a merged. To try the MVP, follow
-[`docs/mvp-testing.md`](docs/mvp-testing.md). Giving the project to someone else: [`docs/handoff.md`](docs/handoff.md).
+You need [Docker](https://docs.docker.com/get-docker/).
 
-## Run the checks locally
+1. Copy `.env.example` to `.env`.
+2. Fill in the three secrets. `openssl rand -hex 32` makes a good one.
+3. Use the "try it on your own computer" lines in that file.
+4. Run `docker compose up --build -d`, then open <http://localhost>.
 
-Needs Node 22.12+ and, for the database tests, a throwaway Postgres 15+ (CI uses 17).
+To put it on the internet, follow [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md).
 
-```bash
-npm ci
-npm run lint && npm run format:check && npm run typecheck && npm test
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/scanner_test npm run test:db
-npm run web:dev        # the website on http://localhost:5173
-npm run e2e            # browser test of a whole free scan
+## For developers
+
+```sh
+# Database and Redis for development and tests (throwaway data)
+docker run -d --name bos-pg -p 55432:5432 -e POSTGRES_PASSWORD=postgres postgres:17-alpine
+docker run -d --name bos-redis -p 56379:6379 redis:7-alpine
+
+cd backend && uv sync && uv run pytest -n 4
+cd frontend && npm ci && npm test && npm run e2e -- --trace off
 ```
 
-`test:db` drops and rebuilds the target database and refuses to run against a Supabase instance.
+| Folder | Contents |
+|---|---|
+| `backend/app/core` | Money, IDs, permissions, database access. Knows nothing about the business |
+| `backend/app/modules` | One folder per business area: rules, storage and API |
+| `backend/migrations` | Every database change, in order |
+| `frontend/app`, `frontend/features` | Pages, and the screens they show |
+| `infrastructure`, `docker-compose.yml` | Containers and the web proxy |
+| `docs` | Design, security, testing, deployment and status |

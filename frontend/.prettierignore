@@ -1,0 +1,7 @@
+.next
+node_modules
+types/api.d.ts
+package-lock.json
+test-results
+playwright-report
+next-env.d.ts

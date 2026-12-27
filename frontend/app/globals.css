@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f6f7f6;
+  --color-surface: #ffffff;
+  --color-line: #dfe3e0;
+  --color-line-strong: #84908a;
+  --color-ink: #17211c;
+  --color-muted: #55625b;
+  --color-brand: #0f6b4a;
+  --color-brand-strong: #0a5138;
+  --color-brand-soft: #e4f2eb;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbeae9;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fdf1dc;
+  --color-info: #1f5fa8;
+  --color-info-soft: #e7f0fa;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  [data-print],
+  [data-print] * {
+    visibility: visible;
+  }
+  [data-print] {
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
+}

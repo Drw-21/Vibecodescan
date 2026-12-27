@@ -1,0 +1,16 @@
+# Module dependencies
+
+Arrows mean "may use". `import-linter` checks the rules in `backend/pyproject.toml` on every push.
+
+```mermaid
+flowchart TD
+  API[routers] --> Services
+  Services[module services] --> Core[app/core]
+  Services --> Audit[audit]
+  Services --> Platform[platform: idempotency, numbering, outbox]
+  members --> organizations
+  members --> authentication
+```
+
+A lower module that must trigger something in a higher one uses a hook in `app/core/hooks.py`.
+Hooks are connected in one place, `app/bootstrap.py`.
